@@ -1,0 +1,401 @@
+Mild Winter verify锛坴erify:full 路 闂ㄧ 1鈥?锛?
+鈹€鈹€ 闂ㄧ 1 路 渚濊禆涓€鑷存€э紙鍙锛?鉁?lockfile 涓?9 浠?manifest 閫愪緷璧栦竴鑷达紙鍙鏍￠獙锛屾湭鏀逛换浣曟枃浠讹級
+鉁?闂ㄧ 1 閫氳繃
+
+鈹€鈹€ 闂ㄧ 2 路 绫诲瀷 tsc --noEmit
+鉁?闂ㄧ 2 閫氳繃
+
+鈹€鈹€ 闂ㄧ 3 路 娴嬭瘯 vitest run
+
+[1m[7m[36m RUN [39m[27m[22m [36mv2.1.9 [39m[90mC:/Users/nieze/AppData/Local/Temp/opencode/W164-cold-read-r2[39m
+
+ [32m鉁?[39m packages/january/tests/renderer/webgl-renderer.test.ts [2m([22m[2m13 tests[22m[2m | [22m[33m5 skipped[39m[2m)[22m[90m 39[2mms[22m[39m
+ [32m鉁?[39m packages/december/tests/enso/runtime-assembly.test.ts [2m([22m[2m14 tests[22m[2m)[22m[90m 96[2mms[22m[39m
+ [32m鉁?[39m packages/november/tests/combat-integration.test.ts [2m([22m[2m27 tests[22m[2m)[22m[90m 57[2mms[22m[39m
+ [32m鉁?[39m packages/november/tests/replay-snapshot.test.ts [2m([22m[2m21 tests[22m[2m)[22m[90m 241[2mms[22m[39m
+ [32m鉁?[39m packages/december/tests/rpg.test.ts [2m([22m[2m24 tests[22m[2m)[22m[90m 70[2mms[22m[39m
+ [32m鉁?[39m packages/november/tests/rpg.test.ts [2m([22m[2m21 tests[22m[2m)[22m[90m 75[2mms[22m[39m
+ [32m鉁?[39m packages/january/tests/rpg.test.ts [2m([22m[2m29 tests[22m[2m)[22m[90m 51[2mms[22m[39m
+ [32m鉁?[39m packages/november/tests/enso/provider.test.ts [2m([22m[2m20 tests[22m[2m)[22m[90m 80[2mms[22m[39m
+ [32m鉁?[39m packages/november/tests/runtime-capabilities.test.ts [2m([22m[2m19 tests[22m[2m)[22m[90m 68[2mms[22m[39m
+ [32m鉁?[39m packages/january/tests/combat/shooting.test.ts [2m([22m[2m22 tests[22m[2m)[22m[90m 44[2mms[22m[39m
+ [32m鉁?[39m packages/january/tests/enso/provider.test.ts [2m([22m[2m19 tests[22m[2m)[22m[90m 56[2mms[22m[39m
+ [32m鉁?[39m packages/november/tests/ai/cpu-behavior.red.test.ts [2m([22m[2m5 tests[22m[2m | [22m[33m1 skipped[39m[2m)[22m[90m 36[2mms[22m[39m
+ [32m鉁?[39m packages/november/tests/determinism/ai-pathfinding.test.ts [2m([22m[2m8 tests[22m[2m)[22m[90m 169[2mms[22m[39m
+ [32m鉁?[39m packages/december/tests/engine/core.test.ts [2m([22m[2m17 tests[22m[2m)[22m[90m 39[2mms[22m[39m
+ [32m鉁?[39m packages/december/tests/enso/provider.test.ts [2m([22m[2m14 tests[22m[2m)[22m[90m 37[2mms[22m[39m
+ [32m鉁?[39m packages/december/tests/combat/audit-regressions.test.ts [2m([22m[2m16 tests[22m[2m)[22m[90m 26[2mms[22m[39m
+ [32m鉁?[39m packages/december/tests/combat/hitbox.test.ts [2m([22m[2m19 tests[22m[2m)[22m[90m 15[2mms[22m[39m
+ [32m鉁?[39m packages/december/tests/determinism/replay.test.ts [2m([22m[2m14 tests[22m[2m)[22m[90m 129[2mms[22m[39m
+ [32m鉁?[39m packages/november/tests/shooting.test.ts [2m([22m[2m13 tests[22m[2m)[22m[90m 43[2mms[22m[39m
+ [32m鉁?[39m packages/december/tests/combat/shooting.test.ts [2m([22m[2m24 tests[22m[2m)[22m[90m 50[2mms[22m[39m
+ [32m鉁?[39m packages/shared/tests/prng/unbiased.test.ts [2m([22m[2m8 tests[22m[2m)[22m[90m 53[2mms[22m[39m
+ [32m鉁?[39m packages/january/tests/combat/resolution.test.ts [2m([22m[2m18 tests[22m[2m)[22m[90m 14[2mms[22m[39m
+ [32m鉁?[39m packages/runtime/tests/runloop.test.ts [2m([22m[2m23 tests[22m[2m)[22m[90m 9[2mms[22m[39m
+ [32m鉁?[39m packages/january/tests/engine/runtime.test.ts [2m([22m[2m21 tests[22m[2m)[22m[90m 48[2mms[22m[39m
+ [32m鉁?[39m packages/shared/tests/persistence/depth.test.ts [2m([22m[2m9 tests[22m[2m)[22m[90m 102[2mms[22m[39m
+ [32m鉁?[39m packages/november/tests/snapshot-codec.test.ts [2m([22m[2m5 tests[22m[2m)[22m[90m 41[2mms[22m[39m
+ [32m鉁?[39m packages/enso/tests/w137-container-blindspot.test.ts [2m([22m[2m26 tests[22m[2m)[22m[90m 7[2mms[22m[39m
+ [32m鉁?[39m packages/runtime/tests/snapshot-intents.test.ts [2m([22m[2m14 tests[22m[2m)[22m[90m 6[2mms[22m[39m
+ [32m鉁?[39m packages/january/tests/input/index.test.ts [2m([22m[2m14 tests[22m[2m)[22m[90m 7[2mms[22m[39m
+ [32m鉁?[39m packages/shared/tests/persistence/equivalence.test.ts [2m([22m[2m6 tests[22m[2m)[22m[90m 25[2mms[22m[39m
+ [32m鉁?[39m packages/january/tests/engine/control.test.ts [2m([22m[2m11 tests[22m[2m)[22m[90m 50[2mms[22m[39m
+ [32m鉁?[39m packages/january/tests/clone-fidelity.test.ts [2m([22m[2m11 tests[22m[2m)[22m[90m 20[2mms[22m[39m
+ [32m鉁?[39m packages/december/tests/engine/audit-regressions.test.ts [2m([22m[2m15 tests[22m[2m)[22m[90m 37[2mms[22m[39m
+[90mstdout[2m | packages/enso/tests/guard.test.ts[2m > [22m[2mW-134 楠屾敹 10 路 閫愬抚鎵弿鐨勬€ц兘浠ｄ环锛堝疄娴嬬粰鏁帮級[2m > [22m[2m寮硅烦鐞冿紙鐪熷疄灏忓揩鐓э級锛?000 娆?snapshot 鐨勮８/瀹堝崼鑰楁椂缁欐暟
+[22m[39m[W-134 鎬ц兘] 寮硅烦鐞?1000 娆?snapshot锛氳８ 1.31ms锛屽畧鍗?3.98ms锛屽崟甯у閲?0.0027ms
+
+[90mstdout[2m | packages/enso/tests/guard.test.ts[2m > [22m[2mW-134 楠屾敹 10 路 閫愬抚鎵弿鐨勬€ц兘浠ｄ环锛堝疄娴嬬粰鏁帮級[2m > [22m[2m300 瀹炰綋锛堟帴杩戠湡瀹炲紩鎿庤妯★級锛氬崟甯у閲忕粰鏁帮紝涓斾綆浜?1ms 閲忕骇
+[22m[39m[W-134 鎬ц兘] 300 瀹炰綋 1000 娆?snapshot锛氳８ 15.64ms锛屽畧鍗?217.36ms锛屽崟甯у閲?0.2017ms
+
+ [32m鉁?[39m packages/enso/tests/guard.test.ts [2m([22m[2m10 tests[22m[2m)[22m[90m 245[2mms[22m[39m
+[90mstdout[2m | packages/_eval/tests/exp4-snapshot-restore.test.ts[2m > [22m[2mW-109 瀹為獙鈶?路 蹇収鎭㈠涓?state 褰㈢姸鍘嬪姏[2m > [22m[2m1. RuntimeSnapshot 鏈夋棤"寰呮秷璐规剰鍥?閫氶亾
+[22m[39m
+鈺愨晲鈺?1. 寰呮秷璐规剰鍥鹃€氶亾鐩樼偣 鈺愨晲鈺?鎶曢€?1 涓剰鍥惧悗 pendingIntents=1
+RuntimeSnapshot 瀛楁 = [state, frame, rngState, accumulator, config]
+02 搂7.1 瑕佹眰蹇呭惈锛歴tate / frame / rngState / accumulator / config
+02 搂7.1 琛ュ厖锛氥€屽繀瑕佹椂鍙湪鎵╁睍瀛楁涓繚瀛樺緟娑堣垂鎰忓浘銆佽緭鍏ユ簮娓告爣鍜?ENSO 閫昏緫甯ф槧灏勶紱鍙瀹冧滑褰卞搷鍚庣画琛屼负锛屽氨涓嶅緱鐪佺暐銆?02 搂7.2 鍚庢灉琛細銆屽緟娑堣垂鎰忓浘缂哄け 鈫?涓嬩竴甯ц竟鐣屽姩浣滀涪澶辨垨閲嶅銆?鈫?瀹為檯鎹曡幏鐨勫揩鐓ч噷鏈?pendingIntents 鍚?= false
+鈫?captureRuntimeSnapshot 鐨勫弬鏁板彧鏈?(source, state, rngState) 鈥斺€?鏃犳墿灞曞瓧娈甸€氶亾
+鈫?鏈緥涓揩鐓у鐨?pendingIntents=1 涓剰鍥惧湪鎭㈠鍚庡繀鐒朵涪澶?鎭㈠鏂?pendingIntents=0锛堝師鏂?1锛夆啋 鎰忓浘涓㈠け
+
+[90mstdout[2m | packages/_eval/tests/exp4-snapshot-restore.test.ts[2m > [22m[2mW-109 瀹為獙鈶?路 蹇収鎭㈠涓?state 褰㈢姸鍘嬪姏[2m > [22m[2m2. 娣卞害宓屽锛歠indUnsafeJsonPath 閫掑綊杈圭晫
+[22m[39m
+鈺愨晲鈺?2. 娣卞害宓屽鍘嬪姏 鈺愨晲鈺?depth=100: ok=false reason=serialize-failed锛?.20ms锛?depth=1000: ok=false reason=serialize-failed锛?.50ms锛?depth=5000: ok=false reason=serialize-failed锛?.09ms锛?depth=10000: ok=false reason=serialize-failed锛?.52ms锛?鈫?瑙傚療锛氭繁鎵槸閫掑綊瀹炵幇锛屾繁搴﹁繃澶ф椂鍙兘鏍堟孩鍑猴紙RangeError: Maximum call stack size exceeded锛?
+depth=5000锛堢函瀹夊叏鍊硷級: ok=false reason=serialize-failed锛?2.53ms锛?
+[90mstdout[2m | packages/_eval/tests/exp4-snapshot-restore.test.ts[2m > [22m[2mW-109 瀹為獙鈶?路 蹇収鎭㈠涓?state 褰㈢姸鍘嬪姏[2m > [22m[2m3. 蹇収鎭㈠鍚庣画璺戯紝涓庝笉涓柇杩愯鏄惁閫愬瓧娈典竴鑷?[22m[39m
+鈺愨晲鈺?3. 鎭㈠涓€鑷存€у疄楠?鈺愨晲鈺?20 tick 鍚庢崟鑾凤細frame=20 acc=0
+assertRestorable 閫氳繃锛坈onfig 閫愬瓧娈典竴鑷达級
+涓嶄腑鏂?40 tick: frame=40 collisions=400 score=0.006666666666666633
+涓柇鎭㈠ 40 tick: frame=40 collisions=400 score=0.006666666666666633
+鏁板€奸€愬瓧娈典竴鑷?= true
+娉細鏈疄楠屾槸"鎵嬪伐鎼繍 state"鐨勭畝鍖栨仮澶嶏紝鐪熷疄寮曟搸鐨?state 鎭㈠瑕佸鏉傚緱澶?鈫?鍏抽敭闄愬埗锛氬揩鐓ч噷娌℃湁寰呮秷璐规剰鍥句笌杈撳叆婧愭父鏍囷紝鎭㈠鍚庤繖浜涘繀鐒朵涪澶?
+ [32m鉁?[39m packages/_eval/tests/exp4-snapshot-restore.test.ts [2m([22m[2m4 tests[22m[2m)[22m[90m 78[2mms[22m[39m
+[90mstdout[2m | packages/_eval/tests/exp4-snapshot-restore.test.ts[2m > [22m[2mW-109 瀹為獙鈶?路 蹇収鎭㈠涓?state 褰㈢姸鍘嬪姏[2m > [22m[2m4. 澶?state 鐨?snapshot 鎴愭湰
+[22m[39m
+鈺愨晲鈺?4. 澶?state 蹇収鎴愭湰 鈺愨晲鈺?瀹炰綋鏁?1000: snapshot() 鑰楁椂=0.03ms锛屽簭鍒楀寲鍚庣害 18.7KB
+瀹炰綋鏁?10000: snapshot() 鑰楁椂=0.01ms锛屽簭鍒楀寲鍚庣害 203.2KB
+瀹炰綋鏁?100000: snapshot() 鑰楁椂=0.04ms锛屽簭鍒楀寲鍚庣害 2224.7KB
+鈫?Q4 瑙傚療鐐癸細snapshot() 璇箟鎶曞奖鎴愭湰鈥斺€旂湡瀹炲紩鎿?state 宸ㄥぇ鏃讹紝
+   姣?tick 鍙戝竷蹇収 + AI 璇诲彇锛屾垚鏈槸鍚﹀彲鎺ュ彈锛堟湰瀹為獙鍙粰閲忕骇锛屼笉鍐掑厖鍩哄噯锛?
+[90mstdout[2m | packages/enso/examples/bouncing-ball/tests/provider.test.ts[2m > [22m[2mW-002-P1 路 楂橀€熺鎾炵┛閫忓洖褰?[2m > [22m[2m20 seed 脳 600 甯?AI 椹卞姩锛氭瘡 seed score >= 3 涓?600 甯у唴涓?lost锛堝楠屾爣鍑?1/3锛?[22m[39m[P1 澶嶉獙鏁版嵁] 20 seeds score: min=9 avg=9.00 max=9 lostSeeds=0
+
+[90mstdout[2m | packages/enso/examples/bouncing-ball/tests/provider.test.ts[2m > [22m[2mW-002-P1 路 楂橀€熺鎾炵┛閫忓洖褰?[2m > [22m[2m绌块€忚鏁?= 0锛氱悆搴曡法杩囨尅鏉块《闈笖 x 鍦ㄨ寖鍥村唴锛屽綋甯у繀寰楀垎锛堝楠屾爣鍑?2锛?[22m[39m[P1 澶嶉獙鏁版嵁] crossings=180 penetrations=0
+
+ [32m鉁?[39m packages/enso/examples/bouncing-ball/tests/provider.test.ts [2m([22m[2m15 tests[22m[2m)[22m[90m 31[2mms[22m[39m
+ [32m鉁?[39m packages/december/tests/turn-battle.test.ts [2m([22m[2m14 tests[22m[2m)[22m[90m 12[2mms[22m[39m
+ [32m鉁?[39m packages/enso/tests/protocol.test.ts [2m([22m[2m25 tests[22m[2m)[22m[90m 9[2mms[22m[39m
+ [32m鉁?[39m packages/january/tests/w120-acceptance.test.ts [2m([22m[2m8 tests[22m[2m)[22m[90m 107[2mms[22m[39m
+ [32m鉁?[39m packages/january/tests/determinism/replay.test.ts [2m([22m[2m10 tests[22m[2m)[22m[90m 192[2mms[22m[39m
+ [32m鉁?[39m packages/december/tests/engine/control.test.ts [2m([22m[2m12 tests[22m[2m)[22m[90m 53[2mms[22m[39m
+ [32m鉁?[39m packages/january/tests/physics/collision.test.ts [2m([22m[2m20 tests[22m[2m)[22m[90m 23[2mms[22m[39m
+ [32m鉁?[39m packages/shared/tests/persistence/serialize.test.ts [2m([22m[2m14 tests[22m[2m)[22m[90m 6[2mms[22m[39m
+ [32m鉁?[39m packages/december/tests/campaign-save.test.ts [2m([22m[2m9 tests[22m[2m)[22m[90m 31[2mms[22m[39m
+ [32m鉁?[39m packages/november/tests/fighting.test.ts [2m([22m[2m11 tests[22m[2m)[22m[90m 68[2mms[22m[39m
+ [32m鉁?[39m packages/shared/tests/persistence/failures.test.ts [2m([22m[2m7 tests[22m[2m)[22m[90m 5[2mms[22m[39m
+ [32m鉁?[39m packages/november/tests/replay-envelope.test.ts [2m([22m[2m10 tests[22m[2m)[22m[90m 49[2mms[22m[39m
+[90mstdout[2m | packages/_eval/tests/exp3-q6-multi-actor.test.ts[2m > [22m[2mW-109 瀹為獙鈶?路 Q6 浜烘満鍚屽満鎶€鏈彲琛屾€?[2m > [22m[2m1. EnsoAction 鐜扮姸锛氭湁鏃?actor / 鑳藉惁鍖哄垎鏉ユ簮
+[22m[39m
+鈺愨晲鈺?1. EnsoAction 瀛楁鐩樼偣 鈺愨晲鈺?actions() 杩斿洖瀵硅薄 = {"kind":"attack","label":"attack"}
+瀛楁闆?= [kind, label]
+01 搂4.3 EnsoAction 瀹氫箟瀛楁锛歬ind / params? / label? 鈥斺€?鏃?actor / playerId / source
+鈫?鍗忚灞傛棤娉曞尯鍒?杩欎釜鎰忓浘鏄皝鎶曠殑"
+act({kind:'attack', params:{actor:'player-1'}}) 鈫?ok=true
+鈫?params 鏄嚜鐢?Record锛岃娉曚笂鑳藉 actor锛涗絾鍗忚涓嶆牎楠屻€佷笉淇濊瘉銆丳rovider 鍙拷鐣?
+[90mstdout[2m | packages/_eval/tests/exp3-q6-multi-actor.test.ts[2m > [22m[2mW-109 瀹為獙鈶?路 Q6 浜烘満鍚屽満鎶€鏈彲琛屾€?[2m > [22m[2m2. 涓や釜杈撳叆婧愬悓甯у悇鍑轰竴涓剰鍥撅細瀹為檯浼氬彂鐢熶粈涔?[22m[39m
+鈺愨晲鈺?2. 鍙岃緭鍏ユ簮鍚屽抚閲囨牱瀹為獙 鈺愨晲鈺?human.pending=1 ai.pending=1
+human.sample(frame=0) 鈫?{"kind":"attack","label":"human"}
+ai.sample(frame=0)    鈫?{"kind":"guard","label":"ai"}
+鈫?涓や釜婧愮‘瀹炶兘鍚勫嚭涓€涓剰鍥撅紙InputSource 鎺ュ彛鏈韩涓嶉樆姝㈠婧愶級
+act(human鎰忓浘) 鈫?ok=true锛沘ct(ai鎰忓浘) 鈫?ok=true
+Provider pendingIntents=2锛堜袱涓剰鍥鹃兘杩涗簡鍚屼竴闃熷垪锛?娑堣垂鍚?frame=0锛屼袱涓剰鍥炬寜鍒拌揪椤哄簭渚濇鐢熸晥锛?1 搂4.4 涓嶅彉閲?5 榛樿鎺掗槦锛?鈫?鎶€鏈笂"鑳借窇"锛屼絾璇箟涓婃棤娉曞綊灞烇細璋佺殑鏀诲嚮锛熻皝璇ヨ鎷掔粷锛熷洖鏀惧浣曞尯鍒嗘潵婧愶紵
+鍚屼竴婧愯繛 push 涓や釜锛歴ample#1=1 sample#2=2锛坧ending=0锛?鈫?鍗曟簮涓€甯у彧鍑轰竴涓剰鍥撅紙QueueInputSource L117 涓€娆?shift 涓€涓級
+鈫?鑻ヨ"鐜╁涓€甯у唴杩炴寜涓ら敭"閮界敓鏁堬紝鐜版湁瀹炵幇浼氫涪绗簩涓?
+[90mstdout[2m | packages/_eval/tests/exp3-q6-multi-actor.test.ts[2m > [22m[2mW-109 瀹為獙鈶?路 Q6 浜烘満鍚屽満鎶€鏈彲琛屾€?[2m > [22m[2m3. 鍔?actor 鐨勬渶灏忔敼鍔ㄦ湁澶氬ぇ
+[22m[39m
+鈺愨晲鈺?3. 鏈€灏忔敼鍔ㄦ柟妗堝疄璇?鈺愨晲鈺?鏂规锛欵nsoAction 鍔犲彲閫?actor?: string锛汸rovider 鍦?act() 閲岃褰曟潵婧?
+甯?actor 鐨勬剰鍥捐褰?= [{"actor":"human","kind":"attack"},{"actor":"ai","kind":"guard"},{"actor":"ai","kind":"attack"}]
+validateProvider(鍔?actor 鐗? 鈫?ok=false
+  鉁?not-serializable: $.state.lastHitAt 鏄?Date锛圝SON.stringify 浼氶潤榛樿浆涓哄瓧绗︿覆锛岀被鍨嬩涪澶憋紱鏍囧噯 codec 鎷掓敹锛?鈫?鏀瑰姩闈細EnsoAction 鍔犱竴涓彲閫夊瓧娈?+ Provider 鑷瑙ｆ瀽 params.actor
+鈫?浠ｄ环锛氬崗璁笉鏍￠獙 actor 鍚堟硶鎬э紝浠讳綍 Provider 鍙拷鐣ュ畠 鈫?"鑳藉甫"鈮?蹇呴』璁?
+
+[90mstdout[2m | packages/_eval/tests/exp3-q6-multi-actor.test.ts[2m > [22m[2mW-109 瀹為獙鈶?路 Q6 浜烘満鍚屽満鎶€鏈彲琛屾€?[2m > [22m[2m4. 寤惰繜鍋囪瀹炶瘉锛歀LM 鏁扮櫨姣 vs 涓€甯?16.7ms
+[22m[39m
+鈺愨晲鈺?4. 寤惰繜瀹炶瘉锛圦6-B 绗?1 椤癸級鈺愨晲鈺?涓€甯?= 16.67ms锛坱ickRate=60锛?LLM 鎺ㄧ悊鍋囪 300ms / 800ms / 2000ms锛?  300ms = 18.0 tick
+  800ms = 48.0 tick
+  2000ms = 120.0 tick
+sampleEveryNthTick=1 鏃讹紝1 绉掞紙60 tick锛夐噰鏍?60 娆?鈫?鑻?AI 姣忔鍐崇瓥瑕?300ms锛?8 tick锛夛紝鍒?1 绉掑唴鍙兘瀹屾垚 ~3 娆″喅绛栵紱
+   浣嗗抚杈圭晫浠嶆瘡 tick 閲囨牱鈥斺€旈噰鏍峰埌鐨勬槸"杩樻病绠楀畬鐨勬棫鍐崇瓥"鎴栭渶瑕佸紓姝ョ紦瀛?鈫?缁撹锛氬疄鏃跺鎴樹笅 AI 鍙嶅簲鑷冲皯婊炲悗 18鈥?20 tick锛?.3鈥? 绉掞級锛?   鏍兼枟/鍔ㄤ綔绫绘棤娉曟帴鍙楋紱鍥炲悎鍒舵垨鎱㈣妭濂忓彲鎺ュ彈
+advance(0.5s)锛堣ˉ璺?5 tick锛夆啋 閲囨牱 5 娆★紙姣?tick 閮介噰锛屼笉鍥犺ˉ璺戣烦杩囷級
+鈫?琛ヨ窇鏃?AI 浼氬湪鍚屼竴鐪熷疄鏃跺埢琚繛缁噰鏍?5 娆?鈥斺€?寮傛 LLM 鍐崇瓥鍦ㄨ繖 5 娆￠噷鏃犳硶鍙樺寲
+
+[90mstdout[2m | packages/_eval/tests/exp3-q6-multi-actor.test.ts[2m > [22m[2mW-109 瀹為獙鈶?路 Q6 浜烘満鍚屽満鎶€鏈彲琛屾€?[2m > [22m[2m5. Q6-B 绗?4 椤癸細浜烘満鍚屽満 vs AI 鐙珛鐜╃殑澧為噺
+[22m[39m
+鈺愨晲鈺?5. 澧為噺浠峰€煎疄璇?鈺愨晲鈺?鍚屼竴濂楀崗璁笅锛?AI 鐙珛鐜?涓?浜烘満鍚屽満"瀵瑰崗璁殑瑕佹眰宸紓锛?AI 鐙珛鐜╋細鍗曡緭鍏ユ簮锛寁alidateProvider ok=false
+浜烘満鍚屽満棰濆瑕佹眰锛堝綋鍓嶅叏缂猴級锛?  鈶?鎰忓浘褰掑睘锛坅ctor锛夆€斺€?鍗忚鏃犲瓧娈?  鈶?澶氭簮閲囨牱椤哄簭 鈥斺€?02 搂4.3 鐩镐綅鍙啓鍗曟簮
+  鈶?鍚屽抚鍐茬獊浠茶 鈥斺€?01 搂4.4 涓嶅彉閲?5 鍙"鎸?Provider 鏄庣ず瑙勫垯"锛屾湭鍖哄垎鏉ユ簮
+  鈶?鍙屾簮鍥炴斁 鈥斺€?02 搂7.1 蹇収鏃?杈撳叆婧愭父鏍?瀹炵幇閫氶亾锛堣瀹為獙鈶ｏ級
+  鈶?鑳滆礋/璁″垎褰掑睘 鈥斺€?搴旂敤灞傦紝鏃犲叡浜敮鎸?
+ [32m鉁?[39m packages/_eval/tests/exp3-q6-multi-actor.test.ts [2m([22m[2m5 tests[22m[2m)[22m[90m 4[2mms[22m[39m
+ [32m鉁?[39m packages/january/tests/ai/behavior.test.ts [2m([22m[2m12 tests[22m[2m)[22m[90m 14[2mms[22m[39m
+ [32m鉁?[39m packages/november/tests/e2e-demo.test.ts [2m([22m[2m7 tests[22m[2m)[22m[90m 79[2mms[22m[39m
+ [32m鉁?[39m packages/shared/tests/rpg/rpg.test.ts [2m([22m[2m12 tests[22m[2m)[22m[90m 8[2mms[22m[39m
+ [32m鉁?[39m packages/november/tests/control.test.ts [2m([22m[2m9 tests[22m[2m)[22m[90m 44[2mms[22m[39m
+ [32m鉁?[39m packages/november/tests/sprite-frame-table.test.ts [2m([22m[2m16 tests[22m[2m)[22m[90m 10[2mms[22m[39m
+ [32m鉁?[39m packages/january/tests/animation/index.test.ts [2m([22m[2m8 tests[22m[2m)[22m[90m 6[2mms[22m[39m
+[90mstdout[2m | packages/_eval/tests/exp2-runtime-heavy.test.ts[2m > [22m[2mW-109 瀹為獙鈶?路 runtime 琛ヨ窇涓庡垎鐣?A[2m > [22m[2m1. 涓€甯?1000 娆＄鎾烇細琛ヨ窇涓婇檺涓庨洩宕?[22m[39m
+鈺愨晲鈺?1. 閲嶆椿瀹為獙锛堟瘡甯?1000 娆＄鎾烇級鈺愨晲鈺?advance(0.5s) 鈫?ticks=5 dropped=25 acc=0.000000 鑰楁椂=0.91ms
+  maxCatchUpTicks 榛樿=5锛屽崟娆℃帹杩涜閽冲埌 5锛屼涪寮?25 甯?  蹇収 frame=5 collisionCount=5000
+  鈫?30 tick 鐨勭湡瀹炴椂闂村彧鎺ㄨ繘浜?5 tick锛氭ā鎷熸參浜庣湡瀹炴椂闂达紙涓㈠抚锛夛紝涓嶆槸闆穿
+  杩炵画 5 娆?advance(0.5s)锛氱疮璁?ticks=25 绱 dropped=125
+  鈫?姣忔閮介挸鍦ㄤ笂闄愶紝绱Н鍣ㄤ笉鏃犻檺澧為暱锛圧2/R3 鎴愮珛锛夛紱浠ｄ环鏄ā鎷熸椂闂存寔缁惤鍚庣湡瀹炴椂闂?
+[90mstdout[2m | packages/_eval/tests/exp2-runtime-heavy.test.ts[2m > [22m[2mW-109 瀹為獙鈶?路 runtime 琛ヨ窇涓庡垎鐣?A[2m > [22m[2m2. 鍒嗙晫 A锛氬垹鎺夋覆鏌撳眰锛岄€昏緫鏄惁浠嶆纭?[22m[39m
+鈺愨晲鈺?2. 鍒嗙晫 A 瀹為獙锛?1 搂4.2锛氬垹娓叉煋灞?AI 浠嶈兘瀹屾垚娓告垙锛夆晲鈺愨晲
+甯︽覆鏌撳眰 30 tick: frame=30 score=0.004999999999999977 collisions=300 heroHp=70 events=30
+鍒犳覆鏌撳眰 30 tick: frame=30 score=0.004999999999999977 collisions=300 heroHp=70 events=30
+閫愬瓧娈典竴鑷?= true
+鈫?鍒嗙晫 A 鎴愮珛锛氭覆鏌撳眰鍒犻櫎鍚庨€昏緫缁撴灉瀹屽叏涓€鑷达紙娓叉煋灞傛湭鍥炲啓 state锛?
+[90mstdout[2m | packages/_eval/tests/exp2-runtime-heavy.test.ts[2m > [22m[2mW-109 瀹為獙鈶?路 runtime 琛ヨ窇涓庡垎鐣?A[2m > [22m[2m3. runtime GameClock 涓?shared GameClock 鑳藉惁鐩存帴瀵规帴
+[22m[39m
+鈺愨晲鈺?3. 涓や釜 GameClock 鎺ュ彛瀵规帴瀹為獙 鈺愨晲鈺?runtime GameClock: frame=2 elapsed=0.03333333333333333 tickRate=60
+runtime GameClock 鏈?dt getter 鍚?= false
+shared GameClock 鎺ュ彛瑕佹眰: { frame, dt, elapsed }锛?3 搂4.5锛?鎶?runtime GameClock 鐩存帴浼犵粰 createAudio 鈫?鎶涢敊: createAudio: clock 褰㈢姸闈炴硶锛堥渶瑕?frame:闈炶礋鏁存暟 / dt:鏈夐檺姝ｆ暟 / elapsed:number锛?杞崲鍚?createGameClock(frame=2, tickRate=60) 鈫?frame=2 dt=0.016666666666666666 elapsed=0.03333333333333333
+elapsed 鏄惁绛変簬 runtime 鐨?elapsed = true锛坮untime=0.03333333333333333 shared=0.03333333333333333锛?鈫?涓や釜鏃堕挓鍚屽悕涓嶅悓鐗╋細runtime 瀹炰緥缂?dt锛屾棤娉曠洿鎺ユ弧瓒?shared GameClock 鎺ュ彛锛涘繀椤绘瘡甯ц浆鎹?
+[90mstdout[2m | packages/_eval/tests/exp2-runtime-heavy.test.ts[2m > [22m[2mW-109 瀹為獙鈶?路 runtime 琛ヨ窇涓庡垎鐣?A[2m > [22m[2m4. advance 涓?stepOnce 鐩镐綅涓€鑷存€э紙鍚?audio flush锛?[22m[39m
+鈺愨晲鈺?4. advance vs stepOnce 鐩镐綅涓€鑷存€?鈺愨晲鈺?advance脳20  : plays=20 frame=20 collisions=100
+stepOnce脳20 : plays=20 frame=20 collisions=100
+鐩镐綅涓€鑷?= true
+
+ [32m鉁?[39m packages/_eval/tests/exp2-runtime-heavy.test.ts [2m([22m[2m4 tests[22m[2m)[22m[90m 6[2mms[22m[39m
+ [32m鉁?[39m packages/december/tests/engine/loot.test.ts [2m([22m[2m7 tests[22m[2m)[22m[90m 39[2mms[22m[39m
+ [32m鉁?[39m packages/november/tests/pointer-input.test.ts [2m([22m[2m4 tests[22m[2m)[22m[90m 26[2mms[22m[39m
+ [32m鉁?[39m packages/shared/tests/pointer-input/pointer-input.test.ts [2m([22m[2m8 tests[22m[2m)[22m[90m 7[2mms[22m[39m
+ [32m鉁?[39m packages/december/tests/engine/feedback.test.ts [2m([22m[2m7 tests[22m[2m)[22m[90m 27[2mms[22m[39m
+ [32m鉁?[39m packages/january/tests/replay-envelope.test.ts [2m([22m[2m10 tests[22m[2m)[22m[90m 55[2mms[22m[39m
+ [32m鉁?[39m packages/january/tests/input/pointer.test.ts [2m([22m[2m4 tests[22m[2m)[22m[90m 24[2mms[22m[39m
+[90mstdout[2m | packages/_eval/tests/exp1-enso-flow.test.ts[2m > [22m[2mW-109 瀹為獙鈶?路 ENSO 鍏ㄦ祦绋嬩笌涓夊寘鎺ョ紳[2m > [22m[2m1. ENSO 浜旀柟娉曞叏娴佺▼锛坉escribe/snapshot/actions/act/reset锛?[22m[39m
+鈺愨晲鈺?1. ENSO 浜旀柟娉曞叏娴佺▼ 鈺愨晲鈺?describe: id=fake-engine ensoVersion=1.0(==1.0) timeModel=realtime deterministic=true
+describe.actionKinds=[attack, guard, wait]
+snapshot: frame=0 phase=playing stateKeys=[frame, eventsFired, hitTargets, hp, lastHitAt, entities, collisionCount, score]
+actions()=[attack, guard, wait]
+act(attack) 鈫?ok=true events=[{"type":"intent-queued","data":{"kind":"attack"}}]
+act(nope) 鈫?ok=false rejected=unknown-kind
+娑堣垂鎰忓浘+step 鍚?frame=1锛宻lime hp=20
+reset() 鍚?frame=0 pendingIntents=0
+
+[90mstdout[2m | packages/_eval/tests/exp1-enso-flow.test.ts[2m > [22m[2mW-109 瀹為獙鈶?路 ENSO 鍏ㄦ祦绋嬩笌涓夊寘鎺ョ紳[2m > [22m[2m2. validateProvider 瀵瑰紩鎿?state 鐨勫垽鏂?[22m[39m
+鈺愨晲鈺?2. validateProvider锛堟寕杞芥牎楠岋級鈺愨晲鈺?validateProvider(甯?Date + Set/Map + DAG) 鈫?ok=false
+  鉁?not-serializable: $.state.lastHitAt 鏄?Date锛圝SON.stringify 浼氶潤榛樿浆涓哄瓧绗︿覆锛岀被鍨嬩涪澶憋紱鏍囧噯 codec 鎷掓敹锛?
+[90mstdout[2m | packages/_eval/tests/exp1-enso-flow.test.ts[2m > [22m[2mW-109 瀹為獙鈶?路 ENSO 鍏ㄦ祦绋嬩笌涓夊寘鎺ョ紳[2m > [22m[2m3. 鍚屼竴浠?state锛歱ersistence vs ENSO 鏍￠獙锛堝彛寰勬槸鍚︿竴鑷达級
+[22m[39m
+鈺愨晲鈺?3. 鍚屼竴浠?state 涓よ竟鎬庝箞璇?鈺愨晲鈺?[鍚?Date] ENSO checkSerializable 鈫?ok=false
+    鉁?not-serializable: $.lastHitAt 鏄?Date锛圝SON.stringify 浼氶潤榛樿浆涓哄瓧绗︿覆锛岀被鍨嬩涪澶憋紱鏍囧噯 codec 鎷掓敹锛?[鍚?Date] persistence.save 鈫?ok=false reason=serialize-failed
+    detail=slot=slot1 data.lastHitAt 涓?JSON 涓嶅畨鍏ㄥ€硷細Date锛坰tringify 闈欓粯杞瓧绗︿覆涓㈢被鍨嬶紝璇诲洖涓嶇瓑浜庡師鍊硷紝灞炴洿闅愯斀鐨勫亣鎴愬姛锛夆€斺€斿凡鎷掔粷锛圵-103 搂鍏蜂簲鏂█ 10 / W-108 搂鍥涳級
+
+[鏃?Date] ENSO checkSerializable 鈫?ok=false
+    鉁?not-serializable: $.lastHitAt 鏄?undefined锛圝SON 浼氫涪鎺夎閿級
+[鏃?Date] persistence.save 鈫?ok=false reason=serialize-failed
+    detail=slot=slot2 data.lastHitAt 涓?JSON 涓嶅畨鍏ㄥ€硷細undefined/function/symbol锛坰tringify 浼氶潤榛樼渷鐣ユ垨鍙樺舰涓?null锛夆€斺€斿凡鎷掔粷锛圵-103 搂鍏蜂簲鏂█ 10 / W-108 搂鍥涳級
+
+[90mstdout[2m | packages/_eval/tests/exp1-enso-flow.test.ts[2m > [22m[2mW-109 瀹為獙鈶?路 ENSO 鍏ㄦ祦绋嬩笌涓夊寘鎺ョ紳[2m > [22m[2m4. 闅旂瀹為獙锛欴AG 浼氳 ENSO 璇垽涓哄惊鐜紩鐢ㄥ悧
+[22m[39m
+鈺愨晲鈺?4. DAG 闅旂瀹為獙 鈺愨晲鈺?ENSO checkSerializable(DAG: 鍚屼竴瀵硅薄琚?x/y 涓ゅ寮曠敤) 鈫?ok=true
+瀵圭収 checkSerializable(闈炲叡浜瓑浠风粨鏋? 鈫?ok=true
+persistence.save(鍚屼竴 DAG) 鈫?ok=true
+    璇诲洖 x === y锛坧ersistence 鏄惁淇濈湡鍏变韩寮曠敤锛? false
+
+ [32m鉁?[39m packages/_eval/tests/exp1-enso-flow.test.ts [2m([22m[2m6 tests[22m[2m)[22m[90m 5[2mms[22m[39m
+[90mstdout[2m | packages/_eval/tests/exp1-enso-flow.test.ts[2m > [22m[2mW-109 瀹為獙鈶?路 ENSO 鍏ㄦ祦绋嬩笌涓夊寘鎺ョ紳[2m > [22m[2m5. 鍒嗙晫 A 棰勯獙锛氬垹鎺夋覆鏌撳眰鍚庡崗璁槸鍚︿粛瀹屾暣
+[22m[39m
+鈺愨晲鈺?5. 鍒嗙晫 A 棰勯獙锛堝垹娓叉煋灞傦級鈺愨晲鈺?engine.render = null锛堝凡鍒狅級
+validateProvider(鏃犳覆鏌? 鈫?ok=false
+鏃犳覆鏌撲粛鍙?act/step/snapshot锛歰k=true frame=1 phase=playing
+
+[90mstdout[2m | packages/_eval/tests/exp1-enso-flow.test.ts[2m > [22m[2mW-109 瀹為獙鈶?路 ENSO 鍏ㄦ祦绋嬩笌涓夊寘鎺ョ紳[2m > [22m[2m6. act() 杩斿洖 events 鏄惁杩濆弽 01 搂4.4 涓嶅彉閲?3
+[22m[39m
+鈺愨晲鈺?6. act() events 鏍稿 鈺愨晲鈺?01 搂4.4 涓嶅彉閲?3锛氥€宎ct() 杩斿洖鏃朵笉寰楁彁鍓嶄慨鏀规父鎴忕姸鎬侊紝涓嶅緱杩斿洖鏈潵甯ф墠浼氫骇鐢熺殑浜嬩欢銆?鏈?Provider act(attack) 鈫?events=[{"type":"intent-queued","data":{"kind":"attack"}}]
+鈫?鍒ゅ畾瑙佹姤鍛?Q1/Q2锛坕ntent-queued 灞炲彈鐞嗗洖鎵ц繕鏄湭鏉ュ抚浜嬩欢锛?
+ [32m鉁?[39m packages/december/tests/replay-envelope.test.ts [2m([22m[2m9 tests[22m[2m)[22m[90m 60[2mms[22m[39m
+ [32m鉁?[39m packages/enso/tests/replay-envelope.test.ts [2m([22m[2m13 tests[22m[2m)[22m[90m 10[2mms[22m[39m
+ [32m鉁?[39m packages/shared/tests/replay-integrity/integrity.test.ts [2m([22m[2m10 tests[22m[2m)[22m[90m 7[2mms[22m[39m
+ [32m鉁?[39m packages/shared/examples/with-enso/tests/dice-duel.test.ts [2m([22m[2m7 tests[22m[2m)[22m[90m 8[2mms[22m[39m
+ [32m鉁?[39m packages/january/tests/level/navigation.test.ts [2m([22m[2m13 tests[22m[2m)[22m[90m 14[2mms[22m[39m
+ [32m鉁?[39m packages/shared/tests/package-exports.test.ts [2m([22m[2m4 tests[22m[2m)[22m[90m 118[2mms[22m[39m
+ [32m鉁?[39m packages/november/tests/animation.test.ts [2m([22m[2m13 tests[22m[2m)[22m[90m 5[2mms[22m[39m
+ [32m鉁?[39m packages/runtime/tests/determinism.test.ts [2m([22m[2m6 tests[22m[2m)[22m[90m 8[2mms[22m[39m
+ [32m鉁?[39m packages/january/tests/renderer/render-frame.test.ts [2m([22m[2m3 tests[22m[2m)[22m[90m 4[2mms[22m[39m
+ [32m鉁?[39m packages/december/tests/renderer/sprite-rendering.test.ts [2m([22m[2m6 tests[22m[2m)[22m[90m 9[2mms[22m[39m
+ [32m鉁?[39m packages/shared/tests/audio/backend.test.ts [2m([22m[2m9 tests[22m[2m)[22m[90m 7[2mms[22m[39m
+ [32m鉁?[39m packages/december/tests/physics/audit-regressions.test.ts [2m([22m[2m10 tests[22m[2m)[22m[90m 14[2mms[22m[39m
+ [32m鉁?[39m packages/december/tests/input/pointer.test.ts [2m([22m[2m4 tests[22m[2m)[22m[90m 18[2mms[22m[39m
+ [32m鉁?[39m packages/november/tests/ai.test.ts [2m([22m[2m13 tests[22m[2m)[22m[90m 4[2mms[22m[39m
+ [32m鉁?[39m packages/december/tests/physics/wall-penetration.test.ts [2m([22m[2m12 tests[22m[2m)[22m[90m 23[2mms[22m[39m
+ [32m鉁?[39m packages/december/tests/engine/area-attack.test.ts [2m([22m[2m7 tests[22m[2m)[22m[90m 17[2mms[22m[39m
+ [32m鉁?[39m packages/november/tests/input-manager.test.ts [2m([22m[2m8 tests[22m[2m)[22m[90m 12[2mms[22m[39m
+ [32m鉁?[39m packages/november/tests/physics.test.ts [2m([22m[2m14 tests[22m[2m)[22m[90m 7[2mms[22m[39m
+ [32m鉁?[39m packages/november/tests/enso/w152-units.test.ts [2m([22m[2m7 tests[22m[2m)[22m[90m 21[2mms[22m[39m
+ [32m鉁?[39m packages/january/tests/enso/w152-units.test.ts [2m([22m[2m7 tests[22m[2m)[22m[90m 10[2mms[22m[39m
+ [32m鉁?[39m packages/december/tests/enso/w152-units.test.ts [2m([22m[2m8 tests[22m[2m)[22m[90m 10[2mms[22m[39m
+ [32m鉁?[39m packages/shared/tests/canonicalize/canonicalize.test.ts [2m([22m[2m15 tests[22m[2m)[22m[90m 5[2mms[22m[39m
+ [32m鉁?[39m packages/enso/examples/bouncing-ball/tests/determinism.test.ts [2m([22m[2m9 tests[22m[2m)[22m[90m 36[2mms[22m[39m
+ [32m鉁?[39m packages/december/tests/ai/boss-phase.test.ts [2m([22m[2m5 tests[22m[2m)[22m[90m 26[2mms[22m[39m
+ [32m鉁?[39m packages/november/tests/replay-integrity.test.ts [2m([22m[2m8 tests[22m[2m)[22m[90m 43[2mms[22m[39m
+stderr | packages/shared/tests/audio/webaudio-sequence.test.ts > W-107 路 WebAudioBackend 璋冪敤搴忓垪锛坢ock AudioContext锛岄潪鐪熸満瀹炴祴锛?[2m > 琛ュ厖 路 resolveBuffer 瑙ｆ瀽涓嶅埌 鈫?闈欓粯鍙ユ焺锛屼笉瑙︾ createBufferSource锛堣矾寰勫尯鍒嗭級
+[audio] 闊抽璧勬簮缂哄け锛歝lip=missing-clip锛堟湰娆″強鍚庣画鍚?clip 涓嶅啀閲嶅璀﹀憡锛?
+ [32m鉁?[39m packages/shared/tests/audio/webaudio-sequence.test.ts [2m([22m[2m4 tests[22m[2m)[22m[90m 4[2mms[22m[39m
+ [32m鉁?[39m packages/december/tests/input/manager.test.ts [2m([22m[2m8 tests[22m[2m)[22m[90m 6[2mms[22m[39m
+ [32m鉁?[39m packages/shared/tests/prng/errors.test.ts [2m([22m[2m10 tests[22m[2m)[22m[90m 5[2mms[22m[39m
+ [32m鉁?[39m packages/january/tests/renderer/matrices.test.ts [2m([22m[2m7 tests[22m[2m)[22m[90m 4[2mms[22m[39m
+ [32m鉁?[39m packages/november/tests/engine.test.ts [2m([22m[2m9 tests[22m[2m)[22m[90m 9[2mms[22m[39m
+ [32m鉁?[39m packages/november/tests/clone-parity.test.ts [2m([22m[2m4 tests[22m[2m)[22m[90m 20[2mms[22m[39m
+ [32m鉁?[39m packages/january/tests/renderer/model.test.ts [2m([22m[2m9 tests[22m[2m)[22m[90m 30[2mms[22m[39m
+ [32m鉁?[39m packages/january/tests/replay-integrity.test.ts [2m([22m[2m8 tests[22m[2m)[22m[90m 49[2mms[22m[39m
+ [32m鉁?[39m packages/_eval/tests/w137-checker-codec-parity.test.ts [2m([22m[2m32 tests[22m[2m)[22m[90m 7[2mms[22m[39m
+ [32m鉁?[39m packages/december/tests/physics/aabb.test.ts [2m([22m[2m10 tests[22m[2m)[22m[90m 7[2mms[22m[39m
+ [32m鉁?[39m packages/december/tests/animation/state-machine.test.ts [2m([22m[2m10 tests[22m[2m)[22m[90m 5[2mms[22m[39m
+ [32m鉁?[39m packages/december/tests/determinism/w136-cross-engine.test.ts [2m([22m[2m4 tests[22m[2m)[22m[90m 4[2mms[22m[39m
+ [32m鉁?[39m packages/november/tests/navigation.test.ts [2m([22m[2m8 tests[22m[2m)[22m[90m 13[2mms[22m[39m
+ [32m鉁?[39m packages/shared/tests/persistence/storage-backend.test.ts [2m([22m[2m3 tests[22m[2m)[22m[90m 2[2mms[22m[39m
+ [32m鉁?[39m packages/december/tests/replay-integrity.test.ts [2m([22m[2m8 tests[22m[2m)[22m[90m 53[2mms[22m[39m
+ [32m鉁?[39m packages/shared/examples/minimal-game/tests/game.test.ts [2m([22m[2m6 tests[22m[2m)[22m[90m 5[2mms[22m[39m
+ [32m鉁?[39m packages/shared/tests/i18n/fallback.test.ts [2m([22m[2m4 tests[22m[2m)[22m[90m 3[2mms[22m[39m
+ [32m鉁?[39m packages/december/tests/level/navigation.test.ts [2m([22m[2m5 tests[22m[2m)[22m[90m 5[2mms[22m[39m
+ [32m鉁?[39m packages/december/tests/engine/camera.test.ts [2m([22m[2m5 tests[22m[2m)[22m[90m 25[2mms[22m[39m
+ [32m鉁?[39m packages/december/tests/determinism/replay-save.test.ts [2m([22m[2m3 tests[22m[2m)[22m[90m 22[2mms[22m[39m
+ [32m鉁?[39m packages/november/tests/determinism-input.test.ts [2m([22m[2m4 tests[22m[2m)[22m[90m 31[2mms[22m[39m
+ [32m鉁?[39m packages/december/tests/ai/behavior.test.ts [2m([22m[2m4 tests[22m[2m)[22m[90m 10[2mms[22m[39m
+ [32m鉁?[39m packages/shared/tests/persistence/isolation.test.ts [2m([22m[2m5 tests[22m[2m)[22m[90m 4[2mms[22m[39m
+ [32m鉁?[39m packages/shared/tests/integration/bundle-isolation.test.ts [2m([22m[2m5 tests[22m[2m)[22m[90m 75[2mms[22m[39m
+ [32m鉁?[39m packages/december/tests/determinism/w139-cross-engine-direct.test.ts [2m([22m[2m3 tests[22m[2m)[22m[90m 6[2mms[22m[39m
+ [32m鉁?[39m packages/shared/tests/audio/phase.test.ts [2m([22m[2m3 tests[22m[2m)[22m[90m 3[2mms[22m[39m
+ [32m鉁?[39m packages/shared/tests/time/clock.test.ts [2m([22m[2m7 tests[22m[2m)[22m[90m 4[2mms[22m[39m
+ [32m鉁?[39m packages/shared/tests/i18n/isolation.test.ts [2m([22m[2m3 tests[22m[2m)[22m[90m 3[2mms[22m[39m
+ [32m鉁?[39m templates/engine/december-provider/tests/renderer/render-mount.test.ts [2m([22m[2m3 tests[22m[2m)[22m[90m 9[2mms[22m[39m
+ [32m鉁?[39m packages/november/tests/campaign-save.test.ts [2m([22m[2m2 tests[22m[2m)[22m[90m 3[2mms[22m[39m
+ [32m鉁?[39m packages/shared/tests/i18n/errors.test.ts [2m([22m[2m4 tests[22m[2m)[22m[90m 2[2mms[22m[39m
+ [32m鉁?[39m packages/shared/tests/prng/sequence.test.ts [2m([22m[2m5 tests[22m[2m)[22m[90m 6[2mms[22m[39m
+ [32m鉁?[39m games/frost-dash/tests/provider.test.ts [2m([22m[2m7 tests[22m[2m)[22m[90m 45[2mms[22m[39m
+ [32m鉁?[39m packages/shared/tests/integration/reuse.test.ts [2m([22m[2m3 tests[22m[2m)[22m[90m 173[2mms[22m[39m
+ [32m鉁?[39m templates/engine/december-provider/tests/enso/provider.test.ts [2m([22m[2m5 tests[22m[2m)[22m[90m 19[2mms[22m[39m
+ [32m鉁?[39m packages/december/tests/renderer/paint-order.test.ts [2m([22m[2m3 tests[22m[2m)[22m[90m 5[2mms[22m[39m
+ [32m鉁?[39m packages/shared/tests/persistence/roundtrip.test.ts [2m([22m[2m3 tests[22m[2m)[22m[90m 4[2mms[22m[39m
+ [32m鉁?[39m packages/shared/tests/i18n/lookup.test.ts [2m([22m[2m5 tests[22m[2m)[22m[90m 2[2mms[22m[39m
+ [32m鉁?[39m packages/shared/tests/audio/dedupe.test.ts [2m([22m[2m5 tests[22m[2m)[22m[90m 3[2mms[22m[39m
+ [32m鉁?[39m packages/january/tests/campaign-save.test.ts [2m([22m[2m2 tests[22m[2m)[22m[90m 3[2mms[22m[39m
+ [32m鉁?[39m packages/november/tests/seed-validation.test.ts [2m([22m[2m5 tests[22m[2m)[22m[90m 10[2mms[22m[39m
+ [32m鉁?[39m packages/shared/tests/audio/isolation.test.ts [2m([22m[2m2 tests[22m[2m)[22m[90m 2[2mms[22m[39m
+ [32m鉁?[39m games/frost-dash/tests/game.test.ts [2m([22m[2m5 tests[22m[2m)[22m[90m 58[2mms[22m[39m
+ [32m鉁?[39m games/frost-dash/tests/render.test.ts [2m([22m[2m2 tests[22m[2m)[22m[90m 213[2mms[22m[39m
+[90mstdout[2m | games/frost-dash/tests/ai.test.ts[2m > [22m[2m鏈€灏?AI 路 鍙粡 ENSO 鍒扮粓灞€[2m > [22m[2m浠呯敤 describe/snapshot/actions/act/reset 璧板埌 won
+[22m[39m[AI] 璧板埌缁堝眬锛?07 姝ワ紝甯?107锛屾敹闆?3/3
+[AI] 鏈?5 姝ワ細[{"frame":103,"action":"left","phase":"playing","collected":2,"player":{"x":241.67,"y":305.53},"target":{"x":192,"y":320},"accepted":true},{"frame":104,"action":"left","phase":"playing","collected":2,"player":{"x":238.73,"y":305.59},"target":{"x":192,"y":320},"accepted":true},{"frame":105,"action":"left","phase":"playing","collected":2,"player":{"x":235.78,"y":305.64},"target":{"x":192,"y":320},"accepted":true},{"frame":106,"action":"left","phase":"playing","collected":2,"player":{"x":232.83,"y":305.69},"target":{"x":192,"y":320},"accepted":true},{"frame":107,"action":"left","phase":"won","collected":3,"player":{"x":229.87,"y":305.73},"target":{"x":192,"y":320},"accepted":true}]
+
+ [32m鉁?[39m games/frost-dash/tests/ai.test.ts [2m([22m[2m3 tests[22m[2m)[22m[90m 52[2mms[22m[39m
+ [32m鉁?[39m packages/december/tests/determinism/rng.test.ts [2m([22m[2m6 tests[22m[2m)[22m[90m 6[2mms[22m[39m
+ [32m鉁?[39m packages/january/tests/engine/seed-validation.test.ts [2m([22m[2m6 tests[22m[2m)[22m[90m 6[2mms[22m[39m
+ [32m鉁?[39m packages/december/tests/engine/seed-validation.test.ts [2m([22m[2m5 tests[22m[2m)[22m[90m 6[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m135 passed[39m[22m[90m (135)[39m
+[2m      Tests [22m [1m[32m1314 passed[39m[22m[2m | [22m[33m6 skipped[39m[90m (1320)[39m
+[2m   Start at [22m 23:23:01
+[2m   Duration [22m 39.96s[2m (transform 1.56s, setup 0ms, collect 6.85s, tests 4.64s, environment 17ms, prepare 9.32s)[22m
+
+鉁?闂ㄧ 3 閫氳繃
+
+鈹€鈹€ 闂ㄧ 4 路 纭畾鎬э紙鍚?seed 鍙岃窇锛?纭畾鎬у浠讹紙24 涓枃浠讹紝杩炶窇涓ら亶 = 鍚?seed 鍙岃窇锛夛細
+  packages/december/tests/ai/behavior.test.ts
+  packages/december/tests/ai/boss-phase.test.ts
+  packages/december/tests/determinism/replay-save.test.ts
+  packages/december/tests/determinism/replay.test.ts
+  packages/december/tests/determinism/rng.test.ts
+  packages/december/tests/determinism/w136-cross-engine.test.ts
+  packages/december/tests/determinism/w139-cross-engine-direct.test.ts
+  packages/december/tests/enso/provider.test.ts
+  packages/december/tests/renderer/paint-order.test.ts
+  packages/december/tests/renderer/sprite-rendering.test.ts
+  packages/enso/examples/bouncing-ball/tests/determinism.test.ts
+  packages/january/tests/ai/behavior.test.ts
+  packages/january/tests/determinism/replay.test.ts
+  packages/january/tests/enso/provider.test.ts
+  packages/january/tests/renderer/matrices.test.ts
+  packages/january/tests/renderer/model.test.ts
+  packages/january/tests/renderer/render-frame.test.ts
+  packages/january/tests/renderer/webgl-renderer.test.ts
+  packages/november/tests/ai.test.ts
+  packages/november/tests/ai/cpu-behavior.red.test.ts
+  packages/november/tests/determinism-input.test.ts
+  packages/november/tests/determinism/ai-pathfinding.test.ts
+  packages/november/tests/enso/provider.test.ts
+  packages/runtime/tests/determinism.test.ts
+
+[1m[7m[36m RUN [39m[27m[22m [36mv2.1.9 [39m[90mC:/Users/nieze/AppData/Local/Temp/opencode/W164-cold-read-r2[39m
+
+ [32m鉁?[39m packages/january/tests/renderer/webgl-renderer.test.ts [2m([22m[2m13 tests[22m[2m | [22m[33m5 skipped[39m[2m)[22m[90m 38[2mms[22m[39m
+ [32m鉁?[39m packages/november/tests/enso/provider.test.ts [2m([22m[2m20 tests[22m[2m)[22m[90m 76[2mms[22m[39m
+ [32m鉁?[39m packages/january/tests/enso/provider.test.ts [2m([22m[2m19 tests[22m[2m)[22m[90m 48[2mms[22m[39m
+ [32m鉁?[39m packages/november/tests/ai/cpu-behavior.red.test.ts [2m([22m[2m5 tests[22m[2m | [22m[33m1 skipped[39m[2m)[22m[90m 34[2mms[22m[39m
+ [32m鉁?[39m packages/november/tests/determinism/ai-pathfinding.test.ts [2m([22m[2m8 tests[22m[2m)[22m[90m 177[2mms[22m[39m
+ [32m鉁?[39m packages/december/tests/enso/provider.test.ts [2m([22m[2m14 tests[22m[2m)[22m[90m 36[2mms[22m[39m
+ [32m鉁?[39m packages/december/tests/determinism/replay.test.ts [2m([22m[2m14 tests[22m[2m)[22m[90m 122[2mms[22m[39m
+ [32m鉁?[39m packages/january/tests/determinism/replay.test.ts [2m([22m[2m10 tests[22m[2m)[22m[90m 195[2mms[22m[39m
+ [32m鉁?[39m packages/january/tests/ai/behavior.test.ts [2m([22m[2m12 tests[22m[2m)[22m[90m 15[2mms[22m[39m
+ [32m鉁?[39m packages/runtime/tests/determinism.test.ts [2m([22m[2m6 tests[22m[2m)[22m[90m 9[2mms[22m[39m
+ [32m鉁?[39m packages/january/tests/renderer/render-frame.test.ts [2m([22m[2m3 tests[22m[2m)[22m[90m 5[2mms[22m[39m
+ [32m鉁?[39m packages/december/tests/renderer/sprite-rendering.test.ts [2m([22m[2m6 tests[22m[2m)[22m[90m 11[2mms[22m[39m
+ [32m鉁?[39m packages/november/tests/ai.test.ts [2m([22m[2m13 tests[22m[2m)[22m[90m 5[2mms[22m[39m
+ [32m鉁?[39m packages/enso/examples/bouncing-ball/tests/determinism.test.ts [2m([22m[2m9 tests[22m[2m)[22m[90m 34[2mms[22m[39m
+ [32m鉁?[39m packages/december/tests/ai/boss-phase.test.ts [2m([22m[2m5 tests[22m[2m)[22m[90m 28[2mms[22m[39m
+ [32m鉁?[39m packages/january/tests/renderer/matrices.test.ts [2m([22m[2m7 tests[22m[2m)[22m[90m 4[2mms[22m[39m
+ [32m鉁?[39m packages/january/tests/renderer/model.test.ts [2m([22m[2m9 tests[22m[2m)[22m[90m 28[2mms[22m[39m
+ [32m鉁?[39m packages/december/tests/determinism/w136-cross-engine.test.ts [2m([22m[2m4 tests[22m[2m)[22m[90m 3[2mms[22m[39m
+ [32m鉁?[39m packages/december/tests/determinism/replay-save.test.ts [2m([22m[2m3 tests[22m[2m)[22m[90m 22[2mms[22m[39m
+ [32m鉁?[39m packages/november/tests/determinism-input.test.ts [2m([22m[2m4 tests[22m[2m)[22m[90m 34[2mms[22m[39m
+ [32m鉁?[39m packages/december/tests/ai/behavior.test.ts [2m([22m[2m4 tests[22m[2m)[22m[90m 8[2mms[22m[39m
+ [32m鉁?[39m packages/december/tests/determinism/w139-cross-engine-direct.test.ts [2m([22m[2m3 tests[22m[2m)[22m[90m 5[2mms[22m[39m
+ [32m鉁?[39m packages/december/tests/renderer/paint-order.test.ts [2m([22m[2m3 tests[22m[2m)[22m[90m 5[2mms[22m[39m
+ [32m鉁?[39m packages/december/tests/determinism/rng.test.ts [2m([22m[2m6 tests[22m[2m)[22m[90m 7[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m24 passed[39m[22m[90m (24)[39m
+[2m      Tests [22m [1m[32m194 passed[39m[22m[2m | [22m[33m6 skipped[39m[90m (200)[39m
+[2m   Start at [22m 23:23:42
+[2m   Duration [22m 7.80s[2m (transform 717ms, setup 0ms, collect 1.71s, tests 949ms, environment 3ms, prepare 1.65s)[22m
+
+
+[1m[7m[36m RUN [39m[27m[22m [36mv2.1.9 [39m[90mC:/Users/nieze/AppData/Local/Temp/opencode/W164-cold-read-r2[39m
+
+ [32m鉁?[39m packages/january/tests/renderer/webgl-renderer.test.ts [2m([22m[2m13 tests[22m[2m | [22m[33m5 skipped[39m[2m)[22m[90m 40[2mms[22m[39m
+ [32m鉁?[39m packages/november/tests/enso/provider.test.ts [2m([22m[2m20 tests[22m[2m)[22m[90m 83[2mms[22m[39m
+ [32m鉁?[39m packages/january/tests/enso/provider.test.ts [2m([22m[2m19 tests[22m[2m)[22m[90m 48[2mms[22m[39m
+ [32m鉁?[39m packages/november/tests/ai/cpu-behavior.red.test.ts [2m([22m[2m5 tests[22m[2m | [22m[33m1 skipped[39m[2m)[22m[90m 34[2mms[22m[39m
+ [32m鉁?[39m packages/november/tests/determinism/ai-pathfinding.test.ts [2m([22m[2m8 tests[22m[2m)[22m[90m 180[2mms[22m[39m
+ [32m鉁?[39m packages/december/tests/enso/provider.test.ts [2m([22m[2m14 tests[22m[2m)[22m[90m 38[2mms[22m[39m
+ [32m鉁?[39m packages/december/tests/determinism/replay.test.ts [2m([22m[2m14 tests[22m[2m)[22m[90m 122[2mms[22m[39m
+ [32m鉁?[39m packages/january/tests/determinism/replay.test.ts [2m([22m[2m10 tests[22m[2m)[22m[90m 196[2mms[22m[39m
+ [32m鉁?[39m packages/january/tests/ai/behavior.test.ts [2m([22m[2m12 tests[22m[2m)[22m[90m 16[2mms[22m[39m
+ [32m鉁?[39m packages/runtime/tests/determinism.test.ts [2m([22m[2m6 tests[22m[2m)[22m[90m 8[2mms[22m[39m
+ [32m鉁?[39m packages/january/tests/renderer/render-frame.test.ts [2m([22m[2m3 tests[22m[2m)[22m[90m 4[2mms[22m[39m
+ [32m鉁?[39m packages/december/tests/renderer/sprite-rendering.test.ts [2m([22m[2m6 tests[22m[2m)[22m[90m 10[2mms[22m[39m
+ [32m鉁?[39m packages/november/tests/ai.test.ts [2m([22m[2m13 tests[22m[2m)[22m[90m 5[2mms[22m[39m
+ [32m鉁?[39m packages/enso/examples/bouncing-ball/tests/determinism.test.ts [2m([22m[2m9 tests[22m[2m)[22m[90m 38[2mms[22m[39m
+ [32m鉁?[39m packages/december/tests/ai/boss-phase.test.ts [2m([22m[2m5 tests[22m[2m)[22m[90m 28[2mms[22m[39m
+ [32m鉁?[39m packages/january/tests/renderer/matrices.test.ts [2m([22m[2m7 tests[22m[2m)[22m[90m 4[2mms[22m[39m
+ [32m鉁?[39m packages/january/tests/renderer/model.test.ts [2m([22m[2m9 tests[22m[2m)[22m[90m 29[2mms[22m[39m
+ [32m鉁?[39m packages/december/tests/determinism/w136-cross-engine.test.ts [2m([22m[2m4 tests[22m[2m)[22m[90m 4[2mms[22m[39m
+ [32m鉁?[39m packages/december/tests/determinism/replay-save.test.ts [2m([22m[2m3 tests[22m[2m)[22m[90m 25[2mms[22m[39m
+ [32m鉁?[39m packages/november/tests/determinism-input.test.ts [2m([22m[2m4 tests[22m[2m)[22m[90m 32[2mms[22m[39m
+ [32m鉁?[39m packages/december/tests/ai/behavior.test.ts [2m([22m[2m4 tests[22m[2m)[22m[90m 9[2mms[22m[39m
+ [32m鉁?[39m packages/december/tests/determinism/w139-cross-engine-direct.test.ts [2m([22m[2m3 tests[22m[2m)[22m[90m 7[2mms[22m[39m
+ [32m鉁?[39m packages/december/tests/renderer/paint-order.test.ts [2m([22m[2m3 tests[22m[2m)[22m[90m 5[2mms[22m[39m
+ [32m鉁?[39m packages/december/tests/determinism/rng.test.ts [2m([22m[2m6 tests[22m[2m)[22m[90m 6[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m24 passed[39m[22m[90m (24)[39m
+[2m      Tests [22m [1m[32m194 passed[39m[22m[2m | [22m[33m6 skipped[39m[90m (200)[39m
+[2m   Start at [22m 23:23:50
+[2m   Duration [22m 7.97s[2m (transform 758ms, setup 0ms, collect 1.80s, tests 972ms, environment 3ms, prepare 1.72s)[22m
+
+鉁?闂ㄧ 4 閫氳繃
+
+鈹€鈹€ 闂ㄧ 5 路 绂佽８闅忔満锛堥潤鎬佹壂鎻忥級
+鉁?闂ㄧ 5 閫氳繃锛氭壂鎻?140 涓簮鏂囦欢锛岀櫧鍚嶅崟澶栭浂鍛戒腑
+鉁?闂ㄧ 5 閫氳繃
+
+鉁?verify 鍏ㄩ儴閫氳繃

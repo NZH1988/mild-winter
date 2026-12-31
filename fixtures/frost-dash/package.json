@@ -1,0 +1,12 @@
+{
+  "name": "@mildwinter/game-frost-dash",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Mild Winter 游戏包 frost-dash（由 scripts/create-game.mjs 生成；空包骨架，玩法由作者写）",
+  "dependencies": {
+    "@mildwinter/december": "workspace:*",
+    "@mildwinter/enso": "workspace:*",
+    "@mildwinter/runtime": "workspace:*"
+  }
+}
