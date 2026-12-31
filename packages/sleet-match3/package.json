@@ -1,0 +1,16 @@
+{
+  "name": "@mildwinter/sleet-match3",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Mild Winter · Sleet 首成员 match3 —— 规则内核（纯函数、纯 JSON 状态、受管 RNG；W-294）",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@mildwinter/enso": "workspace:*",
+    "@mildwinter/shared": "workspace:*"
+  }
+}
