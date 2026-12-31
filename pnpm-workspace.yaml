@@ -1,0 +1,6 @@
+packages:
+  - 'packages/*'
+  - 'packages/shared/examples/*'
+  - 'games/*'
+allowBuilds:
+  esbuild: true
