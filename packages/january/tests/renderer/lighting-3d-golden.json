@@ -1,0 +1,185 @@
+{
+  "schema": "january-3d-lighting-vectors/1",
+  "contractVersion": "january-3d-lighting/1",
+  "tolerance": 1e-9,
+  "prepare": [
+    {
+      "name": "rig-null-is-off",
+      "rig": null,
+      "expect": null
+    },
+    {
+      "name": "empty-rig-is-neutral",
+      "rig": {},
+      "expect": { "ambient": [1, 1, 1], "directional": null }
+    },
+    {
+      "name": "ambient-only",
+      "rig": { "ambient": [0.5, 0.55, 0.65] },
+      "expect": { "ambient": [0.5, 0.55, 0.65], "directional": null }
+    },
+    {
+      "name": "directional-null-with-ambient",
+      "rig": { "ambient": [0.5, 0.5, 0.5], "directional": null },
+      "expect": { "ambient": [0.5, 0.5, 0.5], "directional": null }
+    },
+    {
+      "name": "directional-defaults",
+      "rig": { "directional": { "direction": [0, 0, 1] } },
+      "expect": {
+        "ambient": [1, 1, 1],
+        "directional": { "direction": [0, 0, 1], "color": [1, 1, 1] }
+      }
+    },
+    {
+      "name": "directional-color-intensity-product",
+      "rig": {
+        "ambient": [0.5, 0.55, 0.65],
+        "directional": {
+          "direction": [0.6, 0, 0.8],
+          "color": [1, 0.5, 0.25],
+          "intensity": 0.4
+        }
+      },
+      "expect": {
+        "ambient": [0.5, 0.55, 0.65],
+        "directional": { "direction": [0.6, 0, 0.8], "color": [0.4, 0.2, 0.1] }
+      }
+    },
+    {
+      "name": "directional-zero-intensity",
+      "rig": {
+        "ambient": [0.25, 0.5, 0.75],
+        "directional": { "direction": [0, 1, 0], "intensity": 0 }
+      },
+      "expect": {
+        "ambient": [0.25, 0.5, 0.75],
+        "directional": { "direction": [0, 1, 0], "color": [0, 0, 0] }
+      }
+    }
+  ],
+  "directionFrom": [
+    { "name": "x-axis", "input": [1, 0, 0], "expect": [1, 0, 0] },
+    { "name": "negative-z-axis", "input": [0, 0, -1], "expect": [0, 0, -1] },
+    { "name": "3-4-0-triangle", "input": [3, 4, 0], "expect": [0.6, 0.8, 0] },
+    {
+      "name": "diagonal-1-1-1",
+      "input": [1, 1, 1],
+      "expect": [0.5773502691896258, 0.5773502691896258, 0.5773502691896258]
+    },
+    {
+      "name": "negative-2-1-2",
+      "input": [-2, 1, 2],
+      "expect": [-0.6666666666666666, 0.3333333333333333, 0.6666666666666666]
+    }
+  ],
+  "factors": [
+    {
+      "name": "no-lighting",
+      "rig": null,
+      "normal": [0, 0, 1],
+      "expect": [1, 1, 1]
+    },
+    {
+      "name": "neutral-empty-rig",
+      "rig": {},
+      "normal": [0, 0, 1],
+      "expect": [1, 1, 1]
+    },
+    {
+      "name": "neutral-directional-null",
+      "rig": { "directional": null },
+      "normal": [0, 0, 1],
+      "expect": [1, 1, 1]
+    },
+    {
+      "name": "ambient-only-half",
+      "rig": { "ambient": [0.5, 0.55, 0.65] },
+      "normal": [0, 0, 1],
+      "expect": [0.5, 0.55, 0.65]
+    },
+    {
+      "name": "dir-only-full-white-is-clamped",
+      "rig": { "directional": { "direction": [0, 0, 1] } },
+      "normal": [0, 0, 1],
+      "expect": [1, 1, 1]
+    },
+    {
+      "name": "low-ambient-dir-facing-clamped",
+      "rig": {
+        "ambient": [0.5, 0.55, 0.65],
+        "directional": { "direction": [0, 0, 1] }
+      },
+      "normal": [0, 0, 1],
+      "expect": [1, 1, 1]
+    },
+    {
+      "name": "low-ambient-dir-back-ambient-only",
+      "rig": {
+        "ambient": [0.5, 0.55, 0.65],
+        "directional": { "direction": [0, 0, 1] }
+      },
+      "normal": [0, 0, -1],
+      "expect": [0.5, 0.55, 0.65]
+    },
+    {
+      "name": "low-ambient-dir-grazing-colored-intensity",
+      "rig": {
+        "ambient": [0.5, 0.55, 0.65],
+        "directional": { "direction": [0, 0, 1], "color": [1, 0.5, 0.25], "intensity": 0.4 }
+      },
+      "normal": [0.6, 0, 0.8],
+      "expect": [0.82, 0.71, 0.73]
+    },
+    {
+      "name": "normal-is-normalized",
+      "rig": {
+        "ambient": [0.5, 0.5, 0.5],
+        "directional": { "direction": [0, 0, 1], "intensity": 0.4 }
+      },
+      "normal": [0, 0, 10],
+      "expect": [0.9, 0.9, 0.9]
+    },
+    {
+      "name": "unlit-skips-rig",
+      "rig": {
+        "ambient": [0, 0, 0],
+        "directional": { "direction": [0, 0, 1], "color": [1, 1, 1], "intensity": 2 }
+      },
+      "normal": [0, 0, 1],
+      "unlit": true,
+      "expect": [1, 1, 1]
+    },
+    {
+      "name": "negative-dot-clamped-to-zero",
+      "rig": {
+        "ambient": [0.5, 0.5, 0.5],
+        "directional": { "direction": [0, 0, 1], "color": [1, 1, 1], "intensity": 2 }
+      },
+      "normal": [0, 0, -1],
+      "expect": [0.5, 0.5, 0.5]
+    },
+    {
+      "name": "diagonal-direction",
+      "rig": {
+        "ambient": [0.5, 0.5, 0.5],
+        "directional": {
+          "direction": [0, 0.7071067811865475, 0.7071067811865475],
+          "color": [1, 1, 1],
+          "intensity": 0.5
+        }
+      },
+      "normal": [0, 0, 1],
+      "expect": [0.8535533905932737, 0.8535533905932737, 0.8535533905932737]
+    },
+    {
+      "name": "z-direction-does-not-light-x-normal",
+      "rig": {
+        "ambient": [0.5, 0.5, 0.5],
+        "directional": { "direction": [0, 0, 1], "color": [1, 1, 1], "intensity": 0.4 }
+      },
+      "normal": [1, 0, 0],
+      "expect": [0.5, 0.5, 0.5]
+    }
+  ]
+}
