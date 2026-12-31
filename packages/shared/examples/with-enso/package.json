@@ -1,0 +1,11 @@
+{
+  "name": "@mildwinter/example-with-enso",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "W-106 消费方② · ENSO 协议消费方（骰子对决）——依赖只列真正用的模块：@mildwinter/enso（协议+校验器）与 @mildwinter/shared（实际引子路径 /prng /i18n /persistence）",
+  "dependencies": {
+    "@mildwinter/enso": "workspace:*",
+    "@mildwinter/shared": "workspace:*"
+  }
+}

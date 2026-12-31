@@ -1,0 +1,21 @@
+{
+  "name": "@mildwinter/shared",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Mild Winter · L1—L3 共享层 —— time 逻辑时间 / prng 受管随机源（W-101 / W-102）",
+  "exports": {
+    "./time": "./src/time/index.ts",
+    "./prng": "./src/prng/index.ts",
+    "./i18n": "./src/i18n/index.ts",
+    "./persistence": "./src/persistence/index.ts",
+    "./audio": "./src/audio/index.ts",
+    "./rpg": "./src/rpg/index.ts",
+    "./pointer-input": "./src/pointer-input/index.ts",
+    "./canonicalize": "./src/canonicalize/index.ts",
+    "./minimal-dom": "./src/minimal-dom/index.ts",
+    "./errors": "./src/errors/index.ts",
+    "./projection-guards": "./src/projection-guards/index.ts",
+    "./renderer": "./src/renderer/index.ts"
+  }
+}
