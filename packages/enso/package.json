@@ -1,0 +1,15 @@
+{
+  "name": "@mildwinter/enso",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "ENSO（恩索）· AI 可玩化协议 —— 不依赖任何引擎",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@mildwinter/shared": "workspace:*"
+  }
+}

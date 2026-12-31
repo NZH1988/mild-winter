@@ -1,0 +1,60 @@
+/**
+ * ENSO（恩索）· 协议层
+ *
+ * 入口只做导出。协议不依赖引擎、渲染、浏览器。
+ */
+
+export {
+  ENSO_VERSION,
+  type EnsoAction,
+  type EnsoDescriptor,
+  type EnsoFrame,
+  type EnsoPhase,
+  type EnsoProvider,
+  type EnsoRejectReason,
+  type EnsoResult,
+  type EnsoSamplingPolicy,
+  type EnsoSnapshot,
+  type EnsoStatus,
+  type EnsoTimeModel,
+} from './types.js';
+
+export {
+  checkActions,
+  checkDescriptor,
+  checkSerializable,
+  checkSnapshot,
+  validateProvider,
+  type CheckResult,
+  type Violation,
+} from './validate.js';
+
+// W-134（D-026 丙′）：快照出口守卫。协议包侧纯函数，零引擎依赖。
+export {
+  EnsoActionsRejectedError,
+  EnsoResultRejectedError,
+  EnsoSnapshotRejectedError,
+  guardProvider,
+  isGuardedProvider,
+} from './guard.js';
+
+// W-237（Q2 终裁）：生命周期守卫非侵入句柄（五方法不增第六法）。
+export {
+  EnsoLifecycleError,
+  guardLifecycle,
+  type EnsoLifecycleHandle,
+} from './lifecycle.js';
+
+// W-153（D-030）：ENSO 回放信封（类型 + wrap/unwrap/validate 纯函数）。
+export {
+  EnsoReplayShapeError,
+  validateEnsoReplay,
+  unwrapEnsoReplay,
+  wrapEnsoReplay,
+  type EnsoReplay,
+  type EnsoReplayClock,
+  type EnsoReplayFrame,
+  type EnsoReplayMeta,
+  type UnwrappedEnsoReplay,
+  type WrapEnsoReplayOptions,
+} from './replay.js';
