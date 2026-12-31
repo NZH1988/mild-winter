@@ -1,0 +1,45 @@
+{
+  "tool": "W-276 mutation-check 等价变异体清单（工具侧显式理由制；严禁把这些理由写进生产 .ts 注释）",
+  "rule": "每条等价声明必须有 file+mutantId+kind+reason(>=40字)+witness(export/style/probes)；工具会跑差分探针（pristine vs mutant 逐探针 JSON 输出比对），探针分歧或缺失即拒；清单只对「实际存活」的变异体生效，杀了也声明 = 冗余告警。",
+  "entries": [
+    {
+      "file": "packages/shared/src/canonicalize/index.ts",
+      "mutantId": "canon-set-comparator-lt-to-le",
+      "kind": "comparator-tie-order",
+      "reason": "Set 排序比较器由 `<` 改成 `<=` 只在两侧 JSON 文本相等时才把返回值从 1 变成 -1（不同文本时两侧结果完全相同）。Array.prototype.sort 是稳定排序，且两侧文本相等的归一化元素互换后输出 JSON 文本逐字节一致，因此对 canonicalize/stableStringify/checksumOf 的可观测输出没有任何影响；这是排序比较器在「键相等」时的并列次序差异，不是漏测。",
+      "witness": {
+        "export": "stableStringify",
+        "style": "single",
+        "probes": [
+          "new Set([['x', 1], ['x', 1]])",
+          "new Set([{ a: 1 }, { a: 1 }])",
+          "new Set([3, 1, 2])",
+          "new Set(['b', 'a', 'b'])",
+          "new Set([Number.POSITIVE_INFINITY, null, 'null'])"
+        ]
+      }
+    },
+    {
+      "file": "packages/shared/src/errors/index.ts",
+      "mutantId": "err-canonical-engine-undef-early-return-drop",
+      "kind": "redundant-early-return",
+      "reason": "删掉 canonicalEngineErrorCode 的 `if (code === undefined) return undefined;` 早退后，同一输入走的是 `isSharedErrorCode(undefined)`（typeof 非 string → false）与 `LEGACY_ENGINE_ERROR_CODE_TO_SHARED[undefined]`（无该键 → undefined），返回 undefined 与原实现完全一致；对所有输入（含 null/对象/空串/数字 code）结果不变，故等价。",
+      "witness": {
+        "export": "canonicalEngineErrorCode",
+        "style": "single",
+        "probes": [
+          "undefined",
+          "null",
+          "{}",
+          "{ code: undefined }",
+          "''",
+          "42",
+          "'snapshot-invalid'",
+          "'replay-input-checksum-mismatch'",
+          "'turn-unit-occupied'",
+          "'some-future-code'"
+        ]
+      }
+    }
+  ]
+}
