@@ -1,0 +1,12 @@
+{
+  "name": "@mildwinter/eval",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "W-109 S级评估的实验脚手架：假引擎 + 四组实验（非产品包，仅供评估复跑）",
+  "dependencies": {
+    "@mildwinter/enso": "workspace:*",
+    "@mildwinter/runtime": "workspace:*",
+    "@mildwinter/shared": "workspace:*"
+  }
+}
