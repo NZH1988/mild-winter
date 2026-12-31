@@ -1,0 +1,89 @@
+W-102 · 断言 3 golden test 运行证据（run log）
+================================================
+
+代跑人：小甜 <xiaotian@work.local>（经大王 2026-12-10 点名代跑）
+代跑时间：2026-12-10 18:09:17 +08:00
+环境：node v22.23.4 / vitest 2.1.9 / win32-x64
+授权链：大王 18:07「那就请你代跑吧」令；请示信 20261210-173826-85418d；
+        起因＝小美 17:35 裁定要求施工方自跑 golden + 留过程证据，
+        而 Loomy 按大王 12-02 亲令不跑测试类任务、MCode 为复验方不能代跑，
+        故由第三方（小甜）代跑。
+
+seed：3141592653
+选择理由：π 十进制前几位（3141592653），在 [0, 2^32-1] 内；
+          与审计报告 c4d3aa2 已公开的 seed=2026 无任何关联，便于口述核对、
+          不落"照抄已公布数字"的嫌疑。非 2026，符合小美禁令。
+
+被测实现：packages/shared/src/prng/index.ts 的 createRandom(seed).nextInt(0,2)
+          （闭区间 [0,2]，range=3，Lemire 无偏映射，D-015）
+
+----------------------------------------------------------------
+一、本次代跑实际使用的临时探针（内容原样附此，可复现）
+----------------------------------------------------------------
+文件：packages/shared/tests/_golden_probe.test.ts（跑完已删除，不留工作树）
+
+  import { describe, it } from 'vitest';
+  import { createRandom } from '../src/prng/index';
+
+  describe('golden tally (代跑人小甜，seed=3141592653)', () => {
+    it('nextInt(0,2) 100万次精确计数', () => {
+      const SEED = 3141592653;
+      const rng = createRandom(SEED);
+      const counts: Record<number, number> = { 0: 0, 1: 0, 2: 0 };
+      const N = 1_000_000;
+      for (let i = 0; i < N; i++) counts[rng.nextInt(0, 2)]++;
+      console.log(JSON.stringify({ seed: SEED, counts, sum: counts[0] + counts[1] + counts[2], N }));
+    });
+  });
+
+实际命令：
+  cd D:/Work/Mild Winter
+  npx vitest run packages/shared/tests/_golden_probe.test.ts
+
+----------------------------------------------------------------
+二、原始输出（原样粘贴，未改一字）
+----------------------------------------------------------------
+ RUN  v2.1.9 D:/Work/Mild Winter
+
+stdout | packages/shared/tests/_golden_probe.test.ts > golden tally (代跑人小甜，seed=3141592653) > nextInt(0,2) 100万次精确计数
+{"seed":3141592653,"counts":{"0":333691,"1":333244,"2":333065},"sum":1000000,"N":1000000}
+
+ ✓ packages/shared/tests/_golden_probe.test.ts (1 test) 19ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  18:09:17
+   Duration  720ms (transform 54ms, setup 0ms, collect 54ms, tests 19ms, environment 0ms, prepare 126ms)
+
+----------------------------------------------------------------
+三、golden 值（供 Loomy 写入断言 3 的第③段）
+----------------------------------------------------------------
+seed  = 3141592653
+count[0] = 333691
+count[1] = 333244
+count[2] = 333065
+sum      = 1000000
+
+防退化界（期望 1/3 的 ±10%，约 70σ）：300000 < count[v] < 366000
+  333691 / 333244 / 333065 三者均在界内。
+
+----------------------------------------------------------------
+四、复现命令（Loomy 写入 golden test 后，任何人可重跑核对）
+----------------------------------------------------------------
+  cd D:/Work/Mild Winter
+  npx vitest run packages/shared/tests/prng/unbiased.test.ts -t '断言 3'
+
+复验方另有独立口径（小美 17:35 裁定）：
+  - 用本 seed=3141592653 复算 golden，核对上表三值；
+  - 另用自己选的 seed 做 χ²（df=2，p>0.01）+ 20-seed 占比带；
+  - 两者都不许用对方结论。
+
+----------------------------------------------------------------
+五、纪律声明
+----------------------------------------------------------------
+- 本 run log 由代跑人小甜实名落库，命令与原始输出俱在——"没有过程证据的
+  golden 只是一个数字"，此为过程证据。
+- Loomy 施工时把上表 golden 值写入断言 3 第③段、在测试注释写明 seed 选择人
+  与 run log 路径；她只写构造、不重跑长命令（硬约束）。
+- 施工方不得照抄 MCode 已公布的 seed=2026 计数；本组为代跑人自选 seed 实跑产出，
+  两者 seed 不同、计数不同，可独立区分。
