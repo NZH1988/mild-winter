@@ -1,0 +1,15 @@
+{
+  "name": "@mildwinter/runtime",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Mild Winter · L1 运行时 —— 固定步 RunLoop 与确定性门禁（W-001）",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@mildwinter/enso": "workspace:*"
+  }
+}
