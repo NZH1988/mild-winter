@@ -1,0 +1,10 @@
+{
+  "name": "@mildwinter/example-minimal-game",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "W-106 消费方① · 不用引擎的猜数字——依赖只列真正用的模块：@mildwinter/shared（实际引子路径 /prng /persistence，断言2 计数=2）；不依赖 enso/audio/i18n/time",
+  "dependencies": {
+    "@mildwinter/shared": "workspace:*"
+  }
+}
