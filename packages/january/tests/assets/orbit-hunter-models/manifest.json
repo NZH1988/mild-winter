@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "generator": "scripts/generate-orbit-models.py",
+  "coordinateSystem": "Y-up, forward +Z, feet Y=0",
+  "clips": [
+    "idle",
+    "move",
+    "attack",
+    "hurt",
+    "death"
+  ],
+  "models": {
+    "orbit-ranger": {
+      "path": "assets/models/orbit-ranger.glb",
+      "bytes": 93828,
+      "sha256": "219e1abd1fec376026ff17f5391b6af277b9cb4dd45a98b8fd4a189c167e9360",
+      "nodes": 33,
+      "meshes": 22,
+      "materials": 22,
+      "triangles": 968,
+      "animationClips": [
+        "idle",
+        "move",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "animationChannels": 41
+    },
+    "orbit-drone": {
+      "path": "assets/models/orbit-drone.glb",
+      "bytes": 93808,
+      "sha256": "263bfa31e5823895e36f8dbbc4ffdb71708244eb34687f3e1f90ed8a0710cef5",
+      "nodes": 32,
+      "meshes": 22,
+      "materials": 22,
+      "triangles": 968,
+      "animationClips": [
+        "idle",
+        "move",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "animationChannels": 41
+    },
+    "orbit-gunner": {
+      "path": "assets/models/orbit-gunner.glb",
+      "bytes": 87024,
+      "sha256": "6482ac839457f63bba540e238af9539a3d29806eaca7fe0d2d4b3a86a506de03",
+      "nodes": 30,
+      "meshes": 20,
+      "materials": 20,
+      "triangles": 880,
+      "animationClips": [
+        "idle",
+        "move",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "animationChannels": 41
+    },
+    "orbit-sentinel": {
+      "path": "assets/models/orbit-sentinel.glb",
+      "bytes": 93836,
+      "sha256": "77c34c4985ef91b982b715b33fd162c80c23def1a1f3a6ee98483c071d8fd169",
+      "nodes": 32,
+      "meshes": 22,
+      "materials": 22,
+      "triangles": 968,
+      "animationClips": [
+        "idle",
+        "move",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "animationChannels": 41
+    },
+    "orbit-overmind": {
+      "path": "assets/models/orbit-overmind.glb",
+      "bytes": 107524,
+      "sha256": "1f811eaeb907169f71d6bc6ff695dfc784f4a606b8c6c319d136a3e3d9b53f4a",
+      "nodes": 36,
+      "meshes": 26,
+      "materials": 26,
+      "triangles": 1144,
+      "animationClips": [
+        "idle",
+        "move",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "animationChannels": 41
+    }
+  }
+}
