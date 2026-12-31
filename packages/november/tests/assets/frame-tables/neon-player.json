@@ -1,0 +1,696 @@
+{
+  "version": 1,
+  "image": "neon-player-atlas.webp",
+  "frameWidth": 128,
+  "frameHeight": 128,
+  "columns": 7,
+  "rows": 5,
+  "anchor": {
+    "x": 64,
+    "y": 109
+  },
+  "layoutAnchor": {
+    "x": 64,
+    "y": 116
+  },
+  "footOffset": 4,
+  "groundStates": [
+    "idle",
+    "walk",
+    "jump-land"
+  ],
+  "pixelFacingStates": [
+    "idle",
+    "walk",
+    "jump-rise",
+    "jump-fall",
+    "jump-land",
+    "jump-start"
+  ],
+  "pixelFacingContract": {
+    "referenceState": "idle",
+    "atlasSha256": "ec4f1a848b8fd0896ee7f42830bd3e8536973184a4cac719208c6c265a2da288"
+  },
+  "states": {
+    "idle": {
+      "frames": 4,
+      "fps": 6,
+      "frameMap": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "sourceRects": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 128,
+          "height": 128
+        },
+        {
+          "x": 128,
+          "y": 0,
+          "width": 128,
+          "height": 128
+        },
+        {
+          "x": 256,
+          "y": 0,
+          "width": 128,
+          "height": 128
+        },
+        {
+          "x": 384,
+          "y": 0,
+          "width": 128,
+          "height": 128
+        }
+      ],
+      "sourceAnchors": [
+        {
+          "x": 64,
+          "y": 116
+        },
+        {
+          "x": 64,
+          "y": 116
+        },
+        {
+          "x": 64,
+          "y": 116
+        },
+        {
+          "x": 64,
+          "y": 116
+        }
+      ],
+      "baseFacings": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "walk": {
+      "frames": 6,
+      "fps": 10,
+      "frameMap": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "sourceRects": [
+        {
+          "x": 512,
+          "y": 0,
+          "width": 128,
+          "height": 128
+        },
+        {
+          "x": 640,
+          "y": 0,
+          "width": 128,
+          "height": 128
+        },
+        {
+          "x": 768,
+          "y": 0,
+          "width": 128,
+          "height": 128
+        },
+        {
+          "x": 0,
+          "y": 128,
+          "width": 128,
+          "height": 128
+        },
+        {
+          "x": 128,
+          "y": 128,
+          "width": 128,
+          "height": 128
+        },
+        {
+          "x": 256,
+          "y": 128,
+          "width": 128,
+          "height": 128
+        }
+      ],
+      "sourceAnchors": [
+        {
+          "x": 64,
+          "y": 116
+        },
+        {
+          "x": 64,
+          "y": 116
+        },
+        {
+          "x": 64,
+          "y": 116
+        },
+        {
+          "x": 64,
+          "y": 116
+        },
+        {
+          "x": 64,
+          "y": 116
+        },
+        {
+          "x": 64,
+          "y": 116
+        }
+      ],
+      "baseFacings": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "jump-rise": {
+      "frames": 2,
+      "fps": 12,
+      "frameMap": [
+        10,
+        11
+      ],
+      "sourceRects": [
+        {
+          "x": 384,
+          "y": 128,
+          "width": 128,
+          "height": 128
+        },
+        {
+          "x": 512,
+          "y": 128,
+          "width": 128,
+          "height": 128
+        }
+      ],
+      "sourceAnchors": [
+        {
+          "x": 64,
+          "y": 116
+        },
+        {
+          "x": 64,
+          "y": 116
+        }
+      ],
+      "baseFacings": [
+        1,
+        1
+      ]
+    },
+    "jump-fall": {
+      "frames": 2,
+      "fps": 12,
+      "frameMap": [
+        12,
+        13
+      ],
+      "sourceRects": [
+        {
+          "x": 640,
+          "y": 128,
+          "width": 128,
+          "height": 128
+        },
+        {
+          "x": 768,
+          "y": 128,
+          "width": 128,
+          "height": 128
+        }
+      ],
+      "sourceAnchors": [
+        {
+          "x": 64,
+          "y": 116
+        },
+        {
+          "x": 64,
+          "y": 116
+        }
+      ],
+      "baseFacings": [
+        1,
+        1
+      ]
+    },
+    "jump-land": {
+      "frames": 3,
+      "fps": 12,
+      "frameMap": [
+        14,
+        14,
+        15
+      ],
+      "sourceRects": [
+        {
+          "x": 0,
+          "y": 256,
+          "width": 128,
+          "height": 128
+        },
+        {
+          "x": 0,
+          "y": 256,
+          "width": 128,
+          "height": 128
+        },
+        {
+          "x": 128,
+          "y": 256,
+          "width": 128,
+          "height": 128
+        }
+      ],
+      "sourceAnchors": [
+        {
+          "x": 64,
+          "y": 116
+        },
+        {
+          "x": 64,
+          "y": 116
+        },
+        {
+          "x": 64,
+          "y": 116
+        }
+      ],
+      "baseFacings": [
+        1,
+        1,
+        1
+      ]
+    },
+    "jump-start": {
+      "frames": 2,
+      "fps": 12,
+      "frameMap": [
+        16,
+        17
+      ],
+      "sourceRects": [
+        {
+          "x": 256,
+          "y": 256,
+          "width": 128,
+          "height": 128
+        },
+        {
+          "x": 384,
+          "y": 256,
+          "width": 128,
+          "height": 128
+        }
+      ],
+      "sourceAnchors": [
+        {
+          "x": 64,
+          "y": 116
+        },
+        {
+          "x": 64,
+          "y": 116
+        }
+      ],
+      "baseFacings": [
+        1,
+        1
+      ]
+    },
+    "attack-light": {
+      "frames": 4,
+      "fps": 12,
+      "frameMap": [
+        18,
+        18,
+        19,
+        20
+      ],
+      "sourceRects": [
+        {
+          "x": 512,
+          "y": 256,
+          "width": 128,
+          "height": 128
+        },
+        {
+          "x": 512,
+          "y": 256,
+          "width": 128,
+          "height": 128
+        },
+        {
+          "x": 640,
+          "y": 256,
+          "width": 128,
+          "height": 128
+        },
+        {
+          "x": 768,
+          "y": 256,
+          "width": 128,
+          "height": 128
+        }
+      ],
+      "sourceAnchors": [
+        {
+          "x": 64,
+          "y": 116
+        },
+        {
+          "x": 64,
+          "y": 116
+        },
+        {
+          "x": 64,
+          "y": 116
+        },
+        {
+          "x": 64,
+          "y": 116
+        }
+      ],
+      "baseFacings": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "attack-heavy": {
+      "frames": 4,
+      "fps": 12,
+      "frameMap": [
+        21,
+        22,
+        23,
+        24
+      ],
+      "sourceRects": [
+        {
+          "x": 0,
+          "y": 384,
+          "width": 128,
+          "height": 128
+        },
+        {
+          "x": 128,
+          "y": 384,
+          "width": 128,
+          "height": 128
+        },
+        {
+          "x": 256,
+          "y": 384,
+          "width": 128,
+          "height": 128
+        },
+        {
+          "x": 384,
+          "y": 384,
+          "width": 128,
+          "height": 128
+        }
+      ],
+      "sourceAnchors": [
+        {
+          "x": 64,
+          "y": 116
+        },
+        {
+          "x": 64,
+          "y": 116
+        },
+        {
+          "x": 64,
+          "y": 116
+        },
+        {
+          "x": 64,
+          "y": 116
+        }
+      ],
+      "baseFacings": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "attack-air": {
+      "frames": 4,
+      "fps": 12,
+      "frameMap": [
+        25,
+        25,
+        26,
+        27
+      ],
+      "sourceRects": [
+        {
+          "x": 512,
+          "y": 384,
+          "width": 128,
+          "height": 128
+        },
+        {
+          "x": 512,
+          "y": 384,
+          "width": 128,
+          "height": 128
+        },
+        {
+          "x": 640,
+          "y": 384,
+          "width": 128,
+          "height": 128
+        },
+        {
+          "x": 768,
+          "y": 384,
+          "width": 128,
+          "height": 128
+        }
+      ],
+      "sourceAnchors": [
+        {
+          "x": 64,
+          "y": 116
+        },
+        {
+          "x": 64,
+          "y": 116
+        },
+        {
+          "x": 64,
+          "y": 116
+        },
+        {
+          "x": 64,
+          "y": 116
+        }
+      ],
+      "baseFacings": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "dash": {
+      "frames": 4,
+      "fps": 14,
+      "frameMap": [
+        28,
+        28,
+        29,
+        29
+      ],
+      "sourceRects": [
+        {
+          "x": 0,
+          "y": 512,
+          "width": 128,
+          "height": 128
+        },
+        {
+          "x": 0,
+          "y": 512,
+          "width": 128,
+          "height": 128
+        },
+        {
+          "x": 128,
+          "y": 512,
+          "width": 128,
+          "height": 128
+        },
+        {
+          "x": 128,
+          "y": 512,
+          "width": 128,
+          "height": 128
+        }
+      ],
+      "sourceAnchors": [
+        {
+          "x": 64,
+          "y": 116
+        },
+        {
+          "x": 64,
+          "y": 116
+        },
+        {
+          "x": 64,
+          "y": 116
+        },
+        {
+          "x": 64,
+          "y": 116
+        }
+      ],
+      "baseFacings": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "hurt": {
+      "frames": 1,
+      "fps": 12,
+      "frameMap": [
+        30
+      ],
+      "sourceRects": [
+        {
+          "x": 256,
+          "y": 512,
+          "width": 128,
+          "height": 128
+        }
+      ],
+      "sourceAnchors": [
+        {
+          "x": 64,
+          "y": 116
+        }
+      ],
+      "baseFacings": [
+        1
+      ]
+    },
+    "hit-flash": {
+      "frames": 1,
+      "fps": 12,
+      "frameMap": [
+        31
+      ],
+      "sourceRects": [
+        {
+          "x": 384,
+          "y": 512,
+          "width": 128,
+          "height": 128
+        }
+      ],
+      "sourceAnchors": [
+        {
+          "x": 64,
+          "y": 116
+        }
+      ],
+      "baseFacings": [
+        1
+      ]
+    },
+    "guard": {
+      "frames": 1,
+      "fps": 12,
+      "frameMap": [
+        32
+      ],
+      "sourceRects": [
+        {
+          "x": 512,
+          "y": 512,
+          "width": 128,
+          "height": 128
+        }
+      ],
+      "sourceAnchors": [
+        {
+          "x": 64,
+          "y": 116
+        }
+      ],
+      "baseFacings": [
+        1
+      ]
+    },
+    "parry-success": {
+      "frames": 1,
+      "fps": 12,
+      "frameMap": [
+        33
+      ],
+      "sourceRects": [
+        {
+          "x": 640,
+          "y": 512,
+          "width": 128,
+          "height": 128
+        }
+      ],
+      "sourceAnchors": [
+        {
+          "x": 64,
+          "y": 116
+        }
+      ],
+      "baseFacings": [
+        1
+      ]
+    },
+    "parry-fail": {
+      "frames": 1,
+      "fps": 12,
+      "frameMap": [
+        34
+      ],
+      "sourceRects": [
+        {
+          "x": 768,
+          "y": 512,
+          "width": 128,
+          "height": 128
+        }
+      ],
+      "sourceAnchors": [
+        {
+          "x": 64,
+          "y": 116
+        }
+      ],
+      "baseFacings": [
+        1
+      ]
+    }
+  }
+}
