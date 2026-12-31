@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>纯 ENSO 自写 Provider 骨架 · custom</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #0b0f1a; color: #e2e2e2; font-family: system-ui, sans-serif; line-height: 1.6; }
+    #stage { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+    .card { max-width: 700px; padding: 32px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; }
+    h1 { font-size: 20px; margin: 0 0 8px; letter-spacing: 0.02em; }
+    p { margin: 8px 0; color: #b9b9b9; }
+    code { background: rgba(255,255,255,0.08); padding: 2px 6px; border-radius: 4px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .muted { color: #8a8a8a; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <div class="card">
+      <h1>纯 ENSO 自写 Provider 骨架（custom）</h1>
+      <p>这是 <code>create-game --engine custom</code> 生成的占位页面。本骨架不绑定 December/November/January，只依赖 <code>@mildwinter/enso</code>，是纯逻辑的 ENSO 五方法 Provider。</p>
+      <p class="muted">页面层不强制 2D/3D 渲染。请在 <code>src/provider.ts</code> 里替换为自己的 state、动作与结算语义，再按需接入页面与渲染。</p>
+      <p class="muted">入口：<code>src/index.ts</code> 导出 <code>createCustomProvider()</code>（已包 <code>guardProvider</code> 快照出口守卫）。</p>
+    </div>
+  </div>
+  <script type="module">
+    // 占位：不启动任何渲染或游戏循环。如需页面驱动，自行在此接入 HumanInputSource / RunLoop 等。
+  </script>
+</body>
+</html>
