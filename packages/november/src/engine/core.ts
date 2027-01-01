@@ -1766,6 +1766,7 @@ export class GameEngine {
     const btn = inputs.buttons;
     const body = player.physics;
     const MOVE_SPEED = 200; // px/s
+    const DASH_SPEED = 400; // px/s（W-302：dash 动画存续期间持续生效，不再只维持 1 帧）
     const JUMP_VEL = -450;
 
     // 精准弹反成功后的 24 固定帧只接受轻/重反击；输入消耗窗口，动画仍由模拟状态推进。
@@ -1812,7 +1813,13 @@ export class GameEngine {
     if (btn.left?.held) moveDir -= 1;
     if (btn.right?.held) moveDir += 1;
     if (moveDir === 0 && Number.isFinite(inputs.stick.x)) moveDir = Math.sign(inputs.stick.x);
-    if (moveDir !== 0) {
+    // W-302（OB-N08）：冲刺有效窗口直接由既有 dash 动画状态派生（不新增持久字段）——
+    // 动画存续期间（含取消窗口帧，共 14 固定步）由 facing 持续驱动 DASH_SPEED，
+    // 不被普通移动/停步覆写、不切回 walk/idle；动画结束或取消/受击切换动画后自然回归走速/停步。
+    const dashing = player.anim.current === 'dash';
+    if (dashing) {
+      body.vel.x = player.facing * DASH_SPEED;
+    } else if (moveDir !== 0) {
       body.vel.x = moveDir * MOVE_SPEED * (player.combat.moveSpeedMultiplier ?? 1);
       player.facing = moveDir;
       // 地面上跑动切 walk 动画
@@ -1879,7 +1886,7 @@ export class GameEngine {
       this.setAnimation(player, body.grounded ? 'attack-heavy' : 'attack-air');
     }
     if (btn.dash?.pressed) {
-      body.vel.x = player.facing * 400;
+      body.vel.x = player.facing * DASH_SPEED;
       this.setAnimation(player, 'dash');
     }
     for (const button of ['skill1', 'skill2', 'skill3', 'skill4'] as const) {

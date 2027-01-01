@@ -115,19 +115,19 @@ export function processTriggers(
   const newStates = new Map(triggerStates);
   
   for (const [id, trigger] of triggers) {
-    let state = newStates.get(id);
-    if (!state) {
-      state = { triggerId: id, cooldown: 0, active: true, lastActivatedFrame: -9999 };
-    }
-    
-    if (trigger.type === 'once' && !state.active) continue;
+    // W-304：状态一律走**不可变更新**。原实现 `new Map(triggerStates)` 只浅拷贝 Map，
+    // 随后 `state.xxx = …` 原地改写，会篡改调用方传入的旧 Map 里的同一个 state 对象。
+    const current: TriggerState = newStates.get(id)
+      ?? { triggerId: id, cooldown: 0, active: true, lastActivatedFrame: -9999 };
 
-    // 冷却中
-    if (state.cooldown > 0) {
-      state.cooldown--;
-      newStates.set(id, state);
+    // W-304：冷却推进必须**先于** once 短路。原顺序把 `once && !active → continue` 放在递减之前，
+    // 于是 once 触发后（active=false）立刻短路，cooldown 永远冻在原值（设 40 跑 10 帧仍是 40）。
+    if (current.cooldown > 0) {
+      newStates.set(id, { ...current, cooldown: current.cooldown - 1 });
       continue;
     }
+
+    if (trigger.type === 'once' && !current.active) continue;
     
     // 检查所有实体
     let shouldActivate = false;
@@ -177,17 +177,17 @@ export function processTriggers(
         executeTriggerAction(action, { trigger, entity: activatingEntity!, world });
       }
       
-      // 更新状态
-      state.cooldown = trigger.cooldown;
-      state.lastActivatedFrame = world.frame;
-      if (trigger.type === 'once') {
-        state.active = false; // 单次触发后失效
-      } else if (trigger.type === 'toggle') {
-        state.active = !state.active;
-      }
+      // 更新状态（W-304：不可变写法——生成新对象写入新 Map，不改 current / 不改调用方旧 Map）
+      newStates.set(id, {
+        ...current,
+        cooldown: trigger.cooldown,
+        lastActivatedFrame: world.frame,
+        active: trigger.type === 'once' ? false : trigger.type === 'toggle' ? !current.active : current.active,
+      });
+    } else {
+      // 未触发：原样写回（不产生新对象，保持旧实现的键序/引用稳定）
+      newStates.set(id, current);
     }
-    
-    newStates.set(id, state);
   }
   
   return newStates;

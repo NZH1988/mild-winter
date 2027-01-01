@@ -451,7 +451,7 @@ describe('W-238 · 三家 state.input 固定形状与恢复闭合（跨引擎同
         }
       });
 
-      it('只恢复引擎快照不恢复 state.input：旧 held 残留、无关动作后旧键复活；正确路径不复活', () => {
+      it('只恢复引擎快照：November 按 W-303 重建输入态、旧 held 不残留且与参照一致；Dec/Jan 维持既有对照；显式路径不复活', () => {
         // 参照：T0（按住 right 走两步）→ 只发 jump → 一步（干净世界）
         const reference = factory();
         reference.settle();
@@ -463,7 +463,9 @@ describe('W-238 · 三家 state.input 固定形状与恢复闭合（跨引擎同
         reference.boundary();
         const referenceWorld = JSON.stringify(worldOf(reference.provider));
 
-        // A · 只恢复引擎快照（不恢复 state.input）
+        // A · 只恢复引擎快照（不调用 restoreControl）：November 由 W-303 按快照内 aigameInput 重建输入态；
+        // December/January 未在 W-303 范围内，维持既有旧缺口对照语义。
+        const novemberRebuild = probe.id === 'november';
         const stale = factory();
         stale.settle();
         expect(stale.provider.act({ kind: 'right' })).toEqual({ ok: true });
@@ -476,16 +478,26 @@ describe('W-238 · 三家 state.input 固定形状与恢复闭合（跨引擎同
         stale.restoreSnapshotOnly(t0.snap);
         expect(
           inputOf(stale.provider).held,
-          '只恢复引擎快照：适配器旧 held 仍在投影里（不构成完整状态恢复）',
-        ).toEqual(['left', 'right']);
+          novemberRebuild
+            ? '只恢复引擎快照：November 按快照重建持续输入态，旧键 left 不残留'
+            : '只恢复引擎快照：December/January 未在本单范围，旧 held 仍残留（既有对照）',
+        ).toEqual(novemberRebuild ? ['right'] : ['left', 'right']);
         expect(stale.provider.act({ kind: 'jump' })).toEqual({ ok: true });
         stale.boundary();
-        expect(
-          JSON.stringify(worldOf(stale.provider)),
-          '旧键 left 在无关动作 jump 后复活：世界结果与 T0+jump 的干净参照不同',
-        ).not.toBe(referenceWorld);
+        const staleWorld = JSON.stringify(worldOf(stale.provider));
+        if (novemberRebuild) {
+          expect(
+            staleWorld,
+            'November 读档后旧键不复活：世界结果与 T0+jump 的干净参照一致',
+          ).toBe(referenceWorld);
+        } else {
+          expect(
+            staleWorld,
+            'December/January 旧键 left 在无关动作 jump 后复活：世界结果与参照不同（既有对照）',
+          ).not.toBe(referenceWorld);
+        }
 
-        // B · 正确路径（引擎快照 + restoreControl）：同样操作后与干净参照逐字段一致
+        // B · 显式路径（引擎快照 + restoreControl）：同样操作后与干净参照逐字段一致
         const clean = factory();
         clean.settle();
         expect(clean.provider.act({ kind: 'right' })).toEqual({ ok: true });

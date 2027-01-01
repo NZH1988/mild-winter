@@ -92,6 +92,30 @@ const isActionKind = (kind: string): kind is NovEnsoActionKind =>
 const finiteAxis = (value: unknown): number =>
   typeof value === 'number' && Number.isFinite(value) ? Math.max(-1, Math.min(1, value)) : 0;
 
+/** W-303：引擎快照 `aigameInput` 中可重建的持续输入态语义。 */
+interface EngineInputSemantic {
+  readonly held: readonly ButtonName[];
+  readonly move: { readonly x: number; readonly y: number };
+}
+
+const ENGINE_INPUT_EPSILON = 1e-9;
+
+const normalizeStick = (x: number, y: number): { x: number; y: number } => {
+  const length = Math.hypot(x, y);
+  const scale = length > 1 ? 1 / length : 1;
+  return { x: x * scale, y: y * scale };
+};
+
+const semanticEqual = (a: EngineInputSemantic | null, b: EngineInputSemantic | null): boolean => {
+  if (a === null || b === null) return a === b;
+  if (a.held.length !== b.held.length) return false;
+  for (let i = 0; i < a.held.length; i += 1) {
+    if (a.held[i] !== b.held[i]) return false;
+  }
+  return Math.abs(a.move.x - b.move.x) <= ENGINE_INPUT_EPSILON
+    && Math.abs(a.move.y - b.move.y) <= ENGINE_INPUT_EPSILON;
+};
+
 /**
  * W-238：输入态协议投影（`01 §4.2`）——三家同名同形，`snapshot().state.input` 与本文件
  * `captureControl().input` 同形同源（同构映射，不设第二套字段结构）。
@@ -196,6 +220,9 @@ export class NovemberEnsoProvider implements EnsoProvider {
   private readonly held = new Set<ButtonName>();
   private analogMove = { x: 0, y: 0 };
   private baselineSeed: number;
+  /** W-303：最近一次已知的引擎侧 `aigameInput` 持续输入语义；用于识别 restoreSnapshot 等外部恢复。 */
+  private engineInputMirror: EngineInputSemantic | null = null;
+  private hasEngineInputMirror = false;
 
   constructor(private readonly engine: GameEngine, options: NovemberEnsoOptions = {}) {
     const seed = options.seed ?? engine.state.seed;
@@ -254,13 +281,16 @@ export class NovemberEnsoProvider implements EnsoProvider {
         '引擎暂停（engine.setPaused(true) 或存档 state.paused=true）且未达终局时：snapshot().status.phase = \'paused\'，act() 返回 not-playing（不消费意图、不进回放），actions() 为空；' +
         '终局（KO/player-absent）优先于暂停；暂停中 reset() 仍可用。' +
         '当前输入态投影在 snapshot().state.input（始终建键）：held 为排序去重的持续键名数组、move 为规范化摇杆值、第三键（朝向轴）恒 {x:0,y:0}（November 无朝向轴，不提供该轴输入）；' +
-        '存档/回滚须连同输入态一起恢复（captureControl/restoreControl 的 input 与 state.input 同形），只恢复引擎快照不算完整恢复。',
+        '输入态（held/move）随引擎快照存读：restoreSnapshot 后 Provider 按快照内 aigameInput 重建持续输入态，不残留读档前按键；' +
+        'captureControl/restoreControl 仍提供与 state.input 同形的显式控制态存取。' +
+        '冲刺（dash）：速度 400 px/s，窗口 15 固定步（触发帧 1 步 + dash 动画 14 步），方向取 player.facing；窗口结束、取消或受击后回归走速或停步。',
     };
   }
 
   /* ───────────────────────── snapshot ───────────────────────── */
 
   snapshot(): EnsoSnapshot {
+    this.syncEngineInput();
     const state = this.engine.state;
     return {
       frame: state.frame as EnsoFrame,
@@ -536,6 +566,7 @@ export class NovemberEnsoProvider implements EnsoProvider {
 
   /** 受理≠生效（协议口径 1）：只更新输入态并交给引擎，推进发生在下一次 update。 */
   act(action: EnsoAction): EnsoResult {
+    this.syncEngineInput();
     if (this.projectStatus().phase !== 'playing') {
       return { ok: false, rejected: 'not-playing' };
     }
@@ -584,11 +615,89 @@ export class NovemberEnsoProvider implements EnsoProvider {
     if (skillButton) input.buttons[skillButton].pressed = true;
     else if (EDGE_ACTIONS.has(action.kind)) input.buttons[action.kind as ButtonName].pressed = true;
     this.engine.setAIGameInput(input);
+    this.recordEngineMirror();
     return { ok: true };
   }
 
   private pushInput(): void {
     this.engine.setAIGameInput(this.buildInput());
+    this.recordEngineMirror();
+  }
+
+  /** W-303：把 Provider 当前持续输入态记为引擎侧镜像（Provider 自己刚写入引擎后调用）。 */
+  private recordEngineMirror(): void {
+    this.engineInputMirror = this.currentInputSemantic();
+    this.hasEngineInputMirror = true;
+  }
+
+  private currentInputSemantic(): EngineInputSemantic {
+    return {
+      held: [...this.held].sort() as ButtonName[],
+      move: { x: this.analogMove.x, y: this.analogMove.y },
+    };
+  }
+
+  private applyEngineInput(semantic: EngineInputSemantic | null): void {
+    this.held.clear();
+    if (semantic) {
+      for (const name of semantic.held) this.held.add(name);
+      this.analogMove = { x: semantic.move.x, y: semantic.move.y };
+    } else {
+      this.analogMove = { x: 0, y: 0 };
+    }
+  }
+
+  /**
+   * W-303：从引擎快照内既有 `aigameInput` 重建持续输入态（`held` / `analogMove`）。
+   *
+   * `held` 直接取持续类按钮的 `held` 位；`analogMove` 优先取 `rawStick`（Provider 写入的原始摇杆值，
+   * 未与方向键叠加归一化），并用「held 方向贡献 + 候选 move 归一化 === 当前 stick」校验；
+   * 旧快照或缺失 `rawStick` 时退化为 `stick - held 方向贡献`，保证续跑得到同一 `stick`。
+   */
+  private readEngineInputSemantic(): EngineInputSemantic | null {
+    const frame = this.engine.createSnapshot().aigameInput;
+    if (!frame) return null;
+    const held: ButtonName[] = [];
+    for (const name of BUTTON_NAMES) {
+      if (HELD_ACTIONS.has(name) && frame.buttons?.[name]?.held === true) held.push(name);
+    }
+    held.sort();
+    const stick = {
+      x: typeof frame.stick?.x === 'number' && Number.isFinite(frame.stick.x) ? frame.stick.x : 0,
+      y: typeof frame.stick?.y === 'number' && Number.isFinite(frame.stick.y) ? frame.stick.y : 0,
+    };
+    const heldX = (held.includes('right') ? 1 : 0) - (held.includes('left') ? 1 : 0);
+    const heldY = (held.includes('down') ? 1 : 0) - (held.includes('up') ? 1 : 0);
+    const raw = frame.rawStick;
+    if (raw && Number.isFinite(raw.x) && Number.isFinite(raw.y)) {
+      const candidate = { x: finiteAxis(raw.x), y: finiteAxis(raw.y) };
+      const normalized = normalizeStick(heldX + candidate.x, heldY + candidate.y);
+      if (Math.abs(normalized.x - stick.x) <= ENGINE_INPUT_EPSILON
+        && Math.abs(normalized.y - stick.y) <= ENGINE_INPUT_EPSILON) {
+        return { held, move: candidate };
+      }
+    }
+    return {
+      held,
+      move: { x: finiteAxis(stick.x - heldX), y: finiteAxis(stick.y - heldY) },
+    };
+  }
+
+  /**
+   * W-303：若引擎侧输入帧被外部恢复（典型：`engine.restoreSnapshot(saved)`）导致语义变化，
+   * 用快照内既有输入状态重建 Provider 的 `held`/`analogMove`；正常推进不改变该语义，不触发重建。
+   */
+  private syncEngineInput(): void {
+    const current = this.readEngineInputSemantic();
+    if (!this.hasEngineInputMirror) {
+      this.engineInputMirror = current;
+      this.hasEngineInputMirror = true;
+      this.applyEngineInput(current);
+      return;
+    }
+    if (semanticEqual(current, this.engineInputMirror)) return;
+    this.engineInputMirror = current;
+    this.applyEngineInput(current);
   }
 
   /**
@@ -617,7 +726,8 @@ export class NovemberEnsoProvider implements EnsoProvider {
       frame: this.engine.state.frame,
       buttons,
       stick: { x: x * scale, y: y * scale },
-      rawStick: { x: x * scale, y: y * scale },
+      /** W-303：保留未叠加方向键、未归一化的原始摇杆值，供快照恢复时精确重建 analogMove。 */
+      rawStick: { x: this.analogMove.x, y: this.analogMove.y },
     };
   }
 
@@ -645,6 +755,8 @@ export class NovemberEnsoProvider implements EnsoProvider {
     this.analogMove = { x: 0, y: 0 };
     // W-239：按目标种子重建干净开局（引擎纯初始化口；换种子＝真正的一局新开局）
     this.engine.restoreSnapshot(this.engine.createInitialSnapshot(seed));
+    this.engineInputMirror = null;
+    this.hasEngineInputMirror = true;
     this.baselineSeed = seed;
     // 校验一次：恢复后 rng 必须回到该种子开局状态（否则「同 seed 同开局」这条不变量是假的）
     const expected = createPRNG(seed).getState();
@@ -662,6 +774,7 @@ export class NovemberEnsoProvider implements EnsoProvider {
    * 当前输入状态（W-238）：`input` 与 `snapshot().state.input` 同形同源；存档时与快照一起保存。
    */
   captureControl(): NovemberControlState {
+    this.syncEngineInput();
     return { input: this.projectInput() };
   }
 
@@ -674,9 +787,14 @@ export class NovemberEnsoProvider implements EnsoProvider {
   restoreControl(state: unknown): void {
     const record = asRecord(state, 'control');
     const parsed = parseControlInput(record);
+    // W-303：显式控制态恢复以调用方传入的 state.input 为准；同时记录当前引擎输入镜像，
+    // 避免紧随其后的 snapshot()/act() 同步把显式恢复值覆盖回旧的引擎输入帧。
+    const engineSemantic = this.readEngineInputSemantic();
     this.held.clear();
     for (const name of parsed.held) this.held.add(name as ButtonName);
     this.analogMove = { x: parsed.move.x, y: parsed.move.y };
+    this.engineInputMirror = engineSemantic;
+    this.hasEngineInputMirror = true;
   }
 }
 

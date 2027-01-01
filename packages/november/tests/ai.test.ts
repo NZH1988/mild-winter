@@ -85,15 +85,17 @@ describe('行为树 - 装饰器', () => {
 
   it('repeater 重复 N 次后返回', () => {
     const rep = new DecoratorNode(new ActionNode('a', () => 'success'), 'repeater', { count: 3 });
-    expect(rep.execute(makeCtx())).toBe('running'); // 第 1 次
-    expect(rep.execute(makeCtx())).toBe('running'); // 第 2 次
-    expect(rep.execute(makeCtx())).toBe('success'); // 第 3 次达标
+    const ctx = makeCtx();
+    expect(rep.execute(ctx)).toBe('running'); // 第 1 次
+    expect(rep.execute(ctx)).toBe('running'); // 第 2 次
+    expect(rep.execute(ctx)).toBe('success'); // 第 3 次达标
   });
 
   it('cooldown 冷却中返回 failure', () => {
     const cd = new DecoratorNode(new ActionNode('a', () => 'success'), 'cooldown', { frames: 5 });
-    expect(cd.execute(makeCtx())).toBe('success'); // 首次执行成功，进入冷却
-    expect(cd.execute(makeCtx())).toBe('failure'); // 冷却中
+    const ctx = makeCtx();
+    expect(cd.execute(ctx)).toBe('success'); // 首次执行成功，进入冷却
+    expect(cd.execute(ctx)).toBe('failure'); // 冷却中
   });
 
   it('until-fail 遇 failure 返回 success', () => {

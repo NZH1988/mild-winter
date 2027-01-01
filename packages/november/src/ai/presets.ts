@@ -145,12 +145,13 @@ export function createFleeBlackboard(entity: Entity, config: {
 /** 通用黑板更新器（每帧调用） */
 export function updateBlackboard(bb: AIBlackboard, entity: Entity, player: Entity | null, frame: number): void {
   bb.custom.frame = frame;
-  
-  // 更新计时器
-  for (const k of Object.keys(bb.timers)) {
-    bb.timers[k] = Math.max(0, (bb.timers[k] ?? 0) - 1);
-  }
-  
+
+  // W-304：黑板计时器**只**在 Blackboard.tickTimers 单点推进。
+  // 此处原先另有一份 `Math.max(0, v - 1)` 递减，与 tickTimers 的 `v - 1; <=0 删键` 语义分裂，
+  // 导致同一个固定步被减两次（初值 40 一步后变 38）、零界规则不一致（一边删键一边夹 0 留键）。
+  // 统一为 tickTimers 的「<=0 移除键」这一套零界语义；读取一律走 Blackboard.getTimer(key)
+  // （内部 `bb.timers[name] || 0`，缺键即 0），故移除键不会改变调用方读到的值。
+
   // 更新目标距离
   if (bb.targetId && player) {
     const dx = player.physics.pos.x - entity.physics.pos.x;
