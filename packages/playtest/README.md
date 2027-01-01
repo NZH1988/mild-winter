@@ -78,7 +78,25 @@ const record = runEvaluation(
 console.log(JSON.stringify({ outcome: record.outcome, decisions: record.decisions, hasHash: record.recordHash.length > 0 }));
 ```
 
-### 4. 测试
+### 4. 动作参数形状校验（可选纯函数工具，W-298 · K-38）
+
+- `validateEnsoActionParams(schema, params)`：按纯 JSON schema 校验 params 形状——键白名单（schema.properties 键集）、未知键、必填、类型（string/number/boolean/object/array）、有限数、整数、枚举、min/max；返回 `{ ok: true, value }` 或 `{ ok: false, code, hint }`，`hint` 给出错键名与期望类型/取值（可直接回喂 AI 纠错）；结构/层级类错误另给正确层级示例。确定性、只读：不改输入、无时间/随机/全局缓存，同输入同输出。
+- `validateEnsoActionShape(schemaMap, action)`：action 级薄入口，只允许顶层 `kind`/`params`/`label`；顶层出现 schema 属于 params 的键（如把 `pressed` 写到 params 外）报 `action-unknown-top-level-key` 并给出正确层级示例（K-38 教训锚点）。`kinds` 按 kind 映射 params schema，未配置 kind 默认不误拒原样通过（`unregisteredKinds: 'reject'` 可显式拒绝）。
+- 定位与边界：**可选装**——游戏/Provider 不调用即零影响；工具结果只供作者/测试/调用方自查，不自动替协议拒绝、不改 Provider 行为、不介入 `guardProvider` 既有拒绝语义；schema 禁函数与代码执行（编译期类型 + 运行时 `schema-invalid` 双保险）；零依赖、浏览器安全。
+
+```ts
+import { validateEnsoActionShape, type EnsoActionSchemaMap } from '@mildwinter/playtest';
+
+const schemaMap: EnsoActionSchemaMap = {
+  kinds: {
+    press: { properties: { pressed: { type: 'boolean', required: true } } },
+  },
+};
+const r = validateEnsoActionShape(schemaMap, { kind: 'press', pressed: false }); // 错层
+if (!r.ok) console.log(r.code, r.hint); // action-unknown-top-level-key + 正确层级示例
+```
+
+### 5. 测试
 
 - 本包定向测试：`pnpm exec vitest run packages/playtest/tests`
 
@@ -95,5 +113,113 @@ console.log(JSON.stringify({ outcome: record.outcome, decisions: record.decision
 - **Deterministic records**: `PlaytestRunRecord` with `accepted` / `rejected` / `abstains`, `rejectedReasons`, `outcome`, snapshots and `recordHash` (SHA-256 over canonical `stableStringify`, helpers `hashRunRecord`, `serializeRunRecord`). Its `replay` field is an explicit side log (`06-action-record-log`) listing `missing` fields — it never pretends to be a full engine replay file.
 - **Turn-based attribution**: `diagnoseTurnBasedTermination` and `evaluateTurnBasedTrials` compare reference vs degraded policies against `DEFAULT_TURN_BASED_THRESHOLDS`.
 - **Built-in policies**: `referenceFrostDash`, `referenceFrostLane`, `waitPolicy`, `randomPolicy`. Errors use `PlaytestError` and `PlayerContractError`.
+
+- **Action parameter shape validation (optional pure-function tools, W-298 / K-38)**:
+  - `validateEnsoActionParams(schema, params)`: validates params shape against a pure-JSON schema — key whitelist, unknown keys, required, types (string/number/boolean/object/array), finite numbers, integers, enums, min/max; returns `{ ok: true, value }` or `{ ok: false, code, hint }` where `hint` names the offending key and expected type/values (feedable back to an AI for self-correction), and adds a correct-nesting example for structural/nesting errors. Deterministic and read-only: never mutates input, no time/random/global cache — same input, same output.
+  - `validateEnsoActionShape(schemaMap, action)`: thin action-level entry that only allows top-level `kind`/`params`/`label`; a schema-recognized key placed outside `params` (e.g. `pressed` at the top level) is rejected with `action-unknown-top-level-key` plus a correct-nesting example (the K-38 lesson). `kinds` maps kind → params schema; unregistered kinds pass through untouched by default (`unregisteredKinds: 'reject'` to reject explicitly).
+  - Scope: **opt-in** — games/providers that never call it are unaffected; results are for authors/tests/callers only. It never rejects on behalf of the protocol, never changes provider behavior, and never replaces `guardProvider` semantics. Schemas reject functions/code execution (compile-time types + runtime `schema-invalid`); zero dependencies, browser-safe.
+
+```ts
+import { validateEnsoActionShape, type EnsoActionSchemaMap } from '@mildwinter/playtest';
+
+const schemaMap: EnsoActionSchemaMap = {
+  kinds: {
+    press: { properties: { pressed: { type: 'boolean', required: true } } },
+  },
+};
+const r = validateEnsoActionShape(schemaMap, { kind: 'press', pressed: false }); // misplaced
+if (!r.ok) console.log(r.code, r.hint); // action-unknown-top-level-key + nesting example
+```
+
+### Protocol Replay (`replayEnsoProtocolReplay`)
+
+`replayEnsoProtocolReplay(envelope, provider, options?)` replays an `EnsoReplay` envelope carrying the standard protocol payload (also accepts a nested full `ReplayFile` payload after checking inner/outer `meta`/`clock`/`seed` consistency) against a target `EnsoProvider` in **seven fixed steps**:
+
+1. **Envelope & integrity gate**: `validateEnsoReplay` + `unwrapEnsoReplay`; bad shape or outer integrity mismatch returns `reason: 'corrupt'`.
+2. **Version / identity / PRNG gates (before mutating state)**: `meta.replayFormatVersion !== 1` → `'format-unsupported'`; unsupported `ensoVersion` → `'enso-version-unsupported'`; with `allowedPrngAlgorithmVersions` provided, unlisted `prngAlgorithmVersion` → `'prng-algorithm-unknown'`; `meta.providerId !== provider.describe().id` → `'provider-mismatch'`.
+3. **`clock` & `payload` structure gate**: `clock` and payload shape validated; `clock.model === 'runtime-tick'` requires `checks.finalFrame`.
+4. **Starting point**: if `payload.initialSnapshot` is omitted, calls `provider.reset({ seed })` (envelope `seed` must be a finite number); if present, requires `options.restoreSnapshot` and checks post-restore `provider.snapshot()` deep-equals it.
+5. **Action-by-action replay**: for `'runtime-tick'`, advances via `options.advanceTicks(delta)` up to each action `frame` (`advanceTicks` must advance `provider.snapshot().frame` by the same tick count); checks `accepted`/`rejected` kind, exact `reason` on rejected, and pre-action `frame` equality (`accepted-mismatch` with `failedIndex` on mismatch).
+6. **Stop-pump anchor & two-pass determinism**: advances to `checks.finalFrame` for `'runtime-tick'` (or checks equality for `'enso-logical'` when `finalFrame` is present), compares `computeChecksum(finalSnapshot)` against `checks.finalSnapshotChecksum`, then runs a **second independent pass** and requires deep-equal final snapshots (`checksum-mismatch` otherwise). Optional legacy `checks.outcome` (`'won' | 'lost'`) is also checked against final phase.
+7. **Decision-log audit**: `decisionLog` is advisory side evidence and does not block replay; on success returns `{ ok: true, finalSnapshot, finalChecksum, warnings: [] }`. Failures return `{ ok: false, reason, detail, failedIndex? }` with `reason` in `corrupt | format-unsupported | enso-version-unsupported | prng-algorithm-unknown | provider-mismatch | accepted-mismatch | checksum-mismatch`.
+
+> **Runtime & checksum scope**: this package is a **Node evaluation harness** (default `computeChecksum` uses `node:crypto` `sha256(stableStringify(snapshot))`). Keep replay execution in Node/tooling; in browser game runtimes use `@mildwinter/enso` envelope/payload helpers only. When using a custom `computeChecksum`, it must match the one passed to `createEnsoProtocolReplayPayload` (64-char lowercase hex of the same canonical snapshot).
+
+Self-contained verified example (compiles under strict `tsc` and runs with Node):
+
+```ts
+import { createHash } from 'node:crypto';
+import { stableStringify } from '@mildwinter/shared/canonicalize';
+import {
+  createEnsoProtocolReplayPayload,
+  createEnsoReplayActionRecorder,
+  wrapEnsoReplay,
+  type EnsoFrame,
+  type EnsoProvider,
+} from '@mildwinter/enso';
+import { replayEnsoProtocolReplay } from '@mildwinter/playtest';
+
+function makeCounter(): EnsoProvider {
+  let count = 0;
+  return {
+    describe: () => ({
+      id: 'mini-counter', ensoVersion: '1.0', timeModel: 'turn-based',
+      actionKinds: ['add'], deterministic: true, summary: 'add 1; max 3',
+    }),
+    snapshot: () => ({
+      frame: count as EnsoFrame,
+      status: count >= 3 ? { phase: 'won' } : { phase: 'playing' },
+      state: { count },
+    }),
+    actions: () => (count < 3 ? [{ kind: 'add' }] : []),
+    act: (a) => {
+      if (a.kind !== 'add') return { ok: false, rejected: 'unknown-kind' };
+      if (count >= 3) return { ok: false, rejected: 'not-available' };
+      count += 1;
+      return { ok: true };
+    },
+    reset: () => { count = 0; },
+  };
+}
+
+const sha256Hex = (s: unknown): string =>
+  createHash('sha256').update(stableStringify(s)).digest('hex');
+
+const live = makeCounter();
+const recorder = createEnsoReplayActionRecorder(live, { sourceId: 'player-1' });
+recorder.act({ kind: 'add' });
+recorder.act({ kind: 'add' });
+recorder.act({ kind: 'not-exists' }); // rejected but recorded
+const actions = recorder.finalize();
+
+const payload = createEnsoProtocolReplayPayload({
+  actions, finalSnapshot: live.snapshot(), computeChecksum: sha256Hex,
+});
+const meta = {
+  replayFormatVersion: 1, ensoVersion: '1.0',
+  prngAlgorithmVersion: 'custom-deterministic-v1', providerId: 'mini-counter',
+};
+const clock = { model: 'enso-logical' as const, mapping: { kind: 'identical' as const } };
+const envelope = wrapEnsoReplay({ meta, clock, seed: 42, payload });
+
+const fresh = makeCounter();
+const okRun = await replayEnsoProtocolReplay(envelope, fresh);
+if (!okRun.ok) throw new Error('replay failed: ' + okRun.reason + ' ' + okRun.detail);
+console.log('replay ok:', okRun.ok, 'finalChecksum match:', okRun.finalChecksum === payload.checks.finalSnapshotChecksum);
+
+// Tamper without re-wrapping envelope -> caught at outer integrity gate ('corrupt')
+const rawTamper = JSON.parse(JSON.stringify(envelope)) as { payload: { actions: { action: { kind: string } }[] } };
+rawTamper.payload.actions[0]!.action.kind = 'not-exists';
+const blocked = await replayEnsoProtocolReplay(rawTamper, makeCounter());
+
+// Tamper inner business action AND re-wrap valid envelope -> passes outer gate, fails replay comparison ('accepted-mismatch')
+const tamperedActions = payload.actions.map((a, i) => (i === 0 ? { ...a, action: { kind: 'not-exists' } } : a));
+const rewrapped = wrapEnsoReplay({
+  meta, clock, seed: 42,
+  payload: { ...payload, actions: tamperedActions },
+});
+const bizFail = await replayEnsoProtocolReplay(rewrapped, makeCounter());
+console.log('raw tamper reason:', !blocked.ok ? blocked.reason : 'unexpected-ok', '| rewrapped tamper reason:', !bizFail.ok ? bizFail.reason : 'unexpected-ok');
+```
 
 Run tests with `pnpm exec vitest run packages/playtest/tests`.

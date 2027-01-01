@@ -74,6 +74,7 @@ export const PUBLIC_EXCLUDED_FILES = new Set([
   'scripts/tests/w221-docs.test.mjs',
   'scripts/tests/w221-evidence.test.mjs',
   'scripts/tests/w277-contract-map.test.mjs',
+  'scripts/tests/w299-k41-06-contract.test.mjs',
   'packages/december/examples/lighting/tests/declare-a-light.test.ts',
   'packages/november/examples/lighting/tests/declare-a-light.test.ts',
   'packages/january/examples/lighting-3d/tests/declare-a-light-3d.test.ts',

@@ -14,3 +14,5 @@ export * from './policies/reference-frost-lane.js';
 export * from './policies/wait.js';
 export * from './policies/random.js';
 export * from './turn-based-eval.js';
+export * from './action-params.js';
+export * from './protocol-replay.js';

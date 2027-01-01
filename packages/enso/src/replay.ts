@@ -34,6 +34,7 @@
  * | `seed` | `seed` | 同名同义 |
  * | `payload` | `initialSnapshot` + `actions` + `decisionLog?` + `checks` | 内容对应、不拆包：payload 是实现自有的回放体（如三引擎 `ReplayData` 原样），其中所含四部分与左列字段对应，不按字段名逐一对表 |
  * | `integrityChecksum` / `integrity` | —— | 信封独有（W-143/D-028）：只证明「打包后没被改过」，不证明「起始状态真实」；持久化视图不重复定义 |
+ * 协议快照分支采用标准四键载荷（`EnsoProtocolReplayPayload`：`initialSnapshot?` / `actions` / `decisionLog?` / `checks` 四键本身直接作为 `EnsoReplay.payload`，不再嵌套 `meta`/`clock`/`seed`），与 `06:138` 两处同步。
  *
  * 【边界（D-030 四/五）】
  * 不改三引擎 `ReplayData` 字段形状；不碰三引擎 `replay()` / `stopRecording` 入口；

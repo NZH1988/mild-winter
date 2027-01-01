@@ -37,7 +37,8 @@
       "@mildwinter/shared/minimal-dom": ["packages/shared/src/minimal-dom/index.ts"],
       "@mildwinter/shared/errors": ["packages/shared/src/errors/index.ts"],
       "@mildwinter/shared/renderer": ["packages/shared/src/renderer/index.ts"],
-      "@mildwinter/shared/projection-guards": ["packages/shared/src/projection-guards/index.ts"]
+      "@mildwinter/shared/projection-guards": ["packages/shared/src/projection-guards/index.ts"],
+      "@mildwinter/sleet-match3": ["packages/sleet-match3/src/index.ts"]
     }
   },
   "include": [

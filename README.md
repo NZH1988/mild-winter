@@ -1,7 +1,5 @@
 # Mild Winter · 暖冬栈
 
-> **GitHub 仓库**：<https://github.com/NZH1988/mild-winter>
-
 > **ENSO 的意义高于一切。** Mild Winter 是一个围绕 **ENSO（AI 可玩化协议）** 建立的游戏开发栈：不是先有技术栈再给它加一层 AI 接口，而是为了让游戏能被 AI 通过统一、确定、可复算的五个方法驱动，才建立这整套协议、运行时、引擎适配与共享层。
 
 - **开源许可**：MIT License（见 [`LICENSE`](LICENSE)）

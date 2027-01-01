@@ -58,3 +58,16 @@ export {
   type UnwrappedEnsoReplay,
   type WrapEnsoReplayOptions,
 } from './replay.js';
+
+// W-300（K-41 单 B）：协议快照分支标准四键回放载荷 helper（构造 / 形状校验 / 真实发生史录制器）。
+export {
+  createEnsoProtocolReplayPayload,
+  createEnsoReplayActionRecorder,
+  validateEnsoProtocolReplayPayload,
+  type EnsoProtocolActionRecord,
+  type EnsoProtocolDecisionLogEntry,
+  type EnsoProtocolPayloadValidation,
+  type EnsoProtocolReplayChecks,
+  type EnsoProtocolReplayPayload,
+  type EnsoReplayActionRecorder,
+} from './replay-payload.js';
