@@ -138,6 +138,7 @@ console.log('15-step dash displacement:', (posX() - start).toFixed(2)); // 99.90
 - **旧快照/缺失字段**：`rawStick` 缺失或为旧格式（与 `stick` 同值）时，按 `stick − held 方向贡献` 退化重建，保证续跑得到同一 `stick`。
 - **显式控制路径优先**：`restoreControl(state)` 传入的 `state.input` 优先于引擎侧旧输入帧；随后的 `snapshot()` / `act()` 不会用旧帧覆盖显式恢复值。
 - **幂等与清空**：同一快照多次 `restoreSnapshot()` 或多次读取 `snapshot()` 结果一致、幂等；`reset()` 清空 `held`/`analogMove`（与恢复初始空输入档一致）；恢复含输入的快照后再 `reset()` 同样清空。
+- **回放起点边界（`initialSnapshot`）**：用标准协议回放重演器以**非起点的中途快照 `initialSnapshot`** 启动重演时，官方 Provider 公开面未提供把协议 `EnsoSnapshot` 直接还原为引擎 `DeterministicSnapshot` 的转换桥；缺少恢复钩子时重演器会按回放契约返回 `corrupt`。从 `seed` 起点的常规信封录制→重演路径不受影响（信封校验、终态一致与篡改检出均已验证）。
 - **契约**：不新增持久字段、快照字段或公开 API；不改快照字段 schema、五方法签名、引擎实现、默认键位、`NOV_ENGINE_VERSION`（`0.8.2`）与回放格式版本（`1`）。
 
 ### English
@@ -147,6 +148,7 @@ console.log('15-step dash displacement:', (posX() - start).toFixed(2)); // 99.90
 - **Legacy snapshots / missing field**: when `rawStick` is absent or in the legacy shape (equal to `stick`), rebuild falls back to `stick − held-axis contribution`, preserving the same effective `stick` for continuation.
 - **Explicit control path wins**: `restoreControl(state)` keeps the caller-supplied `state.input` authoritative over the engine-side old input frame; following `snapshot()` / `act()` calls do not overwrite it with the old frame.
 - **Idempotent and reset**: restoring the same snapshot or reading `snapshot()` multiple times is idempotent; `reset()` clears `held`/`analogMove` (matching an initial empty-input snapshot), and calling `reset()` after restoring an input-bearing snapshot clears it as well.
+- **Replay start-point boundary (`initialSnapshot`)**: when a standard protocol replay runner starts from a **non-initial checkpoint passed as `initialSnapshot`**, the stock provider exposes no public bridge converting a protocol `EnsoSnapshot` back into an engine `DeterministicSnapshot`; without that recovery hook the runner returns `corrupt` per replay contract. Normal `seed`-origin envelope record-and-replay is unaffected (envelope checks, final-state equality and tamper detection are verified).
 - **Contract**: no persistent fields, snapshot fields or public API were added; snapshot field schema, five-method signatures, engine implementation, default key bindings, `NOV_ENGINE_VERSION` (`0.8.2`) and replay format version (`1`) are unchanged.
 
 ### 示例 / Example
@@ -203,6 +205,7 @@ console.log('held after reset:', cleared.held.length === 0 ? '(empty)' : cleared
 - **零界语义统一**：递减后 `<= 0` 即**移除该键**——不存在第二套"夹到 0 并保留键"的规则。
 - 读取一律用 `Blackboard.getTimer(bb, key)`，其实现为 `bb.timers[key] || 0`，**缺键即 0**；因此键被移除不影响调用方读到的数值。
 - 快照中的 `timers` 仍是普通 `Record<string, number>`；上述规则**不改变键形**。
+- **hitPause 期间停走**：引擎处于 hitPause（击停）时子步循环跳过推进，黑板计时器**暂停递减**（引擎 `frame` 同步冻结），hitPause 结束后恢复每步 −1 推进。
 
 **触发器冷却（`processTriggers`）**
 
@@ -222,6 +225,7 @@ console.log('held after reset:', cleared.held.length === 0 ? '(empty)' : cleared
 - Unified zero-bound semantics: a key is **removed** once its value reaches `<= 0`; there is no second "clamp to 0 and keep the key" rule.
 - Always read through `Blackboard.getTimer(bb, key)`, implemented as `bb.timers[key] || 0` — a **missing key reads as 0**, so removal never changes what callers observe.
 - `timers` inside snapshots stays a plain `Record<string, number>`; the above does **not** change its key shape.
+- **Paused during hitPause**: while the engine is in hitPause (hit-stop), the sub-step loop skips advancement, so blackboard timers **do not decrement** (engine `frame` is frozen too) and resume `-1` per fixed step once hitPause ends.
 
 **Trigger cooldowns (`processTriggers`)**
 
@@ -277,6 +281,7 @@ console.log(next.get('gate')?.cooldown, oldState.cooldown); // 39 40（旧对象
 - **计时器单点递减**：`bt.<nodeId>.cooldown` 使用标准黑板计时器语义，只由 `Blackboard.tickTimers(blackboard)` 每个固定步递减一次（`<= 0` 移除键）；`DecoratorNode` 自身不再递减，避免双递减。命中冷却返回 `failure`；子节点返回 `success`/`failure` 时写入 `params.frames ?? 60`（`<= 0` 不保留键）；子节点 `running` 不进入冷却。推荐固定步顺序：先 `Blackboard.tickTimers(bb)`，再 `tree.execute({ blackboard: bb, dt, rng })`。
 - **repeat 计数**：子节点返回 `success`/`failure` 时读取 `bt.<nodeId>.repeat` 加一；达到 `params.count > 0` 时计数清零并返回子节点状态；未达标则写回计数、`child.reset(blackboard)` 并返回 `running`；`count <= 0` 表示无限重复。
 - **重置**：`tree.reset(blackboard)` 递归重置子树并只删除本树 `bt.*` 键，不触碰业务键；无参 `reset()` 只重置子树（节点自身无状态可清）。
+- **外键区分与显式 id 边界**：`ActionNode`/`ConditionNode` 构造函数仅 `(name, fn)` 两个参数（无 id 参数），其结构指纹只取 `name`、不含函数体；经组合节点（`Sequence`/`Selector`/`Parallel`）、Builder 或配置构建的树会按「整树结构 hash＋结构路径」为 `DecoratorNode` 分配 `nodeId`，因此同树内同名但函数体不同的兄弟节点获得不同 `nodeId` 与外置键、不共享状态。只有**独立构造、未参与组合/Builder 路径分配的 `DecoratorNode`** 保留构造默认 id（由装饰器类型、`params` 与 child 名称决定）：若两个同类型同参数的独立装饰器包裹同名 child，默认 `nodeId` 相同，需区分时请通过 `DecoratorNode` 第 4 个构造函数参数显式传入不同 `nodeId`。
 - **确定性 nodeId**：节点 id 由整树结构 hash + 结构路径确定性分配（Builder、组合节点、配置构建均使用同一规则），同结构重建得到相同 `nodeId` 与黑板键；无随机/时钟依赖。`DecoratorNode` 构造函数第 4 参数可显式指定稳定 id 并优先保留；直接构造的独立装饰器也有内容确定性默认 id。多大脑共享同一棵树实例时各用各自黑板隔离；同结构不同树实例共享同一黑板时按黑板键共享状态（状态属于黑板而非节点实例）。
 - **三事实（驱动与持久化边界）**：
   1. 树节点不保存跨 tick 执行游标；跨 tick 连续动作须把阶段/步号写入黑板（如 `custom.branch` / `custom.runningStep`），由下一次 `execute` 读回继续；
@@ -291,6 +296,7 @@ console.log(next.get('gate')?.cooldown, oldState.cooldown); // 39 40（旧对象
 - **Single-point timer decrement**: `bt.<nodeId>.cooldown` follows standard blackboard timer semantics and is decremented only by `Blackboard.tickTimers(blackboard)` once per fixed step (`<= 0` removes the key); `DecoratorNode` never decrements it itself, preventing double decrement. While cooling down it returns `failure`; when the child returns `success`/`failure` it writes `params.frames ?? 60` (`<= 0` keeps no key); a `running` child does not start cooldown. Recommended fixed-step order: `Blackboard.tickTimers(bb)` first, then `tree.execute({ blackboard: bb, dt, rng })`.
 - **Repeat counter**: when the child returns `success`/`failure`, read `bt.<nodeId>.repeat` and increment; once `params.count > 0` is reached, reset the counter to 0 and return the child status; otherwise write the count, call `child.reset(blackboard)` and return `running`; `count <= 0` repeats indefinitely.
 - **Reset**: `tree.reset(blackboard)` recursively resets the subtree and deletes only this tree's `bt.*` keys, leaving business keys untouched; `reset()` without a blackboard resets the subtree only (the node itself holds no state).
+- **External-key scoping and explicit id boundary**: `ActionNode`/`ConditionNode` constructors take only two arguments `(name, fn)` (no id parameter), and their structural fingerprint uses only `name`, not the function body. Trees built via composite nodes (`Sequence`/`Selector`/`Parallel`), Builder or config builder assign `DecoratorNode.nodeId` from whole-tree structural hash plus structural path, so same-name siblings with different function bodies get distinct `nodeId`s and externalized keys rather than sharing state. Only **standalone `DecoratorNode`s constructed independently (outside composite/Builder path assignment)** keep their constructor default id (derived from decorator type, `params` and child name): two standalone decorators with the same type and `params` wrapping a same-named child then share a default `nodeId`, so pass distinct `nodeId`s via the optional 4th `DecoratorNode` constructor argument to distinguish them.
 - **Deterministic nodeId**: node ids are deterministically derived from the whole-tree structural hash plus structural path (Builder, composite constructors and config builder share the rule), so rebuilding the same structure yields the same `nodeId` and blackboard keys with no randomness or clock dependency. The optional 4th `DecoratorNode` constructor argument can pin an explicit stable id and is preserved; standalone decorators also get a deterministic content-based default id. Multiple brains sharing one tree instance are isolated by their own blackboards; separate tree instances with identical structure sharing one blackboard share state through blackboard keys (state belongs to the blackboard, not the node instance).
 - **Three facts (driving and persistence boundaries)**:
   1. Tree nodes keep no cross-tick execution cursor; continuous actions must write their phase/step to the blackboard (e.g. `custom.branch` / `custom.runningStep`) and read it back on the next `execute`;
