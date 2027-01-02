@@ -7,7 +7,7 @@
  *   失败可重试且不落脏账；模式切换/reset 要原子地清掉旧待消费命令。
  *
  * 设计边界（与工单一致）：
- *   - 不引入网络框架/新依赖——本模块是**纯状态机**，HTTP 由宿主用 node:http 等自接；
+ *   - 不引入网络框架/新依赖——本模块是**纯状态机**，网络接入由宿主自接；
  *   - 不改 ENSO 五方法、不加第六方法、不把桥状态塞进 `state` 真值快照；
  *   - 保持 127.0.0.1 本地信任模型：不做认证、不设计公网暴露；
  *   - 不要求替代现有 `serve.mjs`——给出明确 API、测试与接入示例（见模块尾注释）。
@@ -20,6 +20,9 @@
  *     ack 可以乱序到达，桥按 batchId 精确解耦，不串结果。
  */
 import type { EnsoAction } from '@mildwinter/enso';
+import { buildOpFingerprint, createOpIdRegistry } from './op-id-registry.js';
+import type { OpIdRegistry, OpQueryResult } from './op-id-registry.js';
+export type { OpQueryResult, OpQueryStatus } from './op-id-registry.js';
 
 export type BridgeErrorCode =
   | 'browser-not-connected'
@@ -35,7 +38,15 @@ export type BridgeErrorCode =
   | 'stale-push'
   | 'no-pending-config'
   | 'stale-config'
-  | 'page-error';
+  | 'page-error'
+  /** 入队前第一道校验失败：opId 非字符串、长度 >128 或 trim() 后为空；不登记。 */
+  | 'invalid-op-id'
+  /** 同 opId 活动登记仍在，但命令 type＋稳定键序载荷串不一致；原命令不受影响。 */
+  | 'op-id-conflict'
+  /** 活动登记表已满且全部为 pending，没有终态项可 FIFO 淘汰；新键拒入队。 */
+  | 'op-id-capacity'
+  /** opId 命中有界墓碑表（queryOp 为 unknown-expired）；禁止作为新命令重发。 */
+  | 'op-id-expired';
 
 export interface BridgeConfig {
   readonly controlMode: string;
@@ -85,6 +96,10 @@ export interface BridgeDeliveryResult {
   readonly results?: readonly BridgeActionOutcome[];
   readonly snapshot?: unknown;
   readonly message?: string;
+  /** 带业务 opId 的调用结果均回显该 opId；不传 opId 的旧路径不带此键。 */
+  readonly opId?: string;
+  /** 仅同 opId 同载荷幂等去重命中时为 true；首次受理结果不带此键。 */
+  readonly duplicate?: boolean;
 }
 
 export interface BridgeHelloInput {
@@ -183,6 +198,11 @@ export interface EnsoHttpBridgeOptions {
   readonly maxSpeedMultiplier?: number;
   /** 初始已提交配置（不含 configSeq）。 */
   readonly initialConfig?: Omit<BridgeConfig, 'configSeq'>;
+  /**
+   * opId 活动登记表上限（默认 1024）；须为正整数，否则 createEnsoHttpBridge 抛 RangeError。
+   * 满员时仅可 FIFO 淘汰已终结项进入同样受此上限约束的墓碑表；pending 永不容量淘汰。
+   */
+  readonly maxTrackedOps?: number;
 }
 
 export interface EnsoHttpBridge {
@@ -194,10 +214,35 @@ export interface EnsoHttpBridge {
   push(input: BridgePushInput): BridgePushResult;
   /** 当前是否有页面在线（推送新鲜或 hello 新鲜）。 */
   connected(nowMs?: number): boolean;
-  /** 下发一批动作（与游戏无关的排队/回执语义）。 */
-  enqueueAct(actions: readonly EnsoAction[], options?: { readonly waitMs?: number }): Promise<BridgeDeliveryResult>;
-  /** 下发重开一局。 */
-  enqueueReset(seed?: number, options?: { readonly waitMs?: number }): Promise<BridgeDeliveryResult>;
+  /**
+   * 下发一批动作（与游戏无关的排队/回执语义）。
+   * 可带业务幂等键 opId：同键同载荷重复调用不会再次入队，命中时结果带 duplicate:true。
+   * 约定 opId 使用 `<客户端会话唯一ID>:<单调递增序号>`，跨会话或跨桥实例重启绝不复用。
+   * waitMs 只限制等待回执的时限；ack-timeout 永远不证明动作未执行，超时后应先 queryOp。
+   */
+  enqueueAct(
+    actions: readonly EnsoAction[],
+    options?: { readonly waitMs?: number; readonly opId?: string },
+  ): Promise<BridgeDeliveryResult>;
+  /**
+   * 下发重开一局。
+   * 可带业务幂等键 opId：同键同载荷重复调用不会再次入队，命中时结果带 duplicate:true。
+   * 约定 opId 使用 `<客户端会话唯一ID>:<单调递增序号>`，跨会话或跨桥实例重启绝不复用。
+   * waitMs 只限制等待回执的时限；ack-timeout 永远不证明动作未执行，超时后应先 queryOp。
+   */
+  enqueueReset(
+    seed?: number,
+    options?: { readonly waitMs?: number; readonly opId?: string },
+  ): Promise<BridgeDeliveryResult>;
+  /**
+   * 按业务 opId 查询真实状态，不抛异常。
+   * 五种状态：pending（已入队未终态；曾 ack-timeout 带 timedOut:true）、applied（真实 ok ack）、
+   * rejected（真实失败 ack 或 clearCommands/dispose 作废，带真实终结结果）、not-found（从未实际入队
+   * 或已被淘汰出墓碑，可安全同键重提）、unknown-expired（命中墓碑，禁盲目重发）。
+   * 非字符串或 trim() 为空入参返回 { status:'not-found', opId:String(opId) }。
+   * 墓碑表有内存上限：被淘汰的超老键会变 not-found；因此绝不可跨会话或跨桥实例重启复用 opId。
+   */
+  queryOp(opId: string): OpQueryResult;
   /** 提交配置：先校验，置为待确认；不改变已提交配置。 */
   submitConfig(patch: BridgeConfigPatch): ConfigSubmitResult;
   /** 页面确认配置：applied=true 才落账；模式变化会原子清掉旧待消费命令。 */
@@ -212,6 +257,8 @@ interface PendingWait {
   readonly type: 'act' | 'reset';
   readonly resolve: (result: BridgeDeliveryResult) => void;
   readonly timer: ReturnType<typeof setTimeout>;
+  /** 仅 opId 路径存在；状态更新按 batchId→opId 挂接，不依赖 waiter。 */
+  readonly opId?: string;
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -222,6 +269,14 @@ function clampWait(value: number | undefined, fallback: number, max: number): nu
   const n = value === undefined ? fallback : Number(value);
   if (!Number.isFinite(n) || n < 0) return fallback;
   return Math.min(Math.max(0, n), max);
+}
+
+function stringifyInput(value: unknown): string {
+  try {
+    return String(value);
+  } catch {
+    return '[unprintable]';
+  }
 }
 
 /**
@@ -238,6 +293,12 @@ export function createEnsoHttpBridge(options: EnsoHttpBridgeOptions): EnsoHttpBr
   const allowedModes = options.allowedControlModes ?? ['policy', 'external', 'manual', 'assist'];
   const minSpeed = options.minSpeedMultiplier ?? 0.25;
   const maxSpeed = options.maxSpeedMultiplier ?? 16;
+  const maxTrackedOpsOption = options.maxTrackedOps;
+  if (maxTrackedOpsOption !== undefined
+    && (!Number.isInteger(maxTrackedOpsOption) || maxTrackedOpsOption <= 0)) {
+    throw new RangeError('maxTrackedOps 须为正整数');
+  }
+  const maxTrackedOps = maxTrackedOpsOption === undefined ? 1024 : maxTrackedOpsOption;
 
   let config: BridgeConfig = {
     controlMode: options.initialConfig?.controlMode ?? 'policy',
@@ -267,6 +328,18 @@ export function createEnsoHttpBridge(options: EnsoHttpBridgeOptions): EnsoHttpBr
   let duplicateAcks = 0;
   let disposed = false;
 
+  // 零 opId 路径不分配登记表/映射；仅实际使用 opId 时才懒创建。
+  let opRegistry: OpIdRegistry | null = null;
+  let batchToOpId: Map<number, string> | null = null;
+  const getOpRegistry = (): OpIdRegistry => {
+    if (opRegistry === null) opRegistry = createOpIdRegistry(maxTrackedOps);
+    return opRegistry;
+  };
+  const getBatchToOpId = (): Map<number, string> => {
+    if (batchToOpId === null) batchToOpId = new Map<number, string>();
+    return batchToOpId;
+  };
+
   const isConnected = (atMs: number): boolean => {
     if (disposed) return false;
     if (pageInstanceId === '') return false;
@@ -293,19 +366,53 @@ export function createEnsoHttpBridge(options: EnsoHttpBridgeOptions): EnsoHttpBr
     }
     clearTimeout(waiter.timer);
     pending.delete(batchId);
-    waiter.resolve({ ...result, cmdId: waiter.cmdId, batchId, type: waiter.type });
+    waiter.resolve({
+      ...result,
+      cmdId: waiter.cmdId,
+      batchId,
+      type: waiter.type,
+      ...(waiter.opId !== undefined ? { opId: waiter.opId } : {}),
+    });
     return true;
   };
 
   /** 清空未消费命令：等待中的请求以明确错误结束（不是假成功）。 */
   const clearCommands = (reason: BridgeErrorCode, live: boolean): number => {
     const cleared = commands.length;
+    const clearedCommands = commands;
+    if (opRegistry !== null && batchToOpId !== null) {
+      for (const command of clearedCommands) {
+        const opId = batchToOpId.get(command.batchId);
+        if (opId === undefined) continue;
+        opRegistry.settle(opId, 'rejected', {
+          ok: false,
+          live,
+          queued: true,
+          error: reason,
+          cmdId: command.cmdId,
+          batchId: command.batchId,
+          type: command.type,
+          opId,
+        });
+      }
+    }
     commands = [];
     for (const [batchId, waiter] of [...pending.entries()]) {
       clearTimeout(waiter.timer);
       pending.delete(batchId);
-      waiter.resolve({ ok: false, live, queued: true, error: reason, cmdId: waiter.cmdId, batchId, type: waiter.type });
+      const opId = batchToOpId?.get(batchId);
+      waiter.resolve({
+        ok: false,
+        live,
+        queued: true,
+        error: reason,
+        cmdId: waiter.cmdId,
+        batchId,
+        type: waiter.type,
+        ...(opId !== undefined ? { opId } : {}),
+      });
     }
+    batchToOpId?.clear();
     return cleared;
   };
 
@@ -397,6 +504,22 @@ export function createEnsoHttpBridge(options: EnsoHttpBridgeOptions): EnsoHttpBr
       const batchId = typed.batchId;
       if (recentAcks.has(batchId)) { duplicates++; continue; }
       const result = deliveryFromAck(typed);
+      if (opRegistry !== null && batchToOpId !== null) {
+        const opId = batchToOpId.get(batchId);
+        if (opId !== undefined) {
+          const active = opRegistry.getActive(opId);
+          if (active !== undefined && active.status === 'pending') {
+            opRegistry.settle(opId, result.ok ? 'applied' : 'rejected', {
+              ...result,
+              cmdId: active.cmdId,
+              batchId: active.batchId,
+              type: active.type,
+              opId,
+            });
+          }
+          batchToOpId.delete(batchId);
+        }
+      }
       rememberAck(batchId, result);
       const wasPending = resolveWait(batchId, result, true);
       if (wasPending) resolved++;
@@ -412,11 +535,160 @@ export function createEnsoHttpBridge(options: EnsoHttpBridgeOptions): EnsoHttpBr
     return { ok: true, resolved, duplicateAcks: duplicates, ignoredAcks: ignored };
   };
 
+  const enqueueWithOpId = (
+    type: 'act' | 'reset',
+    payload: { actions?: readonly EnsoAction[]; seed?: number },
+    waitMsOption: number | undefined,
+    rawOpId: unknown,
+  ): Promise<BridgeDeliveryResult> => {
+    // ① 格式校验永远是第一道：非法 opId 不登记、不占容量。
+    if (typeof rawOpId !== 'string' || rawOpId.trim().length === 0 || rawOpId.length > 128) {
+      return Promise.resolve({
+        ok: false,
+        live: isConnected(now()),
+        queued: false,
+        error: 'invalid-op-id',
+        type,
+        opId: stringifyInput(rawOpId),
+        message: 'opId 须为长度不超过 128 的非空字符串',
+      });
+    }
+    const opId = rawOpId;
+    const registry = getOpRegistry();
+    // ② 墓碑命中：拒绝且保留墓碑，不入队。
+    if (registry.hasTombstone(opId)) {
+      return Promise.resolve({
+        ok: false,
+        live: isConnected(now()),
+        queued: false,
+        error: 'op-id-expired',
+        type,
+        opId,
+        message: 'opId 已进入墓碑（结果未知），禁止作为新命令重发；请先核对真实状态',
+      });
+    }
+    // ③ 活动表命中：先比 type＋稳定载荷；同载荷 pending 直接排队回执，终态回缓存结果。
+    const active = registry.getActive(opId);
+    if (active !== undefined) {
+      const fingerprint = buildOpFingerprint(type, payload);
+      if (active.type !== type || active.fingerprint !== fingerprint) {
+        return Promise.resolve({
+          ok: false,
+          live: isConnected(now()),
+          queued: false,
+          error: 'op-id-conflict',
+          type,
+          opId,
+          message: '同 opId 已登记但命令类型或载荷不一致',
+        });
+      }
+      if (active.status === 'pending') {
+        return Promise.resolve({
+          ok: true,
+          live: isConnected(now()),
+          queued: true,
+          cmdId: active.cmdId,
+          batchId: active.batchId,
+          type,
+          opId,
+          duplicate: true,
+        });
+      }
+      const cached = active.result ?? {
+        ok: active.status === 'applied',
+        live: true,
+        queued: false,
+        type: active.type,
+        cmdId: active.cmdId,
+        batchId: active.batchId,
+        opId,
+      };
+      return Promise.resolve({ ...cached, opId, duplicate: true });
+    }
+    // ④ 新 opId：既有前置校验顺序不变；任一不过直接返回原拒绝且不登记。
+    if (disposed) {
+      return Promise.resolve({ ok: false, live: false, queued: false, error: 'disposed', type, opId });
+    }
+    if (type === 'act' && (!Array.isArray(payload.actions) || payload.actions.length === 0)) {
+      return Promise.resolve({ ok: false, live: false, queued: false, error: 'invalid-actions', type, opId });
+    }
+    if (type === 'reset' && payload.seed !== undefined
+      && (!Number.isInteger(payload.seed) || (payload.seed as number) < 0)) {
+      return Promise.resolve({ ok: false, live: false, queued: false, error: 'invalid-seed', type, opId });
+    }
+    const at = now();
+    const live = isConnected(at);
+    if (!live) {
+      return Promise.resolve({
+        ok: false,
+        live: false,
+        queued: false,
+        error: 'browser-not-connected',
+        type,
+        opId,
+        message: '游戏页面未连接；动作未入队。请先打开游戏页面或改用无头接口。',
+      });
+    }
+    if (commands.length >= maxCommands) {
+      return Promise.resolve({ ok: false, live: true, queued: false, error: 'queue-full', type, opId });
+    }
+    if (!registry.prepareForNewEntry()) {
+      return Promise.resolve({
+        ok: false,
+        live: true,
+        queued: false,
+        error: 'op-id-capacity',
+        type,
+        opId,
+        message: 'opId 登记表已满且全部为 pending，无可淘汰终态项',
+      });
+    }
+    const fingerprint = buildOpFingerprint(type, payload);
+    const waitMs = clampWait(waitMsOption, defaultWaitMs, maxWaitMs);
+    const cmdId = nextCmdId++;
+    const batchId = nextBatchId++;
+    const command: BridgeQueuedCommand = {
+      cmdId,
+      batchId,
+      type,
+      ...(type === 'act' ? { actions: payload.actions } : {}),
+      ...(type === 'reset' && payload.seed !== undefined ? { seed: payload.seed } : {}),
+    };
+    // ⑤ 先实际入队，再登记 pending 与 batchId→opId 映射。
+    commands.push(command);
+    if (commands.length > maxCommands) commands.splice(0, commands.length - maxCommands);
+    registry.register({ opId, type, fingerprint, cmdId, batchId });
+    getBatchToOpId().set(batchId, opId);
+    if (waitMs === 0) {
+      return Promise.resolve({ ok: true, live: true, queued: true, cmdId, batchId, type, opId });
+    }
+    return new Promise<BridgeDeliveryResult>((resolve) => {
+      const timer = setTimeout(() => {
+        pending.delete(batchId);
+        registry.markTimedOut(opId);
+        resolve({
+          ok: false,
+          live: isConnected(now()),
+          queued: true,
+          error: 'ack-timeout',
+          cmdId,
+          batchId,
+          type,
+          opId,
+          message: `等待 ${waitMs}ms 未收到页面回执；动作可能已入队/已消费，请查快照确认`,
+        });
+      }, waitMs);
+      pending.set(batchId, { cmdId, type, resolve, timer, opId });
+    });
+  };
+
   const enqueue = (
     type: 'act' | 'reset',
     payload: { actions?: readonly EnsoAction[]; seed?: number },
     waitMsOption: number | undefined,
+    opIdOption?: unknown,
   ): Promise<BridgeDeliveryResult> => {
+    if (opIdOption !== undefined) return enqueueWithOpId(type, payload, waitMsOption, opIdOption);
     if (disposed) return Promise.resolve({ ok: false, live: false, queued: false, error: 'disposed', type });
     if (type === 'act' && (!Array.isArray(payload.actions) || payload.actions.length === 0)) {
       return Promise.resolve({ ok: false, live: false, queued: false, error: 'invalid-actions', type });
@@ -551,11 +823,20 @@ export function createEnsoHttpBridge(options: EnsoHttpBridgeOptions): EnsoHttpBr
     lastPushSeq,
   });
 
+  const queryOp = (opId: string): OpQueryResult => {
+    if (typeof opId !== 'string' || opId.trim().length === 0) {
+      return { status: 'not-found', opId: stringifyInput(opId) };
+    }
+    if (opRegistry === null) return { status: 'not-found', opId };
+    return opRegistry.query(opId);
+  };
+
   const dispose = (): void => {
     if (disposed) return;
     disposed = true;
     clearCommands('disposed', false);
     recentAcks.clear();
+    batchToOpId?.clear();
     pageInstanceId = '';
     lastHelloMs = 0;
     lastPushMs = 0;
@@ -568,8 +849,9 @@ export function createEnsoHttpBridge(options: EnsoHttpBridgeOptions): EnsoHttpBr
     pull,
     push,
     connected: (nowMs?: number) => isConnected(nowMs ?? now()),
-    enqueueAct: (actions, opts) => enqueue('act', { actions }, opts?.waitMs),
-    enqueueReset: (seed, opts) => enqueue('reset', seed === undefined ? {} : { seed }, opts?.waitMs),
+    enqueueAct: (actions, opts) => enqueue('act', { actions }, opts?.waitMs, opts?.opId),
+    enqueueReset: (seed, opts) => enqueue('reset', seed === undefined ? {} : { seed }, opts?.waitMs, opts?.opId),
+    queryOp,
     submitConfig,
     ackConfig,
     status,

@@ -42,7 +42,7 @@ ENSO 把「游戏能被玩家（人或 AI）怎样玩」收敛为一个 `EnsoPro
 | 包 | 目录 | 已实装的公开能力 |
 |---|---|---|
 | `@mildwinter/enso` | `packages/enso` | `EnsoProvider` 五方法与全部协议类型（`ENSO_VERSION = '1.0'`）；`validateProvider` 及 `checkDescriptor` / `checkSnapshot` / `checkActions` / `checkSerializable` 静态校验；`guardProvider`（包裹五方法做形状与结果校验并抛带错误码的协议异常）、`guardLifecycle`（成对释放保护：释放后旧 provider 引用五方法抛 `EnsoLifecycleError`，`loop.stepOnce()` 抛 `RunLoopError`）；`EnsoReplay` 信封 `wrapEnsoReplay` / `unwrapEnsoReplay` / `validateEnsoReplay`；浏览器安全协议回放重演器 `replayEnsoProtocolReplay` 与录制器 `getRecords()` / 可选终局透传 / 显式畸形动作策略。另附 Provider 模板 `packages/enso/templates/provider-template` |
-| `@mildwinter/runtime` | `packages/runtime` | 固定步 `RunLoop`（`stepOnce` / `advance`、溢出策略 `OverflowPolicy`、`RunLoopError`）；`GameClock` 与 `AiDriver`；输入源 `QueueInputSource` / `ScriptedInputSource` 与采样策略；官方六相位宿主泵 `createEnsoHostPump`（采样记录 `samples`、动作记录 `records`、`advanceTick` 推进）；运行时快照 `captureRuntimeSnapshot` / `checkRuntimeSnapshot` / `assertRestorable`；动作游标 `createActionCursor`（带游标 checkpoint 校验）；**ENSO HTTP 桥 `createEnsoHttpBridge`**（把 Provider 暴露为本地 HTTP 接口供外部进程驱动） |
+| `@mildwinter/runtime` | `packages/runtime` | 固定步 `RunLoop`（`stepOnce` / `advance`、溢出策略 `OverflowPolicy`、`RunLoopError`）；`GameClock` 与 `AiDriver`；输入源 `QueueInputSource` / `ScriptedInputSource` 与采样策略；官方六相位宿主泵 `createEnsoHostPump`（采样记录 `samples`、动作记录 `records`、`advanceTick` 推进）；运行时快照 `captureRuntimeSnapshot` / `checkRuntimeSnapshot` / `assertRestorable`；动作游标 `createActionCursor`（带游标 checkpoint 校验）；**ENSO HTTP 桥 `createEnsoHttpBridge`**（把 Provider 暴露为本地 HTTP 接口供外部进程驱动；业务幂等键 `opId` 与 `queryOp` 五状态真实回执查询）；条件推进 `stepUntil`（在宿主泵外层推进到条件成立或 `maxTicks` 上限）；期望帧观测守卫 `checkExpectedFrame`（以协议逻辑帧 `snapshot.frame` 为基准的纯判定陈旧观测拒绝） |
 
 ### 2. 三个物理引擎与各自的 ENSO 适配器
 
@@ -236,7 +236,7 @@ node scripts/validate-assets.mjs <你的素材目录>
 
 - [`packages/README.md`](packages/README.md) — 顶层架构不变量、三类引擎关系、现行版本与兼容闸总表、版本升级规则
 - [`enso`](packages/enso/README.md) — ENSO 协议层：五方法、校验与守卫、回放信封
-- [`runtime`](packages/runtime/README.md) — 固定步运行时与宿主工具（RunLoop、宿主泵、HTTP 桥）
+- [`runtime`](packages/runtime/README.md) — 固定步运行时与宿主工具（RunLoop、宿主泵、HTTP 桥、条件推进、观测守卫、桥业务幂等）
 - [`shared`](packages/shared/README.md) — 共享工具层 13 个受控子路径与导出清单
 - [`december`](packages/december/README.md) — December 等距 2.5D 引擎与 ENSO 适配器
 - [`november`](packages/november/README.md) — November 侧视 2D 平台引擎与 ENSO 适配器

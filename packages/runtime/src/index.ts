@@ -101,6 +101,8 @@ export {
   type ConfigSubmitResult,
   type EnsoHttpBridge,
   type EnsoHttpBridgeOptions,
+  type OpQueryResult,
+  type OpQueryStatus,
 } from './host/enso-http-bridge.js';
 
 export {
@@ -108,3 +110,24 @@ export {
   type RenderThrottle,
   type RenderThrottleOptions,
 } from './host/render-throttle.js';
+
+// ---- W-312 K-07 `stepUntil` 条件推进外层组合辅助（宿主工具，非协议原语） ----
+export {
+  stepUntil,
+  type StepUntilOptions,
+  type StepUntilPump,
+  type StepUntilReason,
+  type StepUntilResult,
+} from './host/step-until.js';
+
+// ---- W-313 K-06 expectedFrame 陈旧观测外层守卫（宿主工具，非协议原语） ----
+export {
+  ExpectedFrameGuardError,
+  checkExpectedFrame,
+  type ExpectedFrameCheckOptions,
+  type ExpectedFrameCheckPass,
+  type ExpectedFrameCheckReject,
+  type ExpectedFrameCheckResult,
+  type ExpectedFrameParamField,
+  type ExpectedFrameRejectReason,
+} from './host/observation-guard.js';

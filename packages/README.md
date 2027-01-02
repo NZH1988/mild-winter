@@ -30,7 +30,7 @@
 | 包（README 链接） | npm 包名 | `package.json` 版本 | 角色 | 入口子路径（`exports`） |
 |---|---|---|---|---|
 | [`enso/`](enso/README.md) | `@mildwinter/enso` | `0.2.0` | ENSO 协议层：五方法类型、静态校验、出口/生命周期守卫、回放信封、标准回放载荷/录制器与浏览器安全协议回放重演器（`ENSO_VERSION = '1.0'`）；**不依赖引擎** | `.` |
-| [`runtime/`](runtime/README.md) | `@mildwinter/runtime` | `0.2.0` | 固定步运行时与宿主层：`RunLoop`、`GameClock`、AI 输入源、运行时快照、官方宿主泵、动作游标、ENSO HTTP 桥、渲染节流 | `.` |
+| [`runtime/`](runtime/README.md) | `@mildwinter/runtime` | `0.2.0` | 固定步运行时与宿主层：`RunLoop`、`GameClock`、AI 输入源、运行时快照、官方宿主泵、动作游标、ENSO HTTP 桥（业务 `opId` 幂等与 `queryOp` 真实状态查询）、条件推进 `stepUntil`、期望帧观测守卫 `checkExpectedFrame`、渲染节流 | `.` |
 | [`shared/`](shared/README.md) | `@mildwinter/shared` | `0.2.0` | 共享工具层（13 个受控子路径）：受管 PRNG、逻辑时间、规范化序列化/完整性校验、同构 SHA-256、统一错误码、2D 光照契约、存档、RPG、i18n、音频、指针输入、最小 DOM、投影守卫 | `./time` `./prng` `./i18n` `./persistence` `./audio` `./rpg` `./pointer-input` `./canonicalize` `./sha256` `./minimal-dom` `./errors` `./projection-guards` `./renderer` |
 | [`december/`](december/README.md) | `@mildwinter/december` | `0.2.0` | **December（腊月）**：等距 2.5D 物理引擎（俯视/八方向、平面积分）+ ENSO 适配器 + 回合战子模块 + 2D 渲染 | `.` `./enso` |
 | [`november/`](november/README.md) | `@mildwinter/november` | `0.2.0` | **November（冬月）**：侧视 2D 平台/重力物理引擎 + ENSO 适配器 + 格斗子模块 + 行为树/AI 寻路 + `Canvas2DRenderer` | `.` `./enso` |

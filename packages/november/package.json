@@ -1,18 +1,18 @@
-{
-  "name": "@mildwinter/november",
-  "version": "0.2.0",
-  "private": true,
-  "type": "module",
-  "description": "Mild Winter · November 引擎本体（W-118 搬入）+ ENSO 适配器（W-119）",
-  "main": "./index.ts",
-  "types": "./index.ts",
-  "exports": {
-    ".": "./index.ts",
-    "./enso": "./src/enso/index.ts"
-  },
-  "dependencies": {
-    "@mildwinter/enso": "workspace:*",
-    "@mildwinter/runtime": "workspace:*",
-    "@mildwinter/shared": "workspace:*"
-  }
-}
+{
+  "name": "@mildwinter/november",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Mild Winter · November 引擎本体（W-118 搬入）+ ENSO 适配器（W-119）",
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "exports": {
+    ".": "./index.ts",
+    "./enso": "./src/enso/index.ts"
+  },
+  "dependencies": {
+    "@mildwinter/enso": "workspace:*",
+    "@mildwinter/runtime": "workspace:*",
+    "@mildwinter/shared": "workspace:*"
+  }
+}

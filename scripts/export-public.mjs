@@ -83,7 +83,7 @@ export const PUBLIC_EXCLUDED_FILES = new Set([
 const PUBLIC_PACKAGE_READMES = Object.freeze([
   ['packages/README.md', '顶层架构不变量、三类引擎关系、现行版本与兼容闸总表、版本升级规则'],
   ['packages/enso/README.md', 'ENSO 协议层：五方法、校验与守卫、回放信封'],
-  ['packages/runtime/README.md', '固定步运行时与宿主工具（RunLoop、宿主泵、HTTP 桥）'],
+  ['packages/runtime/README.md', '固定步运行时与宿主工具（RunLoop、宿主泵、HTTP 桥、条件推进、观测守卫、桥业务幂等）'],
   ['packages/shared/README.md', '共享工具层 13 个受控子路径与导出清单'],
   ['packages/december/README.md', 'December 等距 2.5D 引擎与 ENSO 适配器'],
   ['packages/november/README.md', 'November 侧视 2D 平台引擎与 ENSO 适配器'],
