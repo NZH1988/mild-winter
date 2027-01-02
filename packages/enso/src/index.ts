@@ -86,3 +86,13 @@ export {
   type EnsoProtocolReplayOptions,
   type EnsoProtocolReplayOutcome,
 } from './protocol-replay.js';
+
+// ---- W-315 K-45 自写 realtime Provider 可组合骨架工厂（可选公开 helper，非协议原语、不改五方法） ----
+export {
+  createRealtimeEnsoProvider,
+  type RealtimeEnsoProvider,
+  type RealtimeEnsoProviderConfig,
+  type RealtimeEnsoProviderRunContext,
+  type RealtimeEnsoProviderSnapshotContent,
+  type RealtimeEnsoProviderValidationContext,
+} from './provider-skeleton.js';
