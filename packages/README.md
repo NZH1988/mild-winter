@@ -29,14 +29,14 @@
 
 | 包（README 链接） | npm 包名 | `package.json` 版本 | 角色 | 入口子路径（`exports`） |
 |---|---|---|---|---|
-| [`enso/`](enso/README.md) | `@mildwinter/enso` | `0.2.0` | ENSO 协议层：五方法类型、静态校验、出口/生命周期守卫、回放信封（`ENSO_VERSION = '1.0'`）；**不依赖引擎** | `.` |
+| [`enso/`](enso/README.md) | `@mildwinter/enso` | `0.2.0` | ENSO 协议层：五方法类型、静态校验、出口/生命周期守卫、回放信封、标准回放载荷/录制器与浏览器安全协议回放重演器（`ENSO_VERSION = '1.0'`）；**不依赖引擎** | `.` |
 | [`runtime/`](runtime/README.md) | `@mildwinter/runtime` | `0.2.0` | 固定步运行时与宿主层：`RunLoop`、`GameClock`、AI 输入源、运行时快照、官方宿主泵、动作游标、ENSO HTTP 桥、渲染节流 | `.` |
-| [`shared/`](shared/README.md) | `@mildwinter/shared` | `0.2.0` | 共享工具层（12 个受控子路径）：受管 PRNG、逻辑时间、规范化序列化/完整性校验、统一错误码、2D 光照契约、存档、RPG、i18n、音频、指针输入、最小 DOM、投影守卫 | `./time` `./prng` `./i18n` `./persistence` `./audio` `./rpg` `./pointer-input` `./canonicalize` `./minimal-dom` `./errors` `./projection-guards` `./renderer` |
+| [`shared/`](shared/README.md) | `@mildwinter/shared` | `0.2.0` | 共享工具层（13 个受控子路径）：受管 PRNG、逻辑时间、规范化序列化/完整性校验、同构 SHA-256、统一错误码、2D 光照契约、存档、RPG、i18n、音频、指针输入、最小 DOM、投影守卫 | `./time` `./prng` `./i18n` `./persistence` `./audio` `./rpg` `./pointer-input` `./canonicalize` `./sha256` `./minimal-dom` `./errors` `./projection-guards` `./renderer` |
 | [`december/`](december/README.md) | `@mildwinter/december` | `0.2.0` | **December（腊月）**：等距 2.5D 物理引擎（俯视/八方向、平面积分）+ ENSO 适配器 + 回合战子模块 + 2D 渲染 | `.` `./enso` |
 | [`november/`](november/README.md) | `@mildwinter/november` | `0.2.0` | **November（冬月）**：侧视 2D 平台/重力物理引擎 + ENSO 适配器 + 格斗子模块 + 行为树/AI 寻路 + `Canvas2DRenderer` | `.` `./enso` |
 | [`january/`](january/README.md) | `@mildwinter/january` | `0.2.0` | **January（正月）**：3D WebGL 物理引擎 + ENSO 适配器 + `WebGL3DRenderer` + 纯代码建模与 GLB 打包/解析（`model-tools`） | `.` `./enso` |
 | [`sleet-match3/`](sleet-match3/README.md) | `@mildwinter/sleet-match3` | `0.2.0` | **Sleet 首成员**：三消纯函数规则内核 + `turn-based` ENSO Provider + 65 关内容包 + 协议回放辅助 | `.` |
-| [`playtest/`](playtest/README.md) | `@mildwinter/playtest` | `0.2.0` | 策略评测夹具（非引擎）：游戏/策略注册表、单局确定性评测记录、turn-based 多试验归因评估；**不依赖三引擎** | `.` |
+| [`playtest/`](playtest/README.md) | `@mildwinter/playtest` | `0.2.0` | 策略评测夹具（非引擎）：游戏/策略注册表、单局确定性评测记录、turn-based 多试验归因评估；含浏览器安全参数守卫子路径；**不依赖三引擎** | `.` `./action-params` |
 | `_eval/` | `@mildwinter/eval` | `0.0.0` | 非产品实验占位包（早期假引擎评估脚手架）；默认测试配置显式排除其历史测试 | 无（内部源码） |
 
 > 包内另有非顶层目录的源码说明文件（如 `runtime/src/host/README.md`）与模板（`../templates/engine/` 下四套 Provider 模板），属于工程内部资料；组件能力以各包入口 `src/index.ts` / `package.json` 的 `exports` 和上方 README 为准。
@@ -66,7 +66,7 @@
 |---|---|---|---|
 | 发布版本 | 栈发布版本（根与各栈组件包） | `0.2.0` | 根与各包 `package.json` `version` |
 | 协议版本 | ENSO 协议版本 | `1.0` | `enso` `ENSO_VERSION` |
-| 兼容闸版本 | November 兼容闸版本 | `0.8.2` | `NOV_ENGINE_VERSION` |
+| 兼容闸版本 | November 兼容闸版本 | `0.9.0` | `NOV_ENGINE_VERSION` |
 | 兼容闸版本 | December 兼容闸版本 | `0.9.0` | `DECEMBER_ENGINE_VERSION`（别名 `DEC_ENGINE_VERSION`） |
 | 兼容闸版本 | January 兼容闸版本 | `0.5.4` | `JAN_ENGINE_VERSION` |
 | 兼容闸版本 | RPG 模块兼容版本 | `1.0.0` | `RPG_VERSION`（`@mildwinter/shared/rpg`） |
@@ -82,6 +82,7 @@
 补充口径：
 
 - **回放三元组**：回放信封同时携带 `ensoVersion`（`1.0`）、`replayFormatVersion`（`1`）和 `prngAlgorithmVersion`，三个版本号分别管协议形状、信封格式与随机算法，互不代替。
+- **兼容闸现行口径**：November 行为兼容闸版本为 `0.9.0`。旧 `0.8.2` 原生快照与回放记录需由 `0.8.2` 旧引擎读取／重演；`0.9.0` 引擎明确拒收，并保留既有错误类型与错误码（`replay-version-unsupported`／`snapshot-invalid`），在消息中写明记录版本与当前引擎版本。不自动迁移、不猜解、不提供兼容垫片。`replayFormatVersion` 仍为 `1`、`ensoVersion` 仍为 `1.0`，PRNG 标识与包发布版本独立；协议快照分支不记录运行时引擎版本，只按结构化首分歧诊断。
 - **栈快照版本写法**：`mw-<根包version>+<git短SHA>`（例如 `mw-0.2.0+abcdef1`），版本号标识里程碑基线，短 SHA 锁定精确源码快照。
 - **不随栈发布版本变动的包**：`_eval` 为 `0.0.0` 实验占位包；教学示例（`shared/examples/*`）为 `0.1.0`；脚手架新生成的游戏包默认 `0.1.0`，游戏自身版本独立演进。
 
@@ -89,7 +90,7 @@
 
 ## 五、顶层升级规则（版本如何演进） / Upgrade Rules
 
-1. **包发布版本与兼容闸分离**：修复或新增不改变存档/回放布局的能力时，可以只步进包版本；一旦改动快照字段语义、物理真值序列化布局或回放结构，**必须同步检查并升对应兼容闸版本常量**（在正式对外启用前兼容闸冻结不动；对外启用或已有外部存量存档后按破坏程度升级），使旧快照/回放走显式拒绝路径，绝不静默误读。
+1. **包发布版本与兼容闸分离**：公开仓已对外发布，一律默认存在外部用户与外部回放录制，不得以「未对外启用／无外部存量」豁免兼容评估。纯文档、行为等价的内部整理或不改变既有路径行为的纯工具导出不 bump 兼容闸（须附可核对的等价证据）；改变确定性轨迹、固定步时序、计时／触发／输入语义、AI／行为树状态语义等行为时，即使快照字段形状不变，也必须 bump 对应引擎兼容闸版本；改快照字段结构或 `checksum` 输入口径时另立契约提案与迁移方案。立项与终裁记录必须写明「行为版本影响」与「旧回放预期」；旧原生记录按对应版本明确拒收，不自动迁移、不猜解。
 2. **协议版本 `ENSO_VERSION`**：只有五方法签名、必填字段或核心语义发生不兼容变更时才升协议版本；新增纯可选能力优先通过类型可选字段或包层扩展完成，不轻改协议主版本。
 3. **引擎常量不焊进契约**：需要引擎步长的适配器由调用方显式声明（如 December 的 `DecemberEnsoOptions.stepSeconds` 必填），使协议 `describe().summary` 如实描述采样节奏，而不把某个引擎内部常量硬编码进通用契约。
 4. **PRNG 与确定性升级**：改变随机位流生成或整数映射算法时，必须更换 `prngAlgorithmVersion` 标识并升级回放版本校验；业务改动若改变了随机消费顺序，会导致同 seed 后续序列变化，须在变更说明与测试中显式覆盖。
@@ -101,6 +102,7 @@
 ## English Reference Summary
 
 - **Architecture**: `enso` (protocol, engine-free) is the core. `shared` provides pure utilities (managed PRNG, canonical JSON + integrity checksums, error codes, persistence, 2D lighting contract, etc.). `runtime` provides fixed-timestep execution and host-side helpers. Three continuous-physics engines (`december` isometric 2.5D, `november` 2D side-view, `january` 3D WebGL) each expose an `/enso` adapter subpath. `sleet-match3` is the first discrete-rule (`turn-based`) Sleet kernel. `playtest` evaluates strategies purely over the five-method interface. `_eval` is a non-product `0.0.0` placeholder.
-- **Compatibility gates vs package versions**: All stack component packages are versioned `0.2.0` while ENSO protocol is `1.0`. Compatibility-gate constants (`NOV_ENGINE_VERSION` `0.8.2`, `DECEMBER_ENGINE_VERSION` `0.9.0`, `JAN_ENGINE_VERSION` `0.5.4`, `RPG_VERSION` `1.0.0`, `TURN_BATTLE_VERSION` `0.6.0`, `FIGHTING_VERSION` `0.6.0`) are written into snapshot/replay payloads and checked on load. Bump a gate constant whenever serialized truth or replay layout changes incompatibly (gates stay frozen until first external enablement), so stale files fail explicitly (`snapshot-version-mismatch`, `replay-version-unsupported`) instead of loading incorrectly.
+- **Compatibility gates vs package versions**: All stack component packages are versioned `0.2.0` while ENSO protocol is `1.0`. Compatibility-gate constants (`NOV_ENGINE_VERSION` `0.9.0`, `DECEMBER_ENGINE_VERSION` `0.9.0`, `JAN_ENGINE_VERSION` `0.5.4`, `RPG_VERSION` `1.0.0`, `TURN_BATTLE_VERSION` `0.6.0`, `FIGHTING_VERSION` `0.6.0`) are written into snapshot/replay payloads and checked on load. The November behavior gate is `0.9.0`; legacy `0.8.2` native records require the legacy engine and are explicitly rejected by `0.9.0` (`replay-version-unsupported` / `snapshot-invalid`), with no automatic migration or compatibility shim. The registry is publicly released, so external recordings are the default. Do not bump gates for docs, behavior-preserving refactors or purely additive tools with verifiable equivalence evidence; bump the corresponding engine gate for any change to deterministic trajectories, fixed-step timing, timer/trigger/input semantics or AI/behavior-tree state semantics, even when the snapshot shape is unchanged (schema or checksum-input changes need a separate contract proposal and migration plan). Every behavior-affecting proposal and final decision record must state its behavior-version impact and old-replay expectations.
 - **Replay identity**: envelopes pin `ensoVersion`, `replayFormatVersion`, and `prngAlgorithmVersion` independently.
+- **Browser-safe tools**: `@mildwinter/shared/sha256` exposes pure-TS `sha256Hex` / `sha256Bytes`; `@mildwinter/enso` exports the browser-safe `replayEnsoProtocolReplay` with structured first-divergence diagnostics plus recorder extensions (`getRecords()`, optional terminal pass-through and explicit malformed-action policy); `@mildwinter/playtest/action-params` is a zero-import, browser-safe guard subpath. None of these pulls `node:*` into the browser graph.
 - **Dependency rule**: changes flow `shared` → `enso` → `runtime` / engine adapters / `sleet-*`; `playtest` never imports engine implementations. Always run `pnpm typecheck` plus targeted `vitest run <explicit paths>` after changes.

@@ -102,7 +102,7 @@ const hitbox: Hitbox = {
 
 describe('November RPG profile and progression', () => {
   it('aligns versions, normalizes November weapons and preserves legacy defaults', () => {
-    expect(NOV_ENGINE_VERSION).toBe('0.8.2');
+    expect(NOV_ENGINE_VERSION).toBe('0.9.0');
     expect(RPG_VERSION).toBe('1.0.0');
     expect(resolveRpgConfig().baseStats).toMatchObject({ attack: 10, defense: 5, maxMp: 50, moveSpeed: 1 });
     // W-132（exactOptionalPropertyTypes 适配）：旧仓写的是 `baseStats: { attack: undefined, defense: undefined, maxMp: undefined }`，

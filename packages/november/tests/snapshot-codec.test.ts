@@ -194,8 +194,11 @@ describe('W-118 验收 7 · 快照与 codec 对齐（多态）', () => {
     // `projectile.hitTargets`）由原生 Set 改写成**排序去重字符串数组** → 快照表示变更，
     // checksum 契约值 1850145484 → 3969230980（旧口径：Set 经 canonicalize 的 Set 分支；
     // 新口径：同内容的有序字符串数组）。「无目标写成显式 null」的语义不变。
+    // W-307：November 行为兼容闸 `NOV_ENGINE_VERSION` 从 `0.8.2` 纠偏为 `0.9.0`；快照顶层
+    // `version` 字段参与 `checksumOf(snapshot)`，快照体其余字段逐键不变，故本夹具 checksum
+    // 契约值 3969230980 → 354190309（版本当值变化，非快照表示或行为回归）。
     // 这个常量变了＝快照表示变了；要改必须显式改这条用例并在报告里说明原因。
-    expect(engine.createSnapshot().checksum, '无目标态 checksum 是快照表示的契约（当前＝null 表示 + W-149 facing 正式字段 + W-227 Set→排序数组）').toBe(3969230980);
+    expect(engine.createSnapshot().checksum, '无目标态 checksum 是快照表示的契约（当前＝null 表示 + W-149 facing 正式字段 + W-227 Set→排序数组）').toBe(354190309);
     expectStateCleanAndSnapshotEncodable(engine, '未锁定态');
   });
 

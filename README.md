@@ -41,7 +41,7 @@ ENSO 把「游戏能被玩家（人或 AI）怎样玩」收敛为一个 `EnsoPro
 
 | 包 | 目录 | 已实装的公开能力 |
 |---|---|---|
-| `@mildwinter/enso` | `packages/enso` | `EnsoProvider` 五方法与全部协议类型（`ENSO_VERSION = '1.0'`）；`validateProvider` 及 `checkDescriptor` / `checkSnapshot` / `checkActions` / `checkSerializable` 静态校验；`guardProvider`（包裹五方法做形状与结果校验并抛带错误码的协议异常）、`guardLifecycle`（成对释放保护：释放后旧 provider 引用五方法抛 `EnsoLifecycleError`，`loop.stepOnce()` 抛 `RunLoopError`）；`EnsoReplay` 信封 `wrapEnsoReplay` / `unwrapEnsoReplay` / `validateEnsoReplay`。另附 Provider 模板 `packages/enso/templates/provider-template` |
+| `@mildwinter/enso` | `packages/enso` | `EnsoProvider` 五方法与全部协议类型（`ENSO_VERSION = '1.0'`）；`validateProvider` 及 `checkDescriptor` / `checkSnapshot` / `checkActions` / `checkSerializable` 静态校验；`guardProvider`（包裹五方法做形状与结果校验并抛带错误码的协议异常）、`guardLifecycle`（成对释放保护：释放后旧 provider 引用五方法抛 `EnsoLifecycleError`，`loop.stepOnce()` 抛 `RunLoopError`）；`EnsoReplay` 信封 `wrapEnsoReplay` / `unwrapEnsoReplay` / `validateEnsoReplay`；浏览器安全协议回放重演器 `replayEnsoProtocolReplay` 与录制器 `getRecords()` / 可选终局透传 / 显式畸形动作策略。另附 Provider 模板 `packages/enso/templates/provider-template` |
 | `@mildwinter/runtime` | `packages/runtime` | 固定步 `RunLoop`（`stepOnce` / `advance`、溢出策略 `OverflowPolicy`、`RunLoopError`）；`GameClock` 与 `AiDriver`；输入源 `QueueInputSource` / `ScriptedInputSource` 与采样策略；官方六相位宿主泵 `createEnsoHostPump`（采样记录 `samples`、动作记录 `records`、`advanceTick` 推进）；运行时快照 `captureRuntimeSnapshot` / `checkRuntimeSnapshot` / `assertRestorable`；动作游标 `createActionCursor`（带游标 checkpoint 校验）；**ENSO HTTP 桥 `createEnsoHttpBridge`**（把 Provider 暴露为本地 HTTP 接口供外部进程驱动） |
 
 ### 2. 三个物理引擎与各自的 ENSO 适配器
@@ -50,7 +50,7 @@ ENSO 把「游戏能被玩家（人或 AI）怎样玩」收敛为一个 `EnsoPro
 
 | 引擎（中文名） | 包与 ENSO 适配入口 | 世界形态（现行实现） | 渲染器与已实装特性 |
 |---|---|---|---|
-| **November（冬月）** | `@mildwinter/november`；适配器 `@mildwinter/november/enso`（`createNovemberEnsoProvider` / `NovemberEnsoProvider`） | 侧视、重力、平台与平面运动（2D 横版动作、平台跳跃、格斗形态）；含格斗子模块 `combat/fighting.ts`（独立回放版本 `FIGHTING_VERSION = '0.6.0'`） | `Canvas2DRenderer`（`render` 接光照 `litSurface` 接口）；快照 `version` 为 `NOV_ENGINE_VERSION = '0.8.2'`；受管 PRNG 回放信封（`replay-envelope.ts`） |
+| **November（冬月）** | `@mildwinter/november`；适配器 `@mildwinter/november/enso`（`createNovemberEnsoProvider` / `NovemberEnsoProvider`） | 侧视、重力、平台与平面运动（2D 横版动作、平台跳跃、格斗形态）；含格斗子模块 `combat/fighting.ts`（独立回放版本 `FIGHTING_VERSION = '0.6.0'`） | `Canvas2DRenderer`（`render` 接光照 `litSurface` 接口）；快照 `version` 为 `NOV_ENGINE_VERSION = '0.9.0'`；受管 PRNG 回放信封（`replay-envelope.ts`） |
 | **December（腊月）** | `@mildwinter/december`；适配器 `@mildwinter/december/enso`（`createDecemberEnsoProvider` / `DecemberEnsoProvider`） | 等距／俯视、平面、八方向与斜向运动（等距 2.5D 形态）；含回合战子模块 `engine/turn-battle.ts`（独立回放版本 `TURN_BATTLE_VERSION = '0.6.0'`） | 等距渲染 `render(ctx, state)`（地形、深度排序、视差层、精灵表动画 `SpriteSheet`）；快照 `version` 为 `DEC_ENGINE_VERSION = '0.9.0'`（同时导出别名 `DECEMBER_ENGINE_VERSION`）；受管 PRNG 回放信封 |
 | **January（正月）** | `@mildwinter/january`；适配器 `@mildwinter/january/enso`（`createJanuaryEnsoProvider` / `JanuaryEnsoProvider`） | 3D 透视、体积、地面与射线（物理碰撞 `createBoxCollider` 等、AABB 射线查询 `rayAabb`） | `WebGL3DRenderer`（真实 WebGL 3D 渲染、`RenderOptions.lighting` 接 3D 灯光契约）；GLB 模型解析与绘制（`renderer/model.ts`）及纯代码建模与 GLB 打包工具目录 `packages/january/src/model-tools/`；快照 `version` 为 `JAN_ENGINE_VERSION = '0.5.4'`，快照含 `RPG_VERSION` 校验 |
 
@@ -67,13 +67,14 @@ Sleet 收录**没有连续物理积分、按离散规则变化**的规则内核�
 
 ### 4. 共享层与评测夹具
 
-`@mildwinter/shared`（`packages/shared`）通过 `package.json` 的 `exports` 暴露 12 个受控子路径：
+`@mildwinter/shared`（`packages/shared`）通过 `package.json` 的 `exports` 暴露 13 个受控子路径：
 
 | 子路径 | 已实装内容 |
 |---|---|
 | `@mildwinter/shared/prng` | 受管随机源 `createRandom`（mulberry32 位流 + Lemire 无偏闭区间整数映射），供三引擎与 Sleet 统一使用 |
 | `@mildwinter/shared/time` | 逻辑时钟工厂 `createGameClock` 与逻辑时间类型 |
 | `@mildwinter/shared/canonicalize` | 规范化序列化、快照/信封哈希校验与战役信封外层完整性（`integrityChecksum` 与 `integrity: { formatVersion: 1, algorithm: 'shared-canonicalize-fnv1a' }`） |
+| `@mildwinter/shared/sha256` | 浏览器/Node 同构纯 TS SHA-256（`sha256Hex` / `sha256Bytes`），零 `node:*`/`Buffer`/第三方依赖，供回放与存档信封在浏览器中计算校验值 |
 | `@mildwinter/shared/errors` | 共享错误码表 `SHARED_ERROR_CODES`、错误码规范化与归类（`canonicalEngineErrorCode` 等） |
 | `@mildwinter/shared/renderer` | December / November 共用的 **2D 光照契约**唯一实现（`directionFrom`、`prepareLighting`、`beginLightPass`、`checkLitSurface` 等 12 个导出；两引擎的 `lighting-contract.ts` 均重导出该实现） |
 | `@mildwinter/shared/persistence` | 本地存档工厂 `createPersistence` 与值编解码 `saveValueCodec` |
@@ -88,6 +89,7 @@ Sleet 收录**没有连续物理积分、按离散规则变化**的规则内核�
 - `GameRegistry` 与 `StrategyRegistry` 注册表，把「游戏实例」与「策略插件（`PlayerStrategyPlugin`）」解耦注册；
 - `runEvaluation` 驱动评测：支持 `turn-based` 游戏在 `act` 内原子结算步进，也支持 realtime 游戏通过游戏插件回调 `createWithPump(seed)` 返回 `{ provider, advanceTick }` 推进帧；另提供 `diagnoseTurnBasedTermination` 与 `evaluateTurnBasedTrials` 做回合制多试验终止归因评估，以及 `referenceFrostDash` / `referenceFrostLane` / `waitPolicy` / `randomPolicy` 四个内置策略；按 `maxSteps` 决策预算截停，完整记录 `actions`（含 `accepted` / `rejected` 及拒绝原因统计 `rejectedReasons`）、终局 `outcome`（`won` / `lost` / `budget-exhausted`）与确定性 `recordHash`（同配置双跑 `recordHash` 与 `serializeRunRecord` 完全一致）；
 - 如实输出 `06-action-record-log` 旁侧记录并显式标注 `missing` 字段（公开五方法不暴露引擎私有快照与 `prngAlgorithmVersion` 时，不冒充完整 `ReplayFile`）。
+- 浏览器安全子路径 `@mildwinter/playtest/action-params`：零 import 的动作参数形状守卫（`validateEnsoActionParams` / `validateEnsoActionShape` 与同名字面类型），与包根同一实现；只需守卫时不要从会引入 `node:crypto` 的包根导入。
 
 ### 5. 光照能力（2D 与 3D 均已实装并带像素锚）
 
@@ -206,7 +208,7 @@ node scripts/validate-assets.mjs <你的素材目录>
 ### 版本号怎么查
 
 - 栈发布版本（`0.2.0`）与所有协议/兼容/格式版本的总表见 [`packages/README.md`](packages/README.md) 第四节「现行版本与兼容闸总表」，由各组件包 `package.json` 与源码常量保持一致；
-- 运行时兼容闸版本（快照/回放 `version` 比对字段）在正式对外启用前全部冻结：`NOV_ENGINE_VERSION` `0.8.2`、`DEC_ENGINE_VERSION` `0.9.0`、`JAN_ENGINE_VERSION` `0.5.4`、`RPG_VERSION` `1.0.0`、`TURN_BATTLE_VERSION` `0.6.0`、`FIGHTING_VERSION` `0.6.0`（升级规则见 [`packages/README.md`](packages/README.md) 第五节）。
+- 运行时兼容闸版本（快照/回放 `version` 比对字段）现行：`NOV_ENGINE_VERSION` `0.9.0`、`DEC_ENGINE_VERSION` `0.9.0`、`JAN_ENGINE_VERSION` `0.5.4`、`RPG_VERSION` `1.0.0`、`TURN_BATTLE_VERSION` `0.6.0`、`FIGHTING_VERSION` `0.6.0`；公开仓已对外发布，影响确定性轨迹、固定步时序、计时/触发/输入或 AI 行为的变更必须升对应引擎兼容闸版本，旧原生记录明确拒收、不自动迁移、不猜解（升级规则见 [`packages/README.md`](packages/README.md) 第五节）。
 
 ---
 
@@ -235,7 +237,7 @@ node scripts/validate-assets.mjs <你的素材目录>
 - [`packages/README.md`](packages/README.md) — 顶层架构不变量、三类引擎关系、现行版本与兼容闸总表、版本升级规则
 - [`enso`](packages/enso/README.md) — ENSO 协议层：五方法、校验与守卫、回放信封
 - [`runtime`](packages/runtime/README.md) — 固定步运行时与宿主工具（RunLoop、宿主泵、HTTP 桥）
-- [`shared`](packages/shared/README.md) — 共享工具层 12 个受控子路径与导出清单
+- [`shared`](packages/shared/README.md) — 共享工具层 13 个受控子路径与导出清单
 - [`december`](packages/december/README.md) — December 等距 2.5D 引擎与 ENSO 适配器
 - [`november`](packages/november/README.md) — November 侧视 2D 平台引擎与 ENSO 适配器
 - [`january`](packages/january/README.md) — January 3D WebGL 引擎、纯代码建模与 ENSO 适配器

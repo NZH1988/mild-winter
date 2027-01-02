@@ -83,9 +83,10 @@ console.log(JSON.stringify({ outcome: record.outcome, decisions: record.decision
 - `validateEnsoActionParams(schema, params)`：按纯 JSON schema 校验 params 形状——键白名单（schema.properties 键集）、未知键、必填、类型（string/number/boolean/object/array）、有限数、整数、枚举、min/max；返回 `{ ok: true, value }` 或 `{ ok: false, code, hint }`，`hint` 给出错键名与期望类型/取值（可直接回喂 AI 纠错）；结构/层级类错误另给正确层级示例。确定性、只读：不改输入、无时间/随机/全局缓存，同输入同输出。
 - `validateEnsoActionShape(schemaMap, action)`：action 级薄入口，只允许顶层 `kind`/`params`/`label`；顶层出现 schema 属于 params 的键（如把 `pressed` 写到 params 外）报 `action-unknown-top-level-key` 并给出正确层级示例（K-38 教训锚点）。`kinds` 按 kind 映射 params schema，未配置 kind 默认不误拒原样通过（`unregisteredKinds: 'reject'` 可显式拒绝）。
 - 定位与边界：**可选装**——游戏/Provider 不调用即零影响；工具结果只供作者/测试/调用方自查，不自动替协议拒绝、不改 Provider 行为、不介入 `guardProvider` 既有拒绝语义；schema 禁函数与代码执行（编译期类型 + 运行时 `schema-invalid` 双保险）；零依赖、浏览器安全。
+- **浏览器安全子路径 `@mildwinter/playtest/action-params`**：包根同时导出依赖 `node:crypto` 的录制与重演工具；如果只需要动作参数形状守卫，请从子路径导入。该子路径零 import、不含任何 `node:*`、`Buffer` 或 `process`，可直接进入浏览器依赖图；导出 `validateEnsoActionParams`、`validateEnsoActionShape` 及同名字面类型（`EnsoParamSchema`／`EnsoParamField`／`EnsoActionSchemaMap`／`EnsoParamResult`／`EnsoParamInvalid`／`EnsoParamValid`／`EnsoParamErrorCode`／`EnsoActionErrorCode`），与包根同一实现、行为与 `hint` 完全一致，包根既有导出不变。
 
 ```ts
-import { validateEnsoActionShape, type EnsoActionSchemaMap } from '@mildwinter/playtest';
+import { validateEnsoActionShape, type EnsoActionSchemaMap } from '@mildwinter/playtest/action-params';
 
 const schemaMap: EnsoActionSchemaMap = {
   kinds: {
@@ -118,9 +119,10 @@ if (!r.ok) console.log(r.code, r.hint); // action-unknown-top-level-key + 正确
   - `validateEnsoActionParams(schema, params)`: validates params shape against a pure-JSON schema — key whitelist, unknown keys, required, types (string/number/boolean/object/array), finite numbers, integers, enums, min/max; returns `{ ok: true, value }` or `{ ok: false, code, hint }` where `hint` names the offending key and expected type/values (feedable back to an AI for self-correction), and adds a correct-nesting example for structural/nesting errors. Deterministic and read-only: never mutates input, no time/random/global cache — same input, same output.
   - `validateEnsoActionShape(schemaMap, action)`: thin action-level entry that only allows top-level `kind`/`params`/`label`; a schema-recognized key placed outside `params` (e.g. `pressed` at the top level) is rejected with `action-unknown-top-level-key` plus a correct-nesting example (the K-38 lesson). `kinds` maps kind → params schema; unregistered kinds pass through untouched by default (`unregisteredKinds: 'reject'` to reject explicitly).
   - Scope: **opt-in** — games/providers that never call it are unaffected; results are for authors/tests/callers only. It never rejects on behalf of the protocol, never changes provider behavior, and never replaces `guardProvider` semantics. Schemas reject functions/code execution (compile-time types + runtime `schema-invalid`); zero dependencies, browser-safe.
+  - **Browser-safe subpath `@mildwinter/playtest/action-params`**: the package root also exports recording and replay helpers that depend on `node:crypto`. If you only need the action-parameter shape guards, import them from the subpath instead — it has zero imports and pulls in no `node:*`, `Buffer` or `process`, so it is safe in a browser dependency graph. The subpath exports `validateEnsoActionParams`, `validateEnsoActionShape` and the matching types (`EnsoParamSchema` / `EnsoParamField` / `EnsoActionSchemaMap` / `EnsoParamResult` / `EnsoParamInvalid` / `EnsoParamValid` / `EnsoParamErrorCode` / `EnsoActionErrorCode`). It is the same implementation as the package root — identical results and `hint` text — and all existing root exports are unchanged.
 
 ```ts
-import { validateEnsoActionShape, type EnsoActionSchemaMap } from '@mildwinter/playtest';
+import { validateEnsoActionShape, type EnsoActionSchemaMap } from '@mildwinter/playtest/action-params';
 
 const schemaMap: EnsoActionSchemaMap = {
   kinds: {
@@ -143,7 +145,7 @@ if (!r.ok) console.log(r.code, r.hint); // action-unknown-top-level-key + nestin
 6. **Stop-pump anchor & two-pass determinism**: advances to `checks.finalFrame` for `'runtime-tick'` (or checks equality for `'enso-logical'` when `finalFrame` is present), compares `computeChecksum(finalSnapshot)` against `checks.finalSnapshotChecksum`, then runs a **second independent pass** and requires deep-equal final snapshots (`checksum-mismatch` otherwise). Optional legacy `checks.outcome` (`'won' | 'lost'`) is also checked against final phase.
 7. **Decision-log audit**: `decisionLog` is advisory side evidence and does not block replay; on success returns `{ ok: true, finalSnapshot, finalChecksum, warnings: [] }`. Failures return `{ ok: false, reason, detail, failedIndex? }` with `reason` in `corrupt | format-unsupported | enso-version-unsupported | prng-algorithm-unknown | provider-mismatch | accepted-mismatch | checksum-mismatch`.
 
-> **Runtime & checksum scope**: this package is a **Node evaluation harness** (default `computeChecksum` uses `node:crypto` `sha256(stableStringify(snapshot))`). Keep replay execution in Node/tooling; in browser game runtimes use `@mildwinter/enso` envelope/payload helpers only. When using a custom `computeChecksum`, it must match the one passed to `createEnsoProtocolReplayPayload` (64-char lowercase hex of the same canonical snapshot).
+> **Runtime & checksum scope**: this package is a **Node evaluation harness** (default `computeChecksum` uses `node:crypto` `sha256(stableStringify(snapshot))`). Keep this Node executor in Node/tooling; in browser game runtimes use the browser-safe `replayEnsoProtocolReplay` and recorder APIs exported by `@mildwinter/enso` (see that package's README). When using a custom `computeChecksum`, it must match the one passed to `createEnsoProtocolReplayPayload` (64-char lowercase hex of the same canonical snapshot).
 
 Self-contained verified example (compiles under strict `tsc` and runs with Node):
 

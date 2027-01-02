@@ -2383,7 +2383,14 @@ export class GameEngine {
 
   validateSnapshot(snapshot: DeterministicSnapshot): void {
     if (!snapshot || snapshot.version !== NOV_ENGINE_VERSION || !Array.isArray(snapshot.entities) || !snapshot.rpg || !isAIGameControlSnapshot(snapshot.aigameControl)) {
-      throw novemberError('Invalid November snapshot', 'snapshot-invalid');
+      const recordedVersion = snapshot && typeof snapshot === 'object' && 'version' in snapshot
+        ? (snapshot as { version?: unknown }).version
+        : undefined;
+      const hasReadableVersion = (typeof recordedVersion === 'string' && recordedVersion.length > 0) || typeof recordedVersion === 'number';
+      const message = hasReadableVersion && String(recordedVersion) !== NOV_ENGINE_VERSION
+        ? `Invalid November snapshot（记录版本 ${String(recordedVersion)}／当前引擎版本 ${NOV_ENGINE_VERSION}）`
+        : 'Invalid November snapshot';
+      throw novemberError(message, 'snapshot-invalid');
     }
     const rpg = RpgProfile.fromSnapshot(snapshot.rpg);
     const player = snapshot.entities.find(entity => entity?.id === 'player');
@@ -2552,7 +2559,7 @@ export class GameEngine {
   replay(envelope: EnsoReplay, validateChecksums = true): EnsoReplay {
     // W-154/D-030：先校信封外层与 meta/clock/seed（不可关），再解出 payload 走原有内层逻辑
     const data = unwrapEngineReplay(envelope);
-    if (data.version !== NOV_ENGINE_VERSION) throw novemberError(`不支持的回放版本: ${data.version}`, 'replay-version-unsupported');
+    if (data.version !== NOV_ENGINE_VERSION) throw novemberError(`不支持的回放版本: ${data.version}（记录版本 ${data.version}／当前引擎版本 ${NOV_ENGINE_VERSION}）`, 'replay-version-unsupported');
     // W-266（HB-03）：适用性校验统一为 version + levelId + seed；levelId 旧 message 原样保留，仅补公共 code。
     if (data.levelId !== String(this.state.level.id)) throw annotateErrorWithCode(new Error('回放关卡不匹配'), SHARED_ERROR_CODES.REPLAY_LEVEL_OR_SEED_MISMATCH);
     if (data.seed !== this.state.seed) throw annotateErrorWithCode(new Error('回放种子不匹配'), SHARED_ERROR_CODES.REPLAY_LEVEL_OR_SEED_MISMATCH);

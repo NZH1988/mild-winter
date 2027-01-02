@@ -51,6 +51,8 @@ const SUBPATHS = [
   'renderer',
   // W-271（阶段十七 HB-10）：三引擎投影通用守卫纯函数（Error 工厂注入）。
   'projection-guards',
+  // W-308（阶段二十三 K-50）：浏览器/Node 同构纯 TS SHA-256（零 node:*，回放信封摘要用）。
+  'sha256',
 ] as const;
 const EXPECTED_EXPORTS: Record<(typeof SUBPATHS)[number], string> = {
   time: 'createGameClock',
@@ -67,6 +69,7 @@ const EXPECTED_EXPORTS: Record<(typeof SUBPATHS)[number], string> = {
   errors: 'SHARED_ERROR_CODES',
   renderer: 'prepareLighting',
   'projection-guards': 'remainingFrames',
+  sha256: 'sha256Hex',
 };
 
 // 原生 Node 探针：不走 Vite，拿真实解析错误码。cwd=测试目录，触发包自引解析。

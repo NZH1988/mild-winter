@@ -1,9 +1,13 @@
 # @mildwinter/november · November（冬月）侧视 2D 引擎 / Side-View 2D Platform Engine
 
 - **版本 / Version**：`0.2.0`
-- **快照兼容闸版本**：`NOV_ENGINE_VERSION = '0.8.2'`
+- **快照兼容闸版本**：`NOV_ENGINE_VERSION = '0.9.0'`
 - **依赖 / Dependencies**：`@mildwinter/enso`、`@mildwinter/runtime`、`@mildwinter/shared`
 - **入口 / Entries**：`@mildwinter/november`（引擎本体）与 `@mildwinter/november/enso`（ENSO 适配器子路径）
+
+> **版本兼容闸（现行）**：November 行为兼容闸版本为 `0.9.0`。旧 `0.8.2` 原生快照与回放记录需由 `0.8.2` 旧引擎读取／重演；`0.9.0` 引擎明确拒收，并保留既有错误类型与错误码（`replay-version-unsupported`／`snapshot-invalid`），在消息中写明记录版本与当前引擎版本。不自动迁移、不猜解、不提供兼容垫片。`replayFormatVersion` 仍为 `1`、`ensoVersion` 仍为 `1.0`，PRNG 标识与包发布版本独立；协议快照分支不记录运行时引擎版本，只按结构化首分歧诊断。
+>
+> **Compatibility gate (current):** The November behavior compatibility gate is `0.9.0`. Native snapshots and replays recorded under `0.8.2` require the legacy `0.8.2` engine; the `0.9.0` engine explicitly rejects them using the existing error types and codes (`replay-version-unsupported` / `snapshot-invalid`) and reports both the recorded version and the current engine version in the message. No automatic migration, guessing, or compatibility shim is provided. `replayFormatVersion` remains `1` and `ensoVersion` remains `1.0`; the PRNG identifier and package release versions are tracked independently. The protocol snapshot branch records no runtime engine version and reports structured first-divergence diagnostics only.
 
 ## 中文说明
 
@@ -61,7 +65,7 @@ console.log('after reset frame:', provider.snapshot().frame);
 - **Fixed timestep**: `PHYSICS_DT` is fixed; passing a conflicting `fixedDt` throws at construction instead of being silently ignored.
 - **Physics & gameplay**: `integrateBody`, AABB/circle/polygon collision, one-way platforms, pushboxes, raycasts (`rayAABB`, `raycastGrid`), combat & game feel (`tickHitPause`, `tickScreenShake`, `calculateHitstun`, `applyStatusEffect`), fighting submodule (`FightMatch`, `FIGHTING_VERSION` `'0.6.0'`), behavior trees (`BehaviorTreeBuilder`, `SequenceNode`, `SelectorNode`) and AI navigation (`findPath`, `bakeNavigationGrid`).
 - **Rendering**: `Canvas2DRenderer` (`createRenderer`) with 2D lighting support (`prepareLighting`, `beginLightPass`, `checkLitSurface`); lighting is presentation-only.
-- **ENSO adapter** (`@mildwinter/november/enso`): `createNovemberEnsoProvider(engine, { seed? })` / `NovemberEnsoProvider` (`NOVEMSO_ACTION_KINDS`, `NovProjectionError`, `EnsoInvalidSeedError`). Snapshots project all entities without silent truncation and hide internal physics bookkeeping keys. Snapshot compatibility gate `NOV_ENGINE_VERSION` is `'0.8.2'`.
+- **ENSO adapter** (`@mildwinter/november/enso`): `createNovemberEnsoProvider(engine, { seed? })` / `NovemberEnsoProvider` (`NOVEMSO_ACTION_KINDS`, `NovProjectionError`, `EnsoInvalidSeedError`). Snapshots project all entities without silent truncation and hide internal physics bookkeeping keys. Snapshot compatibility gate `NOV_ENGINE_VERSION` is `'0.9.0'`.
 
 Run tests with `pnpm exec vitest run packages/november/tests`.
 
@@ -75,7 +79,7 @@ Run tests with `pnpm exec vitest run packages/november/tests`.
 - **有效窗口**：一次冲刺的速度窗口为 **15 固定步**（`PHYSICS_DT = 1/60`）＝触发帧 1 步（`dash` 按下当步置速并切到 `dash` 动画）＋`dash` 动画存续 14 步（帧表时长 `1 + 6 + 3 + 4`）。窗口内每步位移约 `6.66 px`（`400 × (1 − 0.001) × 1/60`），单次冲刺总位移约 `99.9 px`。
 - **方向**：窗口内速度方向恒取触发时的 `player.facing`；窗口内按住反方向既不改向，也不会被走速覆写。
 - **结束与边界**：窗口结束后回归走速（有方向输入，`200 px/s`）或停步（无方向输入，`0`）；取消（轻/重攻击、跳跃等切换动画）或受击（`hurt` 等切换动画）后窗口立即结束；`dash` 动画前 3 帧为无敌受击盒并在首帧触发无敌帧，末帧为普通受击盒；硬直/击停/冻结/眩晕锁定期间不重新施加冲刺速度。
-- **契约**：速度窗口完全由既有 `dash` 动画状态（`anim.current === 'dash'`）派生，**不新增持久字段、快照字段、配置项或公开 API**；不改默认键位；`NOV_ENGINE_VERSION`（`0.8.2`）与回放格式版本（`1`）不变。依赖旧单帧冲刺轨迹的旧回放重演时 checksum 可能不一致，属已知行为变化。
+- **契约**：速度窗口完全由既有 `dash` 动画状态（`anim.current === 'dash'`）派生，**不新增持久字段、快照字段、配置项或公开 API**；不改默认键位；当前 November 兼容闸为 `0.9.0`、回放格式版本为 `1`；旧 `0.8.2` 原生记录需旧引擎，`0.9.0` 明确拒收（见「版本兼容闸」）。
 
 ### English
 
@@ -83,7 +87,7 @@ Run tests with `pnpm exec vitest run packages/november/tests`.
 - **Active window**: one dash keeps its speed for **15 fixed steps** (`PHYSICS_DT = 1/60`): 1 trigger step (the step where `dash` is pressed, which sets velocity and starts the `dash` animation) plus 14 steps of the `dash` animation (frame durations `1 + 6 + 3 + 4`). Each step moves about `6.66 px` (`400 × (1 − 0.001) × 1/60`), about `99.9 px` in total per dash.
 - **Direction**: during the window velocity always follows `player.facing` captured at the trigger step; holding the opposite direction neither turns the dash nor overrides its speed with walk speed.
 - **Exit and boundaries**: after the window the player returns to walking (`200 px/s` while a direction is held) or stops (`0` with no direction input); cancelling (light/heavy attack, jump, etc. switching animation) or getting hit (`hurt`, etc.) ends the window immediately; the first 3 frames of `dash` use invulnerable hurtboxes and the first frame triggers invincibility frames, while the last frame uses the normal hurtbox; hitstun/hitstop/freeze/stun locks do not re-apply dash speed.
-- **Contract**: the speed window is derived purely from the existing `dash` animation state (`anim.current === 'dash'`); **no persistent fields, snapshot fields, options or public API were added**; default key bindings are unchanged; `NOV_ENGINE_VERSION` (`0.8.2`) and the replay format version (`1`) are unchanged. Replays that rely on the old single-frame dash trajectory may produce a different checksum when replayed; this is a known behaviour change.
+- **Contract**: the speed window is derived purely from the existing `dash` animation state (`anim.current === 'dash'`); **no persistent fields, snapshot fields, options or public API were added**; default key bindings are unchanged; the current November compatibility gate is `0.9.0` and the replay format version is `1`; legacy `0.8.2` native records require the legacy engine and are explicitly rejected by `0.9.0` (see “Compatibility gate”).
 
 ### 示例 / Example
 
@@ -139,7 +143,7 @@ console.log('15-step dash displacement:', (posX() - start).toFixed(2)); // 99.90
 - **显式控制路径优先**：`restoreControl(state)` 传入的 `state.input` 优先于引擎侧旧输入帧；随后的 `snapshot()` / `act()` 不会用旧帧覆盖显式恢复值。
 - **幂等与清空**：同一快照多次 `restoreSnapshot()` 或多次读取 `snapshot()` 结果一致、幂等；`reset()` 清空 `held`/`analogMove`（与恢复初始空输入档一致）；恢复含输入的快照后再 `reset()` 同样清空。
 - **回放起点边界（`initialSnapshot`）**：用标准协议回放重演器以**非起点的中途快照 `initialSnapshot`** 启动重演时，官方 Provider 公开面未提供把协议 `EnsoSnapshot` 直接还原为引擎 `DeterministicSnapshot` 的转换桥；缺少恢复钩子时重演器会按回放契约返回 `corrupt`。从 `seed` 起点的常规信封录制→重演路径不受影响（信封校验、终态一致与篡改检出均已验证）。
-- **契约**：不新增持久字段、快照字段或公开 API；不改快照字段 schema、五方法签名、引擎实现、默认键位、`NOV_ENGINE_VERSION`（`0.8.2`）与回放格式版本（`1`）。
+- **契约**：不新增持久字段、快照字段或公开 API；不改快照字段 schema、五方法签名、引擎实现、默认键位；当前 November 兼容闸为 `0.9.0`、回放格式版本为 `1`（旧 `0.8.2` 原生记录需旧引擎、`0.9.0` 明确拒收）。
 
 ### English
 
@@ -149,7 +153,7 @@ console.log('15-step dash displacement:', (posX() - start).toFixed(2)); // 99.90
 - **Explicit control path wins**: `restoreControl(state)` keeps the caller-supplied `state.input` authoritative over the engine-side old input frame; following `snapshot()` / `act()` calls do not overwrite it with the old frame.
 - **Idempotent and reset**: restoring the same snapshot or reading `snapshot()` multiple times is idempotent; `reset()` clears `held`/`analogMove` (matching an initial empty-input snapshot), and calling `reset()` after restoring an input-bearing snapshot clears it as well.
 - **Replay start-point boundary (`initialSnapshot`)**: when a standard protocol replay runner starts from a **non-initial checkpoint passed as `initialSnapshot`**, the stock provider exposes no public bridge converting a protocol `EnsoSnapshot` back into an engine `DeterministicSnapshot`; without that recovery hook the runner returns `corrupt` per replay contract. Normal `seed`-origin envelope record-and-replay is unaffected (envelope checks, final-state equality and tamper detection are verified).
-- **Contract**: no persistent fields, snapshot fields or public API were added; snapshot field schema, five-method signatures, engine implementation, default key bindings, `NOV_ENGINE_VERSION` (`0.8.2`) and replay format version (`1`) are unchanged.
+- **Contract**: no persistent fields, snapshot fields or public API were added; snapshot field schema, five-method signatures, engine implementation and default key bindings are unchanged; the current November compatibility gate is `0.9.0` and the replay format version is `1` (legacy `0.8.2` native records require the legacy engine and are explicitly rejected by `0.9.0`).
 
 ### 示例 / Example
 
@@ -215,7 +219,7 @@ console.log('held after reset:', cleared.held.length === 0 ? '(empty)' : cleared
 **兼容性**
 
 - 旧存档：`timers` 键形不变、可正常读取；行为上冷却时长回到标称值（此前受"每步减两次"影响，实际约为标称的一半）。
-- 旧回放：若录制时依赖旧"每步 −2"的计时节奏，重演终态可能与录制值不一致（`checksum` 校验失败），**需重新录制**。本版不提供自动迁移或兼容垫片，`replayFormatVersion` 与 `NOV_ENGINE_VERSION` 均未变更。
+- 旧回放：若录制时依赖旧"每步 −2"的计时节奏，重演终态可能与录制值不一致（`checksum` 校验失败）；旧 `0.8.2` 原生记录需旧引擎，`0.9.0` 明确拒收（见「版本兼容闸」）。本版不提供自动迁移或兼容垫片；`replayFormatVersion` 仍为 `1`，该行为差异已纳入 November 兼容闸 `0.9.0`。
 
 ### English
 
@@ -235,7 +239,7 @@ console.log('held after reset:', cleared.held.length === 0 ? '(empty)' : cleared
 **Compatibility**
 
 - Old saves: the `timers` key shape is unchanged and loads normally; behaviourally, cooldowns now last their nominal length (previously the double decrement made them roughly half).
-- Old replays: if a recording relied on the old "minus two per step" cadence, a replay may end in a different final state (`checksum` mismatch) and **must be re-recorded**. No automatic migration or compatibility shim is shipped; neither `replayFormatVersion` nor `NOV_ENGINE_VERSION` changed.
+- Old replays: if a recording relied on the old "minus two per step" cadence, a replay may end in a different final state (`checksum` mismatch); legacy `0.8.2` native records require the legacy engine and are explicitly rejected by `0.9.0` (see “Compatibility gate”). No automatic migration or compatibility shim is shipped; `replayFormatVersion` remains `1`, and this behavior is covered by the `0.9.0` November compatibility gate.
 
 ### 示例 / Example
 
@@ -288,7 +292,7 @@ console.log(next.get('gate')?.cooldown, oldState.cooldown); // 39 40（旧对象
   2. `GameEngine.updateAI` 每帧只运行 `decideAI` 预设表，不调用行为树；行为树须由游戏会话/Provider 显式步进。自定义行为树实体不要同时挂 `entity.ai`，避免 `decideAI` 与显式步进双驱动同一实体；
   3. 自写独立黑板（未挂 `entity.ai`）不会进入引擎实体快照，须由游戏存档自行打包恢复；恢复后可深拷贝黑板并重建无状态树，`bt.*` 冷却/计数键原样保留，读档不会立即重放冷却。
 - **Builder 入参归一与 fail-fast**：`sequence`/`selector`/`parallel` 同时支持 `Node[]` 单参数与 `...Node[]` rest 并归一化（`selector([a, b])` 与 `selector(a, b).end()` 等价可执行）；`build()` 强制栈深度为 1 且所有 composite 非空，漏 `.end()` 或空 composite 立即抛含栈深度与节点类型的 `Error`，不再静默返回空根节点。
-- **契约**：不新增持久字段或快照字段；不改引擎、预设表、快照 schema、版本常量或默认键位；`DecoratorNode` 新增可读 `nodeId`/`cooldownKey`/`repeatKey`，构造函数新增可选第 4 参数，`reset(blackboard?)` 可选参数向后兼容既有 `reset()` 调用。
+- **契约**：不新增持久字段或快照字段；不改引擎、预设表、快照 schema 或默认键位；当前 November 兼容闸为 `0.9.0`、回放格式版本为 `1`；`DecoratorNode` 新增可读 `nodeId`/`cooldownKey`/`repeatKey`，构造函数新增可选第 4 参数，`reset(blackboard?)` 可选参数向后兼容既有 `reset()` 调用。
 
 ### English
 
@@ -303,7 +307,7 @@ console.log(next.get('gate')?.cooldown, oldState.cooldown); // 39 40（旧对象
   2. `GameEngine.updateAI` only runs the `decideAI` preset table each frame and never invokes behavior trees; trees must be stepped explicitly by the game session/Provider. Custom behavior-tree entities must not also mount `entity.ai`, or `decideAI` and explicit stepping will double-drive the same entity;
   3. An independent blackboard (not attached to `entity.ai`) is not part of the engine entity snapshot and must be packaged/restored by the game save; after loading, deep-copy the blackboard and rebuild a stateless tree; `bt.*` cooldown/counter keys are preserved exactly and cooldowns never replay immediately.
 - **Builder normalization and fail-fast**: `sequence`/`selector`/`parallel` accept both a single `Node[]` argument and `...Node[]` rest arguments and normalize them (`selector([a, b])` and `selector(a, b).end()` build equivalent executable trees); `build()` enforces stack depth 1 and non-empty composites, throwing an `Error` containing stack depth and node type on a missing `.end()` or empty composite instead of silently returning an empty root.
-- **Contract**: no persistent or snapshot fields were added; engine, preset table, snapshot schema, version constants and default key bindings are unchanged; `DecoratorNode` adds readable `nodeId`/`cooldownKey`/`repeatKey`, an optional 4th constructor argument, and an optional `reset(blackboard?)` argument that stays compatible with existing `reset()` calls.
+- **Contract**: no persistent or snapshot fields were added; engine, preset table, snapshot schema and default key bindings are unchanged; the current November compatibility gate is `0.9.0` and the replay format version is `1`; `DecoratorNode` adds readable `nodeId`/`cooldownKey`/`repeatKey`, an optional 4th constructor argument, and an optional `reset(blackboard?)` argument that stays compatible with existing `reset()` calls.
 
 ### 示例 / Example
 
@@ -351,4 +355,3 @@ console.log('statuses:', first, second, third); // running running success
 console.log('cooldown:', bb.timers[strike.cooldownKey]); // 4
 console.log('branch:', bb.custom.branch); // recover
 ```
-

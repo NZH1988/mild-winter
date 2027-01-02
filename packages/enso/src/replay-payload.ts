@@ -12,6 +12,7 @@
  */
 
 import { stableStringify } from '@mildwinter/shared/canonicalize';
+import { sha256Hex } from '@mildwinter/shared/sha256';
 
 import { EnsoReplayShapeError } from './replay.js';
 import type { EnsoAction, EnsoProvider, EnsoResult, EnsoSnapshot } from './types.js';
@@ -49,14 +50,47 @@ export interface EnsoProtocolReplayPayload {
   readonly checks: EnsoProtocolReplayChecks;
 }
 
+/** 畸形动作入流策略（W-309 / K-51）：显式开启时才生效，默认不改变 W-300 行为。 */
+export type EnsoMalformedActionPolicy = 'omit-shape-invalid';
+
+/** 终局后的 act 策略：默认抛 EnsoReplayShapeError；passthrough 只在终局自动封闭后透传 Provider。 */
+export type EnsoTerminalActPolicy = 'throw' | 'passthrough';
+
+/** 畸形动作原始入参摘要事件（可选旁路，不进协议动作史）。 */
+export interface EnsoRawActionDigest {
+  readonly frame: number;
+  readonly sourceId: string;
+  readonly policy: EnsoMalformedActionPolicy;
+  readonly actionDigest: string;
+  readonly reason: string;
+}
+
+export interface EnsoReplayActionRecorderOptions {
+  readonly sourceId: string;
+  readonly autoFinalizeOnTerminal?: boolean;
+  /** 默认 'throw'（W-300 原语义）；'passthrough' 仅在 autoFinalizeOnTerminal 终局封闭后透传 Provider。 */
+  readonly terminalActPolicy?: EnsoTerminalActPolicy;
+  /** 显式畸形动作策略；不提供则保持既有转发行为（不暗中改写/丢弃）。 */
+  readonly malformedPolicy?: EnsoMalformedActionPolicy;
+  /** 可选原始入参摘要旁路；畸形动作被 omit 时收到事件（含 sha256Hex 摘要）。 */
+  readonly onRawActionDigest?: (event: EnsoRawActionDigest) => void;
+}
+
 /** 纯 payload 形状校验结果：失败 reason 收敛为单值 `'corrupt'`（R-2）。 */
 export type EnsoProtocolPayloadValidation =
   | { ok: true; payload: EnsoProtocolReplayPayload }
   | { ok: false; reason: 'corrupt'; detail: string };
 
-/** 真实发生史录制器接口：只暴露单条 `act(action)` 转发记录，无批量计划入口（R-3）。 */
+/**
+ * 真实发生史录制器接口（W-300；W-309 增只读实时快照与非拦截读取）：
+ * 只暴露单条 `act(action)` 转发记录，无批量计划入口（R-3）。
+ */
 export interface EnsoReplayActionRecorder {
   act(action: EnsoAction): EnsoResult;
+  /** 当前已记录动作的只读快照；不 finalize、不改内部历史，调用方改返回值不污染内部记录。 */
+  getRecords(): readonly EnsoProtocolActionRecord[];
+  /** 畸形策略/旁路产生的警告只读快照（不含协议动作史）。 */
+  getWarnings(): readonly string[];
   finalize(): readonly EnsoProtocolActionRecord[];
   isFinalized(): boolean;
 }
@@ -296,22 +330,70 @@ function freezeRecord(record: EnsoProtocolActionRecord): void {
  */
 export function createEnsoReplayActionRecorder(
   provider: EnsoProvider,
-  options: { readonly sourceId: string; readonly autoFinalizeOnTerminal?: boolean },
+  options: EnsoReplayActionRecorderOptions,
 ): EnsoReplayActionRecorder {
   if (typeof options.sourceId !== 'string' || options.sourceId.length === 0) {
     throw new EnsoReplayShapeError(`options.sourceId 应为非空字符串，收到 ${String(options.sourceId)}`);
   }
+  if (options.malformedPolicy !== undefined && options.malformedPolicy !== 'omit-shape-invalid') {
+    throw new EnsoReplayShapeError(`options.malformedPolicy 非法：${String(options.malformedPolicy)}`);
+  }
+  const terminalActPolicy = options.terminalActPolicy ?? 'throw';
+  if (terminalActPolicy !== 'throw' && terminalActPolicy !== 'passthrough') {
+    throw new EnsoReplayShapeError(`options.terminalActPolicy 非法：${String(options.terminalActPolicy)}`);
+  }
+  if (options.onRawActionDigest !== undefined && typeof options.onRawActionDigest !== 'function') {
+    throw new EnsoReplayShapeError('options.onRawActionDigest 若提供须为函数');
+  }
   const sourceId = options.sourceId;
   const autoFinalizeOnTerminal = options.autoFinalizeOnTerminal ?? false;
+  const malformedPolicy = options.malformedPolicy;
   const records: EnsoProtocolActionRecord[] = [];
+  const warnings: string[] = [];
   let finalized = false;
+  let terminalFinalized = false;
+
+  const digestRawAction = (raw: unknown): string => {
+    let canonical: string;
+    try {
+      const serialized = stableStringify(raw);
+      canonical = typeof serialized === 'string' ? serialized : String(raw);
+    } catch {
+      canonical = String(raw);
+    }
+    return sha256Hex(canonical);
+  };
 
   return {
     act(action: EnsoAction): EnsoResult {
       if (finalized) {
+        if (terminalFinalized && terminalActPolicy === 'passthrough') {
+          return provider.act(action);
+        }
         throw new EnsoReplayShapeError('录制已 finalize，禁止再写入动作记录（底层 provider.act 未被调用）');
       }
       const beforeFrame = Number(provider.snapshot().frame);
+      if (malformedPolicy !== undefined) {
+        const actionError = validateAction(action as unknown, 'action');
+        if (actionError !== null) {
+          warnings.push(`畸形动作（${malformedPolicy}）：${actionError}`);
+          const event: EnsoRawActionDigest = {
+            frame: beforeFrame,
+            sourceId,
+            policy: malformedPolicy,
+            actionDigest: digestRawAction(action),
+            reason: actionError,
+          };
+          if (options.onRawActionDigest !== undefined) {
+            try {
+              options.onRawActionDigest(event);
+            } catch (error) {
+              warnings.push(`onRawActionDigest 抛错：${String(error)}`);
+            }
+          }
+          return { ok: false, rejected: 'invalid-params' };
+        }
+      }
       const res = provider.act(action);
       let record: EnsoProtocolActionRecord;
       if (res.ok === true) {
@@ -327,9 +409,18 @@ export function createEnsoReplayActionRecorder(
       records.push(record);
       if (autoFinalizeOnTerminal) {
         const phase: unknown = provider.snapshot().status.phase;
-        if (phase === 'won' || phase === 'lost') finalized = true;
+        if (phase === 'won' || phase === 'lost') {
+          finalized = true;
+          terminalFinalized = true;
+        }
       }
       return res;
+    },
+    getRecords(): readonly EnsoProtocolActionRecord[] {
+      return Object.freeze(records.slice());
+    },
+    getWarnings(): readonly string[] {
+      return Object.freeze(warnings.slice());
     },
     finalize(): readonly EnsoProtocolActionRecord[] {
       finalized = true;

@@ -69,5 +69,20 @@ export {
   type EnsoProtocolPayloadValidation,
   type EnsoProtocolReplayChecks,
   type EnsoProtocolReplayPayload,
+  type EnsoMalformedActionPolicy,
+  type EnsoRawActionDigest,
   type EnsoReplayActionRecorder,
+  type EnsoReplayActionRecorderOptions,
+  type EnsoTerminalActPolicy,
 } from './replay-payload.js';
+
+// W-309（K-51）：浏览器安全协议回放重演器（默认复用 K-50 纯 TS sha256Hex）。
+export {
+  ENSO_PROTOCOL_REPLAY_DIAGNOSIS,
+  replayEnsoProtocolReplay,
+  type EnsoProtocolReplayDivergence,
+  type EnsoProtocolReplayFailureReason,
+  type EnsoProtocolReplayFailureStage,
+  type EnsoProtocolReplayOptions,
+  type EnsoProtocolReplayOutcome,
+} from './protocol-replay.js';

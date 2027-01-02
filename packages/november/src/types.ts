@@ -5,7 +5,7 @@ import type { RpgOperation, RpgSnapshot, RpgState } from './rpg.js';
 import type { ReplayIntegrityMeta } from '@mildwinter/shared/canonicalize';
 import { novemberError } from './errors.js';
 
-export const NOV_ENGINE_VERSION = '0.8.2';
+export const NOV_ENGINE_VERSION = '0.9.0';
 export const NOV_PARRY_WINDOW_FRAMES = 6;
 export const NOV_PARRY_COUNTER_FRAMES = 24;
 export const NOV_PARRY_HITSTOP_FRAMES = 12;

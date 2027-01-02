@@ -16,6 +16,7 @@
     "./minimal-dom": "./src/minimal-dom/index.ts",
     "./errors": "./src/errors/index.ts",
     "./projection-guards": "./src/projection-guards/index.ts",
-    "./renderer": "./src/renderer/index.ts"
+    "./renderer": "./src/renderer/index.ts",
+    "./sha256": "./src/sha256/index.ts"
   }
 }

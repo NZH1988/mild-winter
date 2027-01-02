@@ -69,7 +69,7 @@ describe('快照与回放', () => {
     restored.update(PHYSICS_DT);
     const before = restored.computeChecksum();
 
-    for (const version of ['0.7.0', '0.9.0']) {
+    for (const version of ['0.7.0', '0.10.0']) {
       expectErrorCode(() => restored.replay(withPayload(envelope, { ...structuredClone(replay), version })), 'replay-version-unsupported');
       expect(restored.computeChecksum()).toBe(before);
 
@@ -482,7 +482,7 @@ describe('快照与回放', () => {
 
     const envelope = original.stopRecording()
     const replay = payloadOf(envelope)
-    expect(replay.version).toBe('0.8.2')
+    expect(replay.version).toBe('0.9.0')
     expect(replay.hitPauseTicks.some(ticks => ticks > 0)).toBe(true)
     const restored = new GameEngine({ level: makeLevel(), seed: 7 })
     restored.replay(envelope)

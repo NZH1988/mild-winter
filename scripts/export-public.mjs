@@ -84,7 +84,7 @@ const PUBLIC_PACKAGE_READMES = Object.freeze([
   ['packages/README.md', '顶层架构不变量、三类引擎关系、现行版本与兼容闸总表、版本升级规则'],
   ['packages/enso/README.md', 'ENSO 协议层：五方法、校验与守卫、回放信封'],
   ['packages/runtime/README.md', '固定步运行时与宿主工具（RunLoop、宿主泵、HTTP 桥）'],
-  ['packages/shared/README.md', '共享工具层 12 个受控子路径与导出清单'],
+  ['packages/shared/README.md', '共享工具层 13 个受控子路径与导出清单'],
   ['packages/december/README.md', 'December 等距 2.5D 引擎与 ENSO 适配器'],
   ['packages/november/README.md', 'November 侧视 2D 平台引擎与 ENSO 适配器'],
   ['packages/january/README.md', 'January 3D WebGL 引擎、纯代码建模与 ENSO 适配器'],
@@ -153,8 +153,8 @@ export function buildPublicReadme(masterReadmeText, outRoot, repoUrl) {
   if (head.includes(oldVer1)) head = head.replace(oldVer1, newVer1);
   else if (!head.includes(newVer1)) throw new Error('源 README.md「版本号怎么查」首条文案未识别，请同步更新 export-public.mjs 的转换规则');
 
-  const oldVer2 = '- 运行时兼容闸版本（快照/回放 `version` 比对字段）在正式对外启用前全部冻结：`NOV_ENGINE_VERSION` `0.8.2`、`DEC_ENGINE_VERSION` `0.9.0`、`JAN_ENGINE_VERSION` `0.5.4`、`RPG_VERSION` `1.0.0`、`TURN_BATTLE_VERSION` `0.6.0`、`FIGHTING_VERSION` `0.6.0`（规则见 [`06-回放与存档格式.md`](docs/06-回放与存档格式.md) §2.1）。';
-  const newVer2 = '- 运行时兼容闸版本（快照/回放 `version` 比对字段）在正式对外启用前全部冻结：`NOV_ENGINE_VERSION` `0.8.2`、`DEC_ENGINE_VERSION` `0.9.0`、`JAN_ENGINE_VERSION` `0.5.4`、`RPG_VERSION` `1.0.0`、`TURN_BATTLE_VERSION` `0.6.0`、`FIGHTING_VERSION` `0.6.0`（升级规则见 [`packages/README.md`](packages/README.md) 第五节）。';
+  const oldVer2 = '- 运行时兼容闸版本（快照/回放 `version` 比对字段）现行：`NOV_ENGINE_VERSION` `0.9.0`、`DEC_ENGINE_VERSION` `0.9.0`、`JAN_ENGINE_VERSION` `0.5.4`、`RPG_VERSION` `1.0.0`、`TURN_BATTLE_VERSION` `0.6.0`、`FIGHTING_VERSION` `0.6.0`；公开仓已对外发布，影响确定性轨迹、固定步时序、计时/触发/输入或 AI 行为的变更必须升对应引擎兼容闸版本，旧原生记录明确拒收、不自动迁移、不猜解（规则见 [`06-回放与存档格式.md`](docs/06-回放与存档格式.md) §2.1）。';
+  const newVer2 = '- 运行时兼容闸版本（快照/回放 `version` 比对字段）现行：`NOV_ENGINE_VERSION` `0.9.0`、`DEC_ENGINE_VERSION` `0.9.0`、`JAN_ENGINE_VERSION` `0.5.4`、`RPG_VERSION` `1.0.0`、`TURN_BATTLE_VERSION` `0.6.0`、`FIGHTING_VERSION` `0.6.0`；公开仓已对外发布，影响确定性轨迹、固定步时序、计时/触发/输入或 AI 行为的变更必须升对应引擎兼容闸版本，旧原生记录明确拒收、不自动迁移、不猜解（升级规则见 [`packages/README.md`](packages/README.md) 第五节）。';
   if (head.includes(oldVer2)) head = head.replace(oldVer2, newVer2);
   else if (!head.includes(newVer2)) throw new Error('源 README.md「版本号怎么查」次条文案未识别，请同步更新 export-public.mjs 的转换规则');
 
